@@ -1,0 +1,1912 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102c47"><title>교무업무 실습실</title><style>*{box-sizing:border-box} :root{font-family:-apple-system,BlinkMacSystemFont,"Arial","Malgun Gothic",sans-serif;color:#1c2f43;background:#f3f6fa;--ink:#142c43;--muted:#526981;--line:#dce5ef;--blue:#125db2;--blue-dark:#094a95;--nav:#102c47;--white:#fff;--mint:#99e6d1} body{margin:0;min-width:315px} button,input,select,textarea{font:inherit;color:inherit} a{color:#125db2} button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.5} button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0ab37;outline-offset:2px} h1,h2,h3,p{margin:0} [hidden]{display:none!important} .loading{padding:50px;color:var(--muted)} .top{height:67px;background:var(--nav);color:white;display:flex;align-items:center;padding:0 26px;gap:15px;position:relative;z-index:1} .brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-size:19px;font-weight:780;letter-spacing:-.045em;white-space:nowrap} .brand small{display:block;color:#aec8e0;font-size:9px;letter-spacing:.19em;margin-top:4px} .mark{height:37px;width:37px;display:inline-grid;place-items:center;background:#2c78c6;border-radius:10px;box-shadow:inset 0 1px 0 #76a9e0;color:white;flex-shrink:0} .mark svg{width:23px} .top .mode{font-size:11px;border:1px solid #466789;color:#d9e8fb;padding:5px 8px;border-radius:5px;white-space:nowrap} .top-actions{margin-left:auto;display:flex;gap:15px;align-items:center;font-size:13px} .top-actions a{color:#d3e4f5;white-space:nowrap} .top-actions .button{color:white;background:#244967;border-color:#426681} .top-actions .account{color:#d8e7f2;white-space:nowrap} .notice{padding:9px 26px;background:#e0f5ef;color:#145740;font-size:12px;border-bottom:1px solid #cbe9e0;letter-spacing:-.01em} .notice strong{margin-right:7px} .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 102px)} .sidebar{background:#fff;border-right:1px solid var(--line);padding:19px 14px 24px} .side-caption{padding:0 10px 9px;font-size:10px;letter-spacing:.16em;color:#536e88;font-weight:800} .side-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 10px;background:#eff5fc;border-radius:8px;font-size:15px;font-weight:750;color:#164e89}.side-brand span{color:var(--blue);font-size:18px} .sidebar nav>button,.sidebar details button{display:block;border:0;background:none;color:#344b62;text-align:left;width:100%;padding:8px 8px 8px 17px;border-radius:6px;font-size:12px;line-height:1.35} .sidebar nav>button{font-size:13px;font-weight:700;padding-left:10px} .sidebar button:hover{background:#eff5fc}.sidebar button.current{background:#e6f1ff;color:#104b91;font-weight:780;box-shadow:inset 3px 0 #2170c7} .sidebar details{border-top:1px solid #edf1f7;padding:3px 0 5px} .sidebar summary{cursor:pointer;font-weight:760;font-size:12px;padding:9px 8px 7px 10px;color:#172f48} .sidebar .support{font-size:11px;color:#607387;margin:19px 10px 0;line-height:1.6} .main{min-width:0} .worktabs{display:flex;align-items:end;gap:4px;min-height:43px;background:#e9eff6;padding:6px 22px 0;border-bottom:1px solid #d7e1ed;overflow:auto;white-space:nowrap} .worktabs button{padding:8px 12px;background:#dce7f2;border:1px solid #d4dfed;color:#385571;border-radius:6px 6px 0 0;font-size:12px} .worktabs button.current{background:white;color:#145598;font-weight:750;border-bottom-color:white} .content{padding:22px 26px 36px;max-width:1550px;margin:auto} .crumb{color:#576f88;font-size:11px;font-weight:650;margin-bottom:10px} .pagehead,.sectionhead,.toolbar,.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .pagehead{justify-content:space-between;align-items:start;margin-bottom:16px} .pagehead h1{font-size:26px;letter-spacing:-.055em;color:var(--ink);line-height:1.25} .pagehead p{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.5} .tag,.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:50px;padding:4px 8px;font-size:11px;background:#edf2f7;color:#49647e;letter-spacing:0;font-weight:700}.tag{border:1px solid #ceddef;background:#eaf3ff;color:#1b579c} .pill.ok{background:#e2f4e9;color:#126140}.pill.warn{background:#fff1d9;color:#754a09}.pill.blue{background:#e8f2ff;color:#154e8f} .card{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:15px;box-shadow:0 2px 4px #20395206;min-width:0}.pad{padding:17px 19px}.card h2{font-size:16px;letter-spacing:-.04em}.sectionhead{justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line)} .sectionhead h2{display:flex;gap:8px;align-items:center}.sectionhead small{color:var(--muted);font-size:11px} .filter{display:flex;align-items:end;gap:10px 14px;flex-wrap:wrap;padding:12px 15px;background:#fbfdff}.field{display:inline-flex;flex-direction:column;gap:5px;font-size:11px;font-weight:750;color:#415973}.field select,.field input,.field textarea{min-height:34px}.field input[readonly]{background:#eff3f7;color:#42617d}.field.grow{flex:1;min-width:145px} input:not([type=checkbox]),select,textarea{background:white;border:1px solid #b9cadc;border-radius:5px;padding:6px 8px;font-size:13px;max-width:100%} input[type=checkbox]{width:15px;height:15px;accent-color:#1464b9;vertical-align:middle} input[type=number]{max-width:103px}.year{width:77px}.button{font-size:12px;font-weight:720;padding:7px 11px;min-height:33px;background:#fff;color:#224463;border-radius:6px;border:1px solid #bccbdc;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.button:hover:not(:disabled){background:#eff5fc}.button.primary{background:var(--blue);border-color:var(--blue);color:white}.button.primary:hover:not(:disabled){background:var(--blue-dark)} .button.danger{color:#a22828;border-color:#e8b6b7;background:#fff8f8}.button.link{border:0;background:none;color:var(--blue);padding:2px 4px;min-height:22px}.toolbar{gap:6px}.hint{margin:0 0 15px;padding:10px 13px;background:#edf5ff;border:1px solid #d2e4f8;color:#245583;font-size:12px;line-height:1.6;border-radius:7px}.hint strong{margin-right:6px}.table-wrap{overflow:auto;max-height:530px}.table-wrap.roomy{max-height:none} table{border-collapse:collapse;width:100%;font-size:12px;min-width:500px} th,td{border-bottom:1px solid #e5edf5;border-right:1px solid #e8eef5;padding:8px 9px;text-align:center;white-space:nowrap} th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0} th{background:#edf4fb;color:#314e6a;font-weight:780;position:sticky;top:0;z-index:1} td.left,th.left{text-align:left} tbody tr:nth-child(even){background:#fafcfe} tbody tr:hover{background:#f0f7ff} td input,td select{max-height:30px} .empty{padding:34px 15px;color:#587189;text-align:center;font-size:13px} .smallprint{font-size:11px;color:#607892;line-height:1.65;margin-top:11px}.toolbar-footer{border-top:1px solid var(--line);padding:12px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap} .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.kpi{background:white;border:1px solid var(--line);border-radius:9px;padding:14px}.kpi span{font-size:11px;color:#526b84}.kpi strong{display:block;font-size:23px;color:#184e84;margin-top:6px} .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.step{padding:13px;text-align:left;border:1px solid #dbe7f3;border-radius:7px;background:#fbfdff;display:flex;align-items:center;gap:9px;color:#204262;font-weight:750;font-size:12px}.step:hover{border-color:#7caddd;background:#ecf5ff}.step i{border-radius:50%;background:#e7f1fc;color:#16538e;width:24px;height:24px;flex:0 0 24px;font-size:10px;display:grid;place-items:center;font-style:normal}.step.done i{background:#dbf2e7;color:#156647}.welcome-strip{padding:21px 22px;color:#fff;background:linear-gradient(110deg,#174c7f,#246db1 72%,#3885bc);border-radius:11px;margin-bottom:15px}.welcome-strip h2{letter-spacing:-.045em;font-size:22px;margin:5px 0 7px}.welcome-strip p{font-size:13px;line-height:1.65;color:#e0effd}.welcome-strip small{color:#aef1de;font-size:10px;letter-spacing:.12em;font-weight:800}.login-main{max-width:1060px;margin:54px auto;padding:0 22px;display:grid;grid-template-columns:1.18fr .82fr;gap:25px}.intro{padding:36px 34px;background:linear-gradient(130deg,#122f4e,#1b5791);color:white;border-radius:15px;min-height:370px;position:relative;overflow:hidden}.intro:after{content:"";position:absolute;width:250px;height:250px;right:-104px;top:-108px;border:35px solid #ffffff12;border-radius:50%;pointer-events:none}.intro .eyebrow{font-weight:800;font-size:11px;letter-spacing:.17em;color:#a7e9d8}.intro h1{font-size:37px;letter-spacing:-.065em;margin:12px 0 15px;line-height:1.19}.intro p{font-size:14px;color:#d7e9fa;line-height:1.7;max-width:400px}.intro ul{padding-left:18px;font-size:13px;display:grid;gap:10px;color:#e6f3ff;margin:25px 0 0}.signin{padding:29px;align-self:center;margin:0}.signin h2{font-size:23px;margin:9px 0}.signin p{font-size:13px;line-height:1.7;color:var(--muted)} .signin form{display:grid;gap:12px;margin:19px 0 12px}.signin input{width:100%;padding:9px}.signin button{min-height:39px}.admin-main{max-width:970px;margin:25px auto;padding:0 18px}.admin-main form{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.error{color:#9b2727!important;font-weight:650}.degree{display:inline-flex;gap:6px;align-items:center}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.safe-text{width:100%;min-height:60px;resize:vertical}.muted{color:var(--muted)} .statusline{font-size:12px;color:var(--muted);padding:9px 13px;line-height:1.55}.badge-line{display:flex;gap:5px;flex-wrap:wrap}.action-note{border-left:3px solid #1471cc;padding:8px 14px;margin:0 0 13px;background:#eef6ff;color:#2d5277;font-size:12px} #toast{position:fixed;bottom:19px;right:21px;z-index:20;max-width:min(460px,calc(100vw - 35px));box-shadow:0 6px 26px #102c4733;background:#164773;color:white;font-size:13px;padding:10px 14px;border-radius:7px;line-height:1.5} #toast:empty{display:none} #toast.bad{background:#8f282b} dialog{border:1px solid #b7cadf;border-radius:12px;padding:0;width:min(850px,calc(100vw - 30px));color:var(--ink);box-shadow:0 15px 60px #04172f55;max-height:85vh} dialog::backdrop{background:#0b233b77} #modal-content{padding:17px} #modal-content h2{margin-bottom:10px;font-size:18px} .modal-footer{padding:10px 17px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.icon-menu{display:none} @media(max-width:1050px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.content{padding-inline:15px}.shell{grid-template-columns:210px minmax(0,1fr)}} @media(max-width:750px){.shell{display:block}.sidebar{display:none;border-right:0}.shell.show-nav .sidebar{display:block}.icon-menu{display:inline-flex;padding:4px 7px;min-height:25px}.top{padding:0 12px;gap:8px;height:59px}.brand{font-size:16px}.brand small,.top .mode,.top-actions .account{display:none}.top-actions{gap:7px}.notice{padding-inline:12px}.worktabs{padding-left:10px}.login-main{grid-template-columns:1fr;margin:22px auto;gap:14px}.intro{min-height:0;padding:22px}.intro h1{font-size:31px}.signin{padding:20px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}} @media print{.top,.notice,.sidebar,.worktabs,.filter,.toolbar,.hint,.modal-footer,#toast,.smallprint{display:none!important}.shell{display:block}.content{padding:0} body:has(dialog[open]) #app{display:none} dialog[open]{position:static;box-shadow:none;border:none;margin:0;width:100%;max-height:none} .table-wrap{max-height:none;overflow:visible}}
+.pad .field.grow{display:flex;width:100%} section nav button[aria-current=page]{font-weight:780}
+
+/* NEIS practice workspace. Login and administration retain the base styles. */
+.neis-ui {
+  --neis-blue: #4269e8;
+  --neis-active: #2345ce;
+  --neis-ink: #172a49;
+  --neis-muted: #566374;
+  --neis-line: #d8dce0;
+  --neis-edge: #a4acb6;
+  --neis-soft: #eef2f5;
+  --neis-chrome: #eaf0f7;
+  --neis-logo-w: 200px;
+  --neis-rail-w: 50px;
+  --neis-tree-w: 230px;
+  --neis-inset: 25px;
+  --ink: var(--neis-ink);
+  --muted: var(--neis-muted);
+  --line: var(--neis-line);
+  --blue: var(--neis-active);
+  --blue-dark: #1836a7;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 80px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  color: var(--neis-ink);
+  font: 14px/1.45 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+.neis-ui :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #174ba9;
+  outline-offset: 2px;
+}
+.neis-ui :where(.neis-topnav, .neis-rail, .neis-tree, .neis-worktabs) :focus-visible {
+  outline-offset: -3px;
+}
+.neis-ui a { color: var(--neis-active); }
+.neis-ui svg { vertical-align: middle; }
+.neis-ui :where(.neis-top, .neis-body, .neis-main, .neis-tabs) > * { min-width: 0; min-height: 0; }
+
+/* 36px school/action strip + 44px menu, alongside a two-row practice mark. */
+.neis-ui > .neis-top {
+  display: grid;
+  grid-template-columns: var(--neis-logo-w) minmax(0, 1fr);
+  grid-template-rows: 36px 44px;
+  box-shadow: inset 0 -1px #727982;
+  z-index: 3;
+  background: #fff;
+}
+.neis-ui .neis-brand {
+  grid-area: 1 / 1 / 3 / 2;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 17px;
+  border-right: 1px solid #eceef1;
+  border-bottom: 1px solid #727982;
+  background: #fff;
+  color: #23334b;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.neis-ui .neis-brand :where(svg, img, .mark, .neis-brand-mark) {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+}
+.neis-ui .neis-brand :where(.mark, .neis-brand-mark) {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--neis-blue);
+  color: #fff;
+  box-shadow: none;
+}
+.neis-ui .neis-brand :where(.mark, .neis-brand-mark) svg { width: 25px; height: 25px; }
+.neis-ui .neis-brand small { display: block; margin-top: 4px; color: #505765; font-size: 10px; font-weight: 600; letter-spacing: 0; }
+.neis-ui .neis-infobar {
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  background: var(--neis-blue);
+  color: #fff;
+  white-space: nowrap;
+}
+.neis-ui .neis-school, .neis-ui .neis-top-actions { display: flex; flex: none; align-items: center; gap: 7px; }
+.neis-ui .neis-school strong {
+  padding: 1px 5px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.neis-ui .neis-top-actions { margin-inline-start: auto; }
+.neis-ui .neis-infobar :where(button, .button, select) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  height: 26px;
+  padding: 1px 8px;
+  border: 1px solid #374761;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--neis-ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.neis-ui .neis-infobar :where(button, .button):hover:not(:disabled) { background: #eaf0ff; }
+.neis-ui .neis-infobar :where(button, .button, select):focus-visible { outline-color: #152958; outline-offset: 1px; }
+.neis-ui .neis-infobar svg { width: 17px; height: 17px; }
+.neis-ui .neis-practice {
+  flex: none;
+  border: 1px solid #dce5ff;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.neis-ui .neis-topnav {
+  grid-area: 2 / 2;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  border-bottom: 1px solid #727982;
+  padding: 0 5px;
+}
+.neis-ui .neis-topnav button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 0 11px;
+  border: 0;
+  background: #fff;
+  color: var(--neis-ink);
+  font-size: 16px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.neis-ui .neis-topnav button:not(:disabled):hover { background: #f3f6ff; }
+.neis-ui .neis-topnav button:is(.current, [aria-current="page"], [aria-selected="true"]) {
+  color: #345bd8;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+/* Rail, navigation tree, and bounded workspace. */
+.neis-ui > .neis-body {
+  --neis-rail-slot: var(--neis-rail-w);
+  --neis-tree-slot: var(--neis-tree-w);
+  display: grid;
+  position: relative;
+  grid-template: minmax(0, 1fr) / var(--neis-rail-slot) var(--neis-tree-slot) minmax(0, 1fr);
+  isolation: isolate;
+}
+.neis-ui > .neis-body.rail-hidden { --neis-rail-slot: 0px; }
+.neis-ui > .neis-body.tree-hidden { --neis-tree-slot: 0px; }
+.neis-ui .neis-rail {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 7px 4px 5px;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: var(--neis-chrome);
+  border-right: 1px solid var(--neis-line);
+}
+.neis-ui .rail-hidden > .neis-rail { display: none; }
+.neis-ui .neis-rail button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid #d8dce3;
+  border-radius: 4px;
+  background: #fff;
+  color: #244679;
+  font-size: 20px;
+}
+.neis-ui .neis-rail svg { width: 25px; height: 25px; }
+.neis-ui .neis-rail button:not(:disabled):hover { background: #dfeaff; }
+.neis-ui .neis-rail button:is(.current, [aria-pressed="true"]) { border-color: var(--neis-blue); background: var(--neis-blue); color: #fff; }
+.neis-ui .neis-rail .neis-fit {
+  margin-top: auto;
+  min-height: 29px;
+  border-color: #4b9975;
+  background: #287954;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.1;
+}
+.neis-ui .neis-rail .neis-fit:not(:disabled):hover { background: #216847; }
+.neis-ui .neis-tree {
+  grid-area: 1 / 2;
+  position: relative;
+  z-index: 2;
+  border-right: 1px solid #727982;
+  background: #fff;
+}
+.neis-ui .neis-tree :is(nav, .neis-tree-scroll) { max-height: 100%; overflow: auto; scrollbar-width: thin; }
+.neis-ui .neis-tree:not(:has(.tree-toggle)) { overflow: auto; scrollbar-width: thin; }
+.neis-ui .tree-hidden > .neis-tree { border: 0; overflow: visible; }
+.neis-ui .tree-hidden > .neis-tree > :not(.tree-toggle) { display: none; }
+.neis-ui .neis-tree details { border-bottom: 1px solid var(--neis-line); }
+.neis-ui .neis-tree :is(summary, .tree-leaf, nav > button, .neis-tree-scroll > button) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 31px;
+  position: relative;
+  padding: 5px 10px;
+  border: 0;
+  background: #fff;
+  color: var(--neis-ink);
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.neis-ui .neis-tree summary { padding-right: 27px; font-weight: 750; list-style: none; }
+.neis-ui .neis-tree summary::-webkit-details-marker { display: none; }
+.neis-ui .neis-tree summary:not(:has(> svg, > .tree-arrow))::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  right: 16px;
+  top: calc(50% - 5px);
+  border-right: 2px solid #394773;
+  border-bottom: 2px solid #394773;
+  transform: rotate(45deg);
+}
+.neis-ui .neis-tree details[open] > summary:not(:has(> svg, > .tree-arrow))::after { top: calc(50% - 2px); transform: rotate(225deg); }
+.neis-ui .neis-tree summary > :is(svg, .tree-arrow) { flex: none; margin-inline-start: auto; width: 12px; height: 12px; }
+.neis-ui .neis-tree details[open] > summary, .neis-ui .neis-tree summary.current { background: var(--neis-chrome); color: var(--neis-active); }
+.neis-ui .neis-tree :is(details button:not(.tree-toggle), .tree-leaf) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 37px;
+  padding: 6px 15px;
+  border: 0;
+  background: #fff;
+  color: var(--neis-ink);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+}
+.neis-ui .neis-tree :is(button, a, summary):not(:disabled, .tree-toggle):hover { background: #f0f4fb; }
+.neis-ui .neis-tree :is(button, a):is(.current, [aria-current="page"]):not(.tree-toggle) { color: var(--neis-active); font-weight: 700; }
+.neis-ui :is(.neis-tree > .tree-toggle, .neis-body > .tree-toggle) {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 46px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid #58618a;
+  border-radius: 0 6px 6px 0;
+  background: #2c3879;
+  color: #fff;
+  font-size: 10px;
+}
+.neis-ui .neis-tree > .tree-toggle { left: 100%; }
+.neis-ui .neis-body > .tree-toggle { left: calc(var(--neis-rail-slot) + var(--neis-tree-slot)); }
+.neis-ui .tree-toggle svg { width: 10px; height: 10px; }
+.neis-ui .tree-toggle:empty::before { content: "◀"; }
+.neis-ui .tree-hidden .tree-toggle:empty::before { content: "▶"; }
+.neis-ui .neis-main {
+  grid-area: 1 / 3;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 36px;
+  background: #fff;
+}
+.neis-ui .neis-content {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 15px var(--neis-inset) 23px;
+  background: #fff;
+  overscroll-behavior: contain;
+}
+.neis-ui .neis-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-block: 1px solid #d2d9e1;
+  background: var(--neis-chrome);
+}
+.neis-ui .neis-worktabs {
+  display: flex;
+  align-items: start;
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.neis-ui :is(.neis-tab, .neis-tab-home) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid #c5cfdd;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: #f8fbff;
+  color: var(--neis-ink);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.neis-ui .neis-tab:not(button) { padding: 0 5px; }
+.neis-ui .neis-tab.current { border-bottom: 2px solid var(--neis-active); background: #fff; color: var(--neis-active); }
+.neis-ui .neis-tab > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 1px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.neis-ui .neis-tab > button:hover:not(:disabled) { background: #e8effb; }
+.neis-ui .neis-tab :is(.neis-tab-close, .tab-close, button + button) { min-width: 22px; justify-content: center; color: #5d6a7d; }
+.neis-ui .neis-tab svg { width: 13px; height: 13px; }
+.neis-ui .neis-tab-home { justify-content: center; border-color: var(--neis-active); background: var(--neis-active); color: #fff; padding-inline: 14px; }
+.neis-ui .neis-tab-home:hover:not(:disabled), .neis-ui .neis-tab-home.current { background: #1738b1; }
+.neis-ui .neis-tab-tools { display: flex; align-items: center; align-self: center; flex: none; }
+.neis-ui .neis-tab-tools button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 25px;
+  padding: 2px;
+  border: 1px solid #acb3bd;
+  background: #fff;
+  color: #41516a;
+}
+.neis-ui .neis-tab-tools button + button { margin-inline-start: -1px; }
+.neis-ui .neis-tab-tools button:first-child { border-radius: 4px 0 0 4px; }
+.neis-ui .neis-tab-tools button:last-child { border-radius: 0 4px 4px 0; }
+.neis-ui .neis-tab-tools button:hover:not(:disabled) { background: #e1eaff; }
+.neis-ui .neis-tab-tools svg { width: 13px; height: 13px; }
+
+/* Work-page heading and compact query controls. */
+.neis-ui .neis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 30px;
+  margin-bottom: 25px;
+  gap: 7px 10px;
+}
+.neis-ui .neis-head h1 {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: 13px;
+  color: var(--neis-ink);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.neis-ui .neis-head h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(.625em - 5px);
+  width: 5px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--neis-blue);
+}
+.neis-ui .neis-head-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.neis-ui .neis-head-tools :is(button, .button, .neis-breadcrumb) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 30px;
+  min-height: 29px;
+  padding: 2px 5px;
+  border: 1px solid #b5bac3;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--neis-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.neis-ui .neis-head-tools .neis-breadcrumb { min-width: 0; padding-inline: 9px; border-color: #a0b6e1; text-decoration: none; }
+.neis-ui .neis-head-tools button:hover:not(:disabled) { background: #edf3ff; }
+.neis-ui .neis-head-tools svg { width: 16px; height: 16px; flex: none; }
+.neis-ui .neis-breadcrumb svg { color: #557ed2; }
+.neis-ui .neis-query-block { min-width: 0; margin-bottom: 20px; }
+.neis-ui .neis-stepper {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 2px 2px 4px;
+  margin: -2px -2px 6px;
+  scrollbar-width: thin;
+}
+.neis-ui .neis-stepper button {
+  display: flex;
+  flex: 1 0 112px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 150px;
+  min-height: 80px;
+  padding: 5px 8px;
+  border: 1px solid #b9bfc7;
+  border-radius: 10px;
+  background: #fff;
+  color: #515962;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+}
+.neis-ui .neis-stepper button:hover:not(:disabled, .current) { background: #f1f5ff; border-color: var(--neis-blue); }
+.neis-ui .neis-stepper button:is(.current, [aria-current="step"]) {
+  border: 2px solid #4268f4;
+  padding: 4px 7px;
+  color: #101218;
+  font-weight: 800;
+}
+.neis-ui .neis-stepper button:disabled {
+  opacity: 1;
+  color: #8a9098;
+  background: #fcfcfd;
+  border-color: #c5cbd2;
+}
+.neis-ui .neis-stepper :is(.step-icon, button > svg) {
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  font-style: normal;
+}
+.neis-ui .neis-stepper .step-icon svg { width: 100%; height: 100%; }
+.neis-ui .neis-stepper .step-arrow {
+  display: grid;
+  flex: 0 0 11px;
+  place-items: center;
+  width: 11px;
+  color: #626b75;
+  font-size: 12px;
+}
+.neis-ui .neis-stepper .step-arrow svg { width: 11px; height: 11px; }
+.neis-ui .neis-stepper .step-arrow:empty::before {
+  content: "";
+  border-block: 6px solid transparent;
+  border-inline-start: 10px solid #747d88;
+}
+.neis-ui .neis-stepper:not(:has(.step-arrow)) { gap: 19px; }
+.neis-ui .neis-stepper:not(:has(.step-arrow)) button:not(:last-child) { position: relative; }
+.neis-ui .neis-stepper:not(:has(.step-arrow)) button:not(:last-child)::after {
+  position: absolute;
+  left: calc(100% + 6px);
+  content: "";
+  pointer-events: none;
+  border-block: 6px solid transparent;
+  border-inline-start: 10px solid #747d88;
+}
+.neis-ui .neis-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 9px 12px;
+  margin-bottom: 0;
+  padding: 11px 12px;
+  border-radius: 4px;
+  background: var(--neis-soft);
+}
+.neis-ui .neis-filter:has(> .query-button) { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+.neis-ui .neis-filter:has(> .query-button) > .field:nth-child(n+4) { grid-row: 2; }
+.neis-ui .neis-filter:has(> .query-button) > .field:nth-child(n+7) { grid-row: auto; }
+.neis-ui .neis-filter .field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(64px, 1.15fr);
+  align-items: center;
+  gap: 4px 9px;
+  min-width: 0;
+  color: var(--neis-ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: right;
+  line-height: 1.25;
+}
+.neis-ui .neis-filter .field.required { color: #a42240; }
+.neis-ui .neis-filter .field.required > :is(span, b, strong):first-child::before { content: "*"; }
+.neis-ui .neis-filter .field.required :is(input, select) {
+  background-image: linear-gradient(135deg, #cb5363 0 48%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position: 2px 2px;
+  background-size: 5px 5px;
+}
+.neis-ui .neis-filter :where(input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  padding: 3px 6px;
+  border-color: #7e8791;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--neis-ink);
+  text-align: left;
+}
+.neis-ui .neis-filter > .query-button { grid-column: -2 / -1; grid-row: 1; min-height: 30px; padding: 3px 13px; }
+.neis-ui :is(.neis-content .button, .neis-filter .query-button) {
+  border: 1px solid #a8b0ba;
+  border-radius: 4px;
+  min-height: 29px;
+  padding: 4px 9px;
+  background: #f5f6f8;
+  color: var(--neis-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.neis-ui :is(.neis-content .button, .neis-filter .query-button):not(:disabled):hover { background: #e7eeff; }
+.neis-ui :is(.neis-content .button.primary, .neis-filter .query-button) { border-color: #3558cc; background: #345bd8; color: #fff; }
+.neis-ui :is(.neis-content .button.primary, .neis-filter .query-button):not(:disabled):hover { background: #2649bf; }
+.neis-ui .neis-content .button.danger { border-color: #d6a9a9; background: #fff7f7; color: #9e242e; }
+.neis-ui .neis-content .button.link { min-height: 23px; padding: 2px 4px; border-color: transparent; background: transparent; color: var(--neis-active); }
+.neis-ui .neis-content .button:disabled { opacity: 1; border-color: #b5bcc7; background: #b6beca; color: #29384c; }
+.neis-ui .neis-instructions {
+  position: relative;
+  padding: 9px 26px 7px 0;
+  margin-top: 11px;
+  color: #303641;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.neis-ui .neis-instructions p + p { margin-top: 1px; }
+.neis-ui .neis-instructions :is(.neis-note-close, .note-close, button:last-child) {
+  position: absolute;
+  top: 7px;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid #c6ccd3;
+  border-radius: 3px;
+  background: #fff;
+  color: #46566e;
+  font-size: 15px;
+  line-height: 1;
+}
+.neis-ui .neis-query-fold {
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-height: 16px;
+  margin-top: 0;
+  border-top: 1px solid var(--neis-line);
+}
+.neis-ui :is(button.neis-query-fold, .neis-query-fold > button) {
+  min-width: 55px;
+  min-height: 16px;
+  margin: 0 auto;
+  padding: 0 7px;
+  border: 1px solid #606a93;
+  border-radius: 0 0 4px 4px;
+  background: #2c3879;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+}
+.neis-ui button.neis-query-fold::before {
+  content: "";
+  position: absolute;
+  inset: -1px 50% auto auto;
+  z-index: -1;
+  width: 0;
+  border-top: 1px solid var(--neis-line);
+}
+.neis-ui .neis-query-fold svg { width: 10px; height: 10px; }
+.neis-ui .neis-query-block:has(> button.neis-query-fold) { position: relative; }
+.neis-ui .neis-query-block:has(> button.neis-query-fold)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 15px;
+  border-top: 1px solid var(--neis-line);
+  pointer-events: none;
+}
+
+/* Grids are flat and bounded; only the data surface scrolls. */
+.neis-ui .neis-data { min-width: 0; }
+.neis-ui .neis-data .card {
+  min-width: 0;
+  margin-bottom: 13px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+.neis-ui .neis-data .sectionhead { min-height: 31px; padding: 0 0 5px; border-bottom: 0; gap: 6px; }
+.neis-ui .neis-data :is(.sectionhead h2, .neis-pane h2) { color: var(--neis-ink); font-size: 14px; font-weight: 750; }
+.neis-ui .neis-data .sectionhead .toolbar { margin-inline-start: auto; }
+.neis-ui .neis-data .toolbar { gap: 5px; }
+.neis-ui .neis-data .pad { padding: 10px 12px; }
+.neis-ui .neis-data .filter:not(.neis-filter) { padding: 7px 10px; gap: 7px 10px; border: 1px solid var(--neis-line); background: var(--neis-soft); }
+.neis-ui .neis-data .field { color: var(--neis-ink); font-size: 12px; }
+.neis-ui .neis-data .field :is(input, select) { min-height: 28px; border-color: #a2aab4; border-radius: 3px; padding: 3px 5px; }
+.neis-ui .neis-data .table-wrap {
+  overflow: auto;
+  max-height: min(480px, 62vh);
+  border: 1px solid var(--neis-line);
+  border-radius: 4px 4px 0 0;
+  background: #fff;
+}
+.neis-ui .neis-data .table-wrap.roomy { max-height: none; }
+.neis-ui .neis-data table { min-width: 100%; color: var(--neis-ink); font-size: 13px; }
+.neis-ui .neis-data :is(th, td) { padding: 5px 8px; height: 31px; border-color: #dde1e6; }
+.neis-ui .neis-data th { height: 35px; background: #ebeff2; color: var(--neis-ink); border-bottom-color: #b6bdc6; font-weight: 650; }
+.neis-ui .neis-data tbody tr:nth-child(even) { background: #fafbfc; }
+.neis-ui .neis-data tbody tr:hover { background: #edf3ff; }
+.neis-ui .neis-data tbody tr:has(.grid-empty):hover { background: #fff; }
+.neis-ui .neis-data :is(.grid-empty, .empty) {
+  height: 236px;
+  padding: 27px 10px;
+  background: #fff;
+  color: #606b70;
+  text-align: center;
+  vertical-align: middle;
+  white-space: normal;
+  font-size: 13px;
+}
+.neis-ui .neis-data .empty { display: grid; place-content: center; min-height: 110px; height: auto; border: 1px solid var(--neis-line); }
+.neis-ui .grid-empty-icon { display: block; width: 49px; height: 49px; margin: 0 auto 9px; }
+.neis-ui .grid-empty-icon svg { width: 100%; height: 100%; }
+.neis-ui .neis-data .toolbar-footer { padding: 6px 8px; gap: 5px; border: 1px solid var(--neis-line); border-top: 0; background: #f7f9fb; color: var(--neis-muted); }
+.neis-ui .neis-data .hint { border-radius: 3px; border-color: #d3dff3; background: #f2f6fc; }
+.neis-ui .neis-data .statusline { padding: 6px 8px; }
+.neis-ui .neis-panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: stretch; gap: 15px; }
+.neis-ui .neis-pane { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
+.neis-ui .neis-pane > .table-wrap { flex: 1 1 auto; }
+.neis-ui .neis-pane:nth-child(2):not(:has(> .toolbar, > .sectionhead, > h2, > .card)) { padding-top: 27px; }
+.neis-ui .neis-panes .neis-pane > .toolbar { min-height: 29px; }
+.neis-ui .neis-panes .neis-pane > .toolbar .button { padding-inline: 12px; }
+
+/* Practice home dashboard. */
+.neis-ui .neis-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.neis-ui :is(.neis-home-left, .neis-home-right) { display: grid; gap: 13px; min-width: 0; }
+.neis-ui .neis-home-box {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--neis-line);
+  border-top: 2px solid #5980e2;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
+}
+.neis-ui .neis-home-box :is(h1, h2, h3) { margin-bottom: 7px; color: var(--neis-ink); font-size: 15px; font-weight: 800; }
+.neis-ui .neis-home-box :is(p, li) { color: #47586d; font-size: 13px; line-height: 1.5; }
+.neis-ui .neis-home-box ul { padding-inline-start: 18px; }
+.neis-ui .neis-home-box :is(.kpi, .step) { min-width: 0; border-color: var(--neis-line); border-radius: 4px; background: #f7f9fc; box-shadow: none; }
+.neis-ui .neis-calendar .table-wrap, .neis-ui .neis-calendar.table-wrap { max-height: none; border: 1px solid var(--neis-line); border-radius: 3px; }
+.neis-ui .neis-calendar table, .neis-ui table.neis-calendar { min-width: 0; table-layout: fixed; }
+.neis-ui .neis-calendar :is(th, td) { height: 28px; padding: 4px 2px; border-color: var(--neis-line); white-space: normal; }
+.neis-ui .neis-calendar th { background: var(--neis-soft); color: var(--neis-ink); }
+.neis-ui .neis-calendar :is(.today, [aria-current="date"]) { background: #e3ecff; color: var(--neis-active); font-weight: 800; }
+
+@media (max-width: 1050px) {
+  .neis-ui { --neis-inset: 19px; }
+  .neis-ui .neis-head { margin-bottom: 20px; }
+  .neis-ui .neis-filter .field { grid-template-columns: minmax(0, 1fr); text-align: left; }
+}
+@media (max-width: 860px) {
+  .neis-ui { --neis-logo-w: 150px; --neis-tree-w: 184px; --neis-inset: 15px; }
+  .neis-ui .neis-brand { padding-inline: 9px; font-size: 16px; }
+  .neis-ui .neis-brand :where(svg, img, .mark, .neis-brand-mark) { width: 34px; height: 34px; flex-basis: 34px; }
+  .neis-ui .neis-topnav button { padding-inline: 7px; font-size: 14px; }
+  .neis-ui :is(.neis-filter, .neis-filter:has(> .query-button)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .neis-ui .neis-filter:has(> .query-button) > .field:nth-child(n), .neis-ui .neis-filter > .query-button { grid-row: auto; }
+  .neis-ui .neis-home { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .neis-ui { --neis-logo-w: 105px; --neis-rail-w: 42px; --neis-inset: 12px; }
+  .neis-ui .neis-brand { gap: 5px; font-size: 13px; padding-inline: 6px; }
+  .neis-ui .neis-brand small { font-size: 9px; }
+  .neis-ui .neis-brand :where(svg, img, .mark, .neis-brand-mark) { width: 23px; height: 23px; flex-basis: 23px; }
+  .neis-ui .neis-brand :where(.mark, .neis-brand-mark) svg { width: 16px; height: 16px; }
+  .neis-ui > .neis-body { grid-template: minmax(0, 118px) minmax(0, 1fr) / var(--neis-rail-slot) minmax(0, 1fr); }
+  .neis-ui > .neis-body.tree-hidden { grid-template-rows: 0 minmax(0, 1fr); }
+  .neis-ui .neis-rail { grid-area: 1 / 1 / 3 / 2; gap: 4px; }
+  .neis-ui .neis-rail button { min-height: 34px; }
+  .neis-ui .neis-rail .neis-fit { min-height: 29px; }
+  .neis-ui .neis-rail svg { width: 21px; height: 21px; }
+  .neis-ui .neis-tree { grid-area: 1 / 2; border-right: 0; border-bottom: 1px solid var(--neis-edge); }
+  .neis-ui .neis-tree :is(nav, .neis-tree-scroll) { max-height: 100%; padding-inline-end: 15px; }
+  .neis-ui .neis-tree > .tree-toggle, .neis-ui .neis-body > .tree-toggle {
+    inset: 0 2px auto auto;
+    width: 28px;
+    height: 28px;
+    transform: none;
+    border-radius: 0 0 4px 4px;
+  }
+  .neis-ui .neis-tree > .tree-toggle { top: 0; }
+  .neis-ui .tree-hidden .neis-main { padding-top: 17px; }
+  .neis-ui .neis-main { grid-area: 2 / 2; }
+  .neis-ui .neis-head { margin-bottom: 14px; }
+  .neis-ui .neis-head h1 { font-size: 18px; }
+  .neis-ui .neis-stepper button { min-height: 62px; flex-basis: 100px; font-size: 12px; }
+  .neis-ui .neis-panes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .neis-ui .neis-pane:nth-child(2):not(:has(> .toolbar, > .sectionhead, > h2, > .card)) { padding-top: 0; }
+  .neis-ui .neis-data .grid-empty { height: 145px; }
+  .neis-ui .neis-home-box .kpis { grid-template-columns: minmax(0, 1fr); }
+  .neis-ui .neis-tabs { padding-inline: 4px; gap: 3px; }
+  .neis-ui .neis-worktabs { gap: 4px; }
+}
+@media (max-width: 380px) {
+  .neis-ui .neis-tab-tools button { width: 21px; }
+  .neis-ui .neis-content { padding-inline: 8px; }
+}
+@media print {
+  .neis-ui, .neis-ui > .neis-body, .neis-ui .neis-main { display: block; height: auto; overflow: visible; }
+  .neis-ui :is(.neis-top, .neis-rail, .neis-tree, .tree-toggle, .neis-tabs, .neis-head-tools, .neis-query-block) { display: none !important; }
+  .neis-ui .neis-content { padding: 0; overflow: visible; }
+  .neis-ui .neis-data .table-wrap { max-height: none; overflow: visible; }
+  .neis-ui .neis-data th { position: static; }
+}
+
+/* Also support the workspace's explicit scroll, filter, and tab wrappers. */
+.neis-ui > .neis-top { position: relative; }
+.neis-ui .neis-brand { border-top: 0; border-left: 0; text-align: left; }
+.neis-ui .neis-school :is(b, strong) { padding: 1px 5px; border: 1px solid #fff; border-radius: 4px; font-size: 14px; }
+.neis-ui .neis-top-actions a { color: #fff; font-size: 12px; }
+.neis-ui .neis-role-select select { min-width: 112px; }
+.neis-ui .neis-menu-pop {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: var(--neis-logo-w);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - var(--neis-logo-w));
+  padding: 8px 10px;
+  border: 1px solid #9aaacc;
+  border-radius: 0 0 5px 5px;
+  background: #fff;
+  box-shadow: 0 4px 12px #243f671f;
+}
+.neis-ui .neis-tree .tree-out { padding: 7px 15px; color: var(--neis-muted); font-size: 12px; }
+.neis-ui .neis-scroll { overflow: auto; min-width: 0; min-height: 0; overscroll-behavior: contain; }
+.neis-ui .neis-scroll > .neis-content { overflow: visible; min-height: 100%; }
+.neis-ui .neis-tab-home:not(button) { padding: 0; }
+.neis-ui .neis-tab-home > button {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 2px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.neis-ui .neis-worktabs :is(.neis-tab-home > button, .neis-tab > button):focus-visible { outline-color: currentColor; }
+.neis-ui .neis-head-tools button.starred { color: #754c06; background: #fff3ce; }
+.neis-ui .neis-filter:has(> .neis-filter-fields) { grid-template-columns: minmax(0, 1fr) auto; }
+.neis-ui .neis-filter-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 12px; min-width: 0; }
+.neis-ui .neis-filter-fields .field.required:not(:has(> :is(span, b, strong):first-child)) { font-weight: 750; }
+.neis-ui .neis-filter .field :is(select, input:not([type="checkbox"])) { min-height: 30px; font-weight: 500; }
+.neis-ui .neis-filter .field.required > select {
+  appearance: none;
+  padding-inline-end: 22px;
+  background-image: linear-gradient(135deg, #cb5363 0 48%, transparent 50%), linear-gradient(45deg, transparent 50%, #626b77 51%), linear-gradient(135deg, #626b77 49%, transparent 50%);
+  background-position: 2px 2px, calc(100% - 12px) 52%, calc(100% - 8px) 52%;
+  background-size: 5px 5px, 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+.neis-ui .neis-home-box .sectionhead { padding: 0 0 8px; margin-bottom: 7px; }
+.neis-ui .neis-home-box .sectionhead :is(h1, h2, h3) { margin: 0; }
+.neis-ui .neis-home-box .table-wrap:not(.neis-calendar) { border: 1px solid var(--neis-line); }
+.neis-ui .neis-home-box .table-wrap:not(.neis-calendar) table { min-width: 100%; }
+.neis-ui .neis-calendar td { height: 43px; vertical-align: top; }
+.neis-ui .neis-calendar td small { display: block; font-size: 10px; }
+.neis-ui .neis-calendar .sun { color: #a62c40; }
+.neis-ui .neis-calendar .sat { color: var(--neis-active); }
+.neis-ui .neis-calendar .dim { color: #687383; background: #f5f6f8; }
+@media (max-width: 860px) {
+  .neis-ui .neis-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .neis-ui .neis-filter:has(> .neis-filter-fields) > .query-button { grid-row: 1; }
+}
+@media (max-width: 420px) {
+  .neis-ui .neis-filter:has(> .neis-filter-fields) { grid-template-columns: minmax(0, 1fr); }
+  .neis-ui .neis-filter:has(> .neis-filter-fields) > .query-button { grid-column: 1; grid-row: 2; justify-self: end; }
+}
+@media print {
+  .neis-ui .neis-scroll { overflow: visible; }
+}
+
+/* Keep page zoom local to the work surface and leave navigation at its set size. */
+.neis-ui .neis-scroll > .neis-content { min-height: 0; }
+.neis-ui .neis-content[data-zoom="0.85"] { zoom: .85; }
+.neis-ui .neis-content[data-zoom="0.9"] { zoom: .9; }
+.neis-ui .neis-content[data-zoom="0.95"] { zoom: .95; }
+.neis-ui .neis-content[data-zoom="1.05"] { zoom: 1.05; }
+.neis-ui .neis-content[data-zoom="1.1"] { zoom: 1.1; }
+.neis-ui .neis-content[data-zoom="1.15"] { zoom: 1.15; }
+.neis-ui .neis-content[data-zoom="1.2"] { zoom: 1.2; }
+.neis-ui :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline-width: 2px; }
+@media print {
+  .neis-ui .neis-content[data-zoom] { zoom: 1; }
+}
+
+/* Top-level role navigation and large hover menu. */
+.neis-ui { --role-row-base: 38px; --role-row-extra: 33px; --role-header-h: calc(36px + 2 * var(--role-row-base)); grid-template-rows: var(--role-header-h) minmax(0,1fr); }
+.neis-ui > .neis-top { position: relative; grid-template-rows: 36px calc(2 * var(--role-row-base)); }
+.neis-ui .neis-role-menu { position: relative; grid-area: 2 / 2; z-index: 5; }
+.neis-ui .neis-role-menu .neis-topnav { position: relative; display: block; padding: 0; border-bottom: 1px solid #777f89; overflow: visible; background: #fff; }
+.neis-ui .neis-role-row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); min-height: var(--role-row-base); padding: 0 6px; }
+.neis-ui .neis-role-row-0 { grid-template-columns: repeat(7,max-content); justify-content: start; column-gap: clamp(6px,1.35vw,24px); }
+.neis-ui .neis-role-row:is(.role-row-2,.role-row-3) { min-height: var(--role-row-extra); }
+.neis-ui .neis-role-menu:not(.expanded) .neis-role-row:is(.role-row-2,.role-row-3) { display: none; }
+.neis-ui .neis-topnav .neis-role-row button { display: flex; align-items: center; justify-content: flex-start; padding: 0 10px; min-height: inherit; text-align: left; font-size: clamp(13px,1.27vw,20px); }
+.neis-ui .neis-topnav .neis-role-row .hovered { color: #345bd8; background: #f1f4ff; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.neis-ui .neis-mega { position: absolute; top: calc(2 * var(--role-row-base) + 2 * var(--role-row-extra)); inset-inline: 0; z-index: 1; background: #fff; border: 1px solid #a8b4c5; border-top-color: #717984; border-radius: 0 0 7px 7px; box-shadow: 0 9px 24px #263d6233; max-height: calc(100dvh - 36px - 2 * var(--role-row-base) - 2 * var(--role-row-extra) - 16px); min-height: 85px; overflow: auto; overscroll-behavior: contain; }
+.neis-ui .neis-mega-inner { padding: 10px 22px 20px; }
+.neis-ui .neis-mega-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 27px; margin-bottom: 3px; color: #42556f; font-size: 12px; font-weight: 700; }
+.neis-ui .neis-mega-top button { display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 5px; border: 1px solid #bac5d2; border-radius: 5px; background: white; color: #40516a; font-size: 19px; }
+.neis-ui .neis-group-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); gap: 17px; margin: 2px 0 22px; align-items: start; }
+.neis-ui .neis-group-row:last-child { margin-bottom: 0; }
+.neis-ui .neis-mega-inner.wide .neis-group-row:nth-child(2) { grid-template-columns: .65fr 1fr 1.15fr 1.45fr 1.44fr; }
+.neis-ui .neis-menu-group { min-width: 0; }
+.neis-ui .neis-menu-group h2 { margin: 0 0 5px; font-size: 15px; font-weight: 810; color: #172a49; }
+.neis-ui .neis-menu-group h2 .button { font-weight: inherit; font-size: inherit; }
+.neis-ui .neis-menu-group ul { list-style: none; padding: 0; margin: 0; }
+.neis-ui .neis-menu-group button { display: inline-flex; align-items: center; justify-content: flex-start; padding: 3px 0; width: auto; min-height: 26px; border: 0; border-radius: 2px; background: none; color: #172a49; text-align: left; font-size: 13px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+.neis-ui .neis-menu-group button:hover { color: #365de6; text-decoration: underline; text-underline-offset: 3px; }
+.neis-ui .neis-mega :is(button,a):focus-visible { outline-offset: 1px; }
+@media(max-width:1050px) {
+ .neis-ui .neis-role-row-0 { grid-template-columns: repeat(7,max-content); column-gap: 2px; overflow-x: auto; scrollbar-width: thin; }
+ .neis-ui .neis-topnav .neis-role-row button { padding-inline: 5px; }
+}
+@media(max-width:700px) {
+ .neis-ui { --role-row-base: 34px; --role-row-extra: 34px; }
+ .neis-ui .neis-role-row { grid-template-columns: repeat(4,max-content); justify-content: start; column-gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+ .neis-ui .neis-role-row-0 { grid-template-columns: repeat(7,max-content); }
+ .neis-ui .neis-mega { inset-inline-start: calc(-1 * var(--neis-logo-w)); }
+ .neis-ui .neis-mega-inner { padding-inline: 15px; }
+ .neis-ui .neis-mega-inner.wide .neis-group-row:nth-child(2) { grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); }
+}
+
+/* Reversible December training scope. */
+.neis-ui .neis-top-actions .neis-training-toggle{border-color:#dce5ff;color:#164483;background:#f0f5ff;font-weight:750;white-space:nowrap}
+.neis-ui .neis-training-mode{font-size:11px;font-weight:750;color:#fff;white-space:nowrap}
+.neis-ui.neis-training .neis-mega{top:calc(2 * var(--role-row-base));max-height:calc(100dvh - 36px - 2 * var(--role-row-base) - 14px)}
+.neis-ui .neis-training-tree{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:10px 12px 7px;background:#edf4ff;color:#184980;font-size:12px;border-bottom:1px solid #cedbee}
+.neis-ui .neis-training-tree button{border:0;background:transparent;color:#225aa2;padding:0;font-size:11px;text-decoration:underline}
+.neis-ui .neis-training-home{padding:13px 16px;margin-bottom:14px;border:1px solid #c9dbf3;border-left:4px solid #4269e8;background:#f4f8ff}
+.neis-ui .neis-training-home h2{font-size:17px;margin-bottom:3px}.neis-ui .neis-training-home p{font-size:12px;color:#405772;margin-bottom:8px}
+
+/* Local guidance, displayed on pointer hover or keyboard focus. */
+.lab-tooltip{position:fixed;z-index:9999;box-sizing:border-box;max-width:min(340px,calc(100vw - 20px));padding:9px 12px;border:1px solid #73a0df;border-radius:6px;box-shadow:0 4px 12px #12294733;background:#173459;color:#fff;font:500 13px/1.55 Arial,'Malgun Gothic',system-ui,sans-serif;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
+.lab-tooltip[hidden]{display:none!important}
+.neis-ui .assessment-entry select{min-width:110px}
+</style></head><body><div id="app"><main class="loading">교무업무 실습실을 불러오는 중입니다…</main></div><div id="toast" aria-live="polite" aria-atomic="true"></div><dialog id="modal"><div id="modal-content"></div><form method="dialog" class="modal-footer"><button class="button">닫기</button></form></dialog><script>
+/* NEIS practice engine: fictional records and simplified educational rules.
+ * Not an official NEIS scoring specification or a production grade calculator.
+ */
+(function (root) {
+  'use strict';
+
+  const assessments = [
+    { id: 'mid', name: '1차 정기시험', max: 100, weight: 30 },
+    { id: 'fin', name: '2차 정기시험', max: 100, weight: 30 },
+    { id: 'pr', name: '수행평가', max: 50, weight: 40 }
+  ];
+  const byId = Object.fromEntries(assessments.map(item => [item.id, item]));
+  const catalog = {
+    1: [{ id: 'kor1', name: '공통국어1' }, { id: 'math1', name: '공통수학1' }],
+    2: [{ id: 'lit', name: '문학' }, { id: 'alg', name: '대수' }],
+    3: [{ id: 'read', name: '독서' }, { id: 'calc', name: '미적분' }]
+  };
+  const templates = [
+    [96, 94, 48], [96, 94, 48], [98, 92, 48], [93, 89, 45],
+    [78, 92, 44], [86, 87, 41], [84, 75, 43], [69, 81, 37],
+    [84, 73, 36], [64, 78, 36], [63, 70, 32], [68, 55, 35],
+    [49, 53, 28], [72, 45, 30], [38, 41, 21], [52, 55, 34],
+    [76, 68, 42], [61, 63, 37]
+  ];
+  const reasons = new Set(['인정결시', '질병결시', '미인정결시']);
+  const rankBands = {
+    five: [10, 34, 66, 90, 100],
+    nine: [4, 11, 23, 40, 60, 77, 89, 96, 100]
+  };
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const cutoffs = [90, 80, 70, 60];
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const round = (value, places = 2) => Number(value.toFixed(places));
+  const mean = values => values.length
+    ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+  function number(value) {
+    if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+
+  function subjects(grade) {
+    return (catalog[Number(grade)] || []).map(subject => ({ ...subject, level: 5 }));
+  }
+
+  function students(grade, subjectId) {
+    const g = Number(grade);
+    const courses = subjects(g);
+    const course = subjectId == null ? 0 : courses.findIndex(subject => subject.id === subjectId);
+    if (!courses.length || course < 0) return [];
+    const count = 15 + g;
+    return templates.slice(0, count).map((template, i) => {
+      const num = String(i + 1).padStart(2, '0');
+      const room = i < Math.ceil(count / 2) ? 1 : 2;
+      const shift = (g - 1) * 2 + course;
+      const offset = i < 3 ? 0 : ((i * 3 + shift * 5) % 9) - 4;
+      const scores = {
+        mid: clamp(template[0] - shift + offset, 0, 100),
+        fin: clamp(template[1] + course - offset, 0, 100),
+        pr: clamp(template[2] - (g - 1) + (i < 3 ? course : (i + shift) % 4 - 1), 0, 50)
+      };
+      const absences = {};
+      const missing = [
+        [4 + (shift % 3), course ? 'fin' : 'mid', '인정결시'],
+        [8 + (shift % 2), course ? 'mid' : 'fin', '질병결시'],
+        [11 + (shift % 2), 'pr', '미인정결시'],
+        [count - 1, 'mid', '인정결시'],
+        [count - 1, 'fin', '질병결시'],
+        [count - 1, 'pr', '인정결시']
+      ];
+      for (const [index, id, reason] of missing) {
+        if (index !== i) continue;
+        scores[id] = null;
+        absences[id] = reason;
+      }
+      const total = 48;
+      const attended = i === count - 1 ? 26 : i === 14 ? 30 : i === 13 ? 32 : total - (i * 5 + g) % 6;
+      return {
+        id: `g${g}-${num}`, name: `연습학생${num}`, room,
+        track: i % 2 ? '자연계열' : '인문계열',
+        dept: i % 4 < 2 ? '일반과' : '융합과',
+        attended, total, scores, absences
+      };
+    });
+  }
+
+  function seed() {
+    return { terms: {} };
+  }
+
+  function itemsFor(settings) {
+    const items = settings.items ?? assessments;
+    if (!Array.isArray(items)) throw new Error('평가 항목 설정을 확인하세요.');
+    const seen = new Set();
+    return items.map(item => {
+      if (!item || typeof item.id !== 'string' || !item.id || seen.has(item.id)) {
+        throw new Error('평가 항목은 이름을 확인하고 중복 없이 선택하세요.');
+      }
+      seen.add(item.id);
+      const fallback = Object.hasOwn(byId, item.id) ? byId[item.id] : {};
+      const max = number(item.max ?? fallback.max);
+      const weight = number(item.weight ?? fallback.weight);
+      const name = item.name || fallback.name || item.id;
+      if (max === null || max <= 0) throw new Error(`${name}: 만점은 0보다 커야 합니다.`);
+      if (weight === null || weight < 0 || weight > 100) throw new Error(`${name}: 반영 비율은 0~100 사이여야 합니다.`);
+      return { id: item.id, name, max, weight, reference: item.reference };
+    });
+  }
+
+  function actual(student, item) {
+    // A numeric 0 is a real score, but an absence flag excludes a stale input.
+    if (reasons.has(student.absences?.[item.id])) return null;
+    const value = number(student.scores?.[item.id]);
+    return value === null ? null : clamp(value, 0, item.max);
+  }
+
+  function recognize(studentsList, settings = {}) {
+    const targets = itemsFor(settings);
+    const rules = settings.rules ?? {};
+    const normal = rules.normal ?? 'ratio';
+    const all = rules.all ?? 'mean';
+    const pct = (value, fallback) => clamp(number(value) ?? fallback, 0, 100) / 100;
+    const deduction = Math.max(0, number(rules.deduction) ?? 1);
+    // Unselected baseline assessments are still available for recognition.
+    const allItems = new Map([...assessments, ...targets].map(item => [item.id, item]));
+    const stats = new Map();
+    for (const [id, item] of allItems) {
+      const values = studentsList.map(student => actual(student, item)).filter(value => value !== null);
+      stats.set(id, { mean: mean(values), low: values.length ? Math.min(...values) : null });
+    }
+    const points = [];
+    for (const student of studentsList) {
+      const hasAnyActual = Array.from(allItems.values()).some(item => actual(student, item) !== null);
+      for (const target of targets) {
+        const reason = student.absences?.[target.id];
+        if (!reasons.has(reason)) continue;
+        const targetStats = stats.get(target.id);
+        let base = 0;
+        let score = 0;
+        if (!hasAnyActual && all === 'zero') {
+          // The explicit all-absent zero setting takes priority.
+        } else if (reason === '미인정결시') {
+          base = targetStats.low ?? 0;
+          score = base * pct(rules.unexcused, 100) - deduction;
+        } else {
+          const refId = typeof target.reference === 'object' ? target.reference?.id : target.reference;
+          const preferred = allItems.get(refId);
+          // An explicit but unavailable reference uses the configured fallback.
+          const ref = preferred && preferred.id !== target.id ? preferred : refId ? null
+            : Array.from(allItems.values()).find(item => item.id !== target.id && actual(student, item) !== null);
+          const achieved = ref ? actual(student, ref) : null;
+          const refMean = ref ? stats.get(ref.id).mean : null;
+          if (achieved !== null && normal === 'reference') {
+            // Rescale the reference percentage when assessment maxima differ.
+            base = achieved / ref.max * target.max;
+          } else if (achieved !== null && normal === 'ratio' && refMean > 0 && targetStats.mean !== null) {
+            base = achieved * targetStats.mean / refMean;
+          } else if ((normal === 'mean' && hasAnyActual) || all === 'mean') {
+            base = targetStats.mean ?? 0;
+          }
+          score = base * (reason === '인정결시' ? pct(rules.excused, 100) : pct(rules.sick, 80));
+        }
+        points.push({ studentId: student.id, assessmentId: target.id, reason, base: round(base),
+          score: round(clamp(score, 0, target.max)) });
+      }
+    }
+    return points;
+  }
+
+  function calculate(studentsList, settings = {}) {
+    const items = itemsFor(settings);
+    if (!items.length) return { rows: [], groups: [] };
+    const selected = Array.isArray(settings.students) ? new Set(settings.students.map(String)) : null;
+    const included = new Map();
+    for (const student of studentsList) {
+      const id = String(student.id);
+      if (!selected || selected.has(id)) included.set(id, student);
+    }
+    const grade = Number(settings.grade) || 1;
+    const thresholds = cutoffs.map((value, i) => number(settings.thresholds?.[i]) ?? value);
+    const bands = grade === 3 ? rankBands.nine : rankBands.five;
+    const priority = items.some(item => item.id === settings.tie) ? settings.tie : null;
+    const recognized = new Map();
+    for (const point of settings.points ?? []) {
+      const score = number(point.score);
+      if (score === null) continue;
+      const id = String(point.studentId);
+      if (!recognized.has(id)) recognized.set(id, new Map());
+      recognized.get(id).set(point.assessmentId, score);
+    }
+    const groupFor = student => {
+      switch (settings.unit) {
+        case 'grade': return `${grade}학년`;
+        case 'track': return student.track || '미지정';
+        case 'dept': return student.dept || '미지정';
+        default: return '전체';
+      }
+    };
+
+    const buckets = new Map();
+    for (const [key, student] of included) {
+      let sum = 0;
+      let tieScore = -Infinity;
+      for (const item of items) {
+        const value = actual(student, item) ?? recognized.get(key)?.get(item.id);
+        if (value == null) {
+          if (settings.semester) {
+            const absence = student.absences?.[item.id];
+            throw new Error(`${student.name || key}의 ${item.name} 점수가 없습니다${absence ? ` (${absence})` : ''}. 결시 인정점을 먼저 산출하거나 입력하세요.`);
+          }
+          continue; // Partial preview: do not silently renormalize the weights.
+        }
+        const score = clamp(value, 0, item.max);
+        sum += score / item.max * item.weight;
+        if (item.id === priority) tieScore = round(score, 4);
+      }
+      const exact = round(sum, 4);
+      const total = round(exact);
+      const raw = Math.round(exact);
+      const letter = thresholds.findIndex(cutoff => raw >= cutoff);
+      const achievement = letters[letter < 0 ? letters.length - 1 : letter];
+      const group = groupFor(student);
+      if (!buckets.has(group)) buckets.set(group, []);
+      buckets.get(group).push({ id: student.id, name: student.name, room: student.room,
+        group, total, raw, achievement, exact, tieScore });
+    }
+
+    const rows = [];
+    const groups = [];
+    const sameRank = (a, b) => a.exact === b.exact && a.tieScore === b.tieScore;
+    for (const [name, entries] of buckets) {
+      // ID sorting is for stable display and never resolves an academic tie.
+      entries.sort((a, b) => b.exact - a.exact || (a.tieScore === b.tieScore ? 0 : b.tieScore - a.tieScore)
+        || String(a.id).localeCompare(String(b.id)));
+      const count = entries.length;
+      const avg = mean(entries.map(row => row.raw));
+      const average = round(avg);
+      const sd = round(Math.sqrt(mean(entries.map(row => (row.raw - avg) ** 2))));
+      const distribution = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+      for (let start = 0; start < count;) {
+        let end = start + 1;
+        while (end < count && sameRank(entries[start], entries[end])) end++;
+        const rank = start + 1;
+        const tied = end - start;
+        const midrank = rank + (tied - 1) / 2;
+        // Round the cumulative headcount for unique ranks; assess unresolved
+        // ties by midrank percentile. This is a teaching simplification.
+        const index = bands.findIndex(limit => tied > 1 ? midrank * 100 <= limit * count
+          : rank <= Math.round(limit * count / 100));
+        const rankGrade = settings.dot && count <= (grade === 3 ? 13 : 5)
+          ? '·' : index < 0 ? bands.length : index + 1;
+        for (let i = start; i < end; i++) {
+          const { exact, tieScore, ...entry } = entries[i];
+          rows.push({ ...entry, rank, tied, rankGrade, count, average, sd });
+          distribution[entry.achievement]++;
+        }
+        start = end;
+      }
+      for (const letter of letters) distribution[letter] = round(distribution[letter] * 100 / count, 1);
+      groups.push({ name, count, average, sd, distribution });
+    }
+    return { rows, groups };
+  }
+
+  const Lab = { assessments, subjects, students, seed, recognize, calculate };
+  root.Lab = Lab;
+  if (typeof module === 'object' && module.exports) module.exports = Lab;
+})(globalThis);
+
+</script><script>
+'use strict';
+const $=s=>document.querySelector(s), app=$('#app'), engine=globalThis.Lab;
+const pagesHome = () => location.pathname + location.search;
+const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=(cond,msg)=>{if(!cond)throw Error(msg);};
+const names={home:'실습 홈',basis:'성적산출기준명관리',assessment:'정기시험·수행평가 마감관리',items:'성적산출대상(고사/영역)관리',students:'성적산출학생관리',rules:'결시생인정점부여기준관리',unit:'성적산출단위관리',cuts:'분할점수산출결과',ties:'동점자처리규정등록',estimated:'학기말추정분할점수산출',estimatedClose:'학기말추정분할점수마감관리',absence:'결시생인정점관리',calc:'과목별성적산출',liberal:'교양교과이수관리',close:'성적산출마감관리',report:'개인별성적일람표조회',notes:'과목별세부능력및특기사항',attendance:'학기별과목출결마감',guidance:'최소성취수준보장지도(추가학습)이수관리',transfer:'전입생 성적관리',delegate:'위탁·현장실습학생 자료관리',school:'학생부반영'};
+const paths={assessment:'정기시험·수행평가',estimated:'분할점수',estimatedClose:'분할점수',absence:'성적처리 › 성적산출관리',calc:'성적처리 › 성적산출관리',liberal:'성적처리',close:'성적처리',notes:'성적처리',guidance:'성적처리',report:'성적조회/통계 › 학기말성적조회',attendance:'학적 › 출결관리 › 과목별출결관리',transfer:'학적 › 전입관리 › 전입자료관리',delegate:'학적 › 위탁·현장실습학생관리',school:'학생부 › 학교생활기록부'};
+const help={assessment:[24,'고사/영역을 교과 마감한 뒤 업무담당자 마감과 모의 결재까지 완료합니다. 고사나 영역을 선택해 학생별 점수 또는 결시명칭을 입력하고 저장하세요.'],basis:[19,'학기말 기준명은 학기당 하나만 등록합니다. 정기시험 석차용은 학생부 미반영으로 등록합니다.'],items:[24,'마감된 고사·영역을 선택하고, 반영비율 합계를 100%로 저장합니다. 학기말 1·2차 시험의 기준고사는 서로 교차 지정합니다.'],students:[28,'수강생을 가져와 포함 여부를 저장합니다. 정기시험 결시생은 제외되고 학기말 결시생은 기본 포함됩니다.'],rules:[30,'인정점 부여 기준을 설정합니다. 아래 기준은 실습학교 예시이며 실제 학교의 학업성적관리규정을 대신하지 않습니다.'],unit:[32,'과목 기준 통합산출 또는 학년·계열·학과 단위로 분리산출합니다.'],cuts:[33,'고정분할점수를 적용하거나 승인된 모의 추정분할점수를 가져옵니다.'],ties:[34,'학기말 석차가 같은 학생의 우선순위를 정합니다. 이 실습에서는 고사·영역 점수순 비교까지 지원합니다.'],estimated:[5,'반영비율로 모의 추정분할점수를 계산하고 과목별로 마감합니다. 가상 평가자료를 사용하는 실습식입니다.'],estimatedClose:[6,'과목별 산출·마감 상태를 확인하고 학기별마감 후 모의 승인을 처리합니다.'],absence:[38,'등록된 인정점 기준으로 산출합니다. 결시생이 없는 과목도 인정점산출을 눌러야 다음 단계로 진행됩니다.'],calc:[41,'저장한 반영비율, 학생, 단위, 인정점, 분할점수, 동점자 규정을 적용해 성적을 산출합니다.'],liberal:[48,'강의실별 이수 여부를 등록합니다. 1·2학년은 과목출결을 먼저 마감해야 합니다.'],close:[50,'과목별 산출과 교양 이수를 확인한 뒤 전체마감하고 모의 승인합니다. 정기시험 기준은 학생/학부모서비스에 모의 반영합니다.'],report:[12,'학생 한 명을 선택해 일람표를 확인합니다. 인쇄는 현재 선택 학생만 출력합니다.'],notes:[51,'가상 학생의 교과별 세부능력 및 특기사항을 저장합니다.'],attendance:[67,'가상 출결을 바탕으로 강의실별 과목출결마감 후, 전체마감 및 모의 승인을 합니다.'],guidance:[67,'학기말 성적과 과목 출결을 마감한 뒤 대상자를 가져오고, 예외·이수·학점반영을 실습합니다.'],transfer:[89,'전출교에서 온 가상 자료를 확인하고 전입교 기준으로 입력·저장합니다. 실습 입력은 실제 전송되지 않습니다.'],delegate:[100,'위탁기관에서 보내온 가상 성적과 세특을 등록합니다. 실습 입력은 재적교 산출에 포함되지 않습니다.'],school:[68,'승인된 학기말 성적과 선택 학생의 교과 학습 자료를 학생부에 모의 반영합니다.']};
+const units={all:'통합산출',grade:'학년별 분리산출',track:'계열별 분리산출',dept:'학과별 분리산출'};
+const evals=engine.assessments;
+const scoreReasons=['인정결시','질병결시','미인정결시'];
+const blankOption=(selected='',label='선택하세요')=>o('',label,selected);
+const choice=(values,selected='')=>blankOption(selected)+options(values,selected);
+let assessmentId='mid';
+const term='2', grade=1;
+let state=engine.seed(),view='home',subject='',basisId='',room=0,studentId='',transferTab='mid',guid='target',tabs=[],toastTimer;
+const blankTerm=()=>({bases:[],assess:{},entries:{},estimate:{},estimateClose:{},attendance:{},liberal:{},guidance:{},notes:{},transfer:{},delegate:{},school:{}});
+const T=()=>state.terms[term]||blankTerm(), B=()=>T().bases.find(b=>b.id===basisId), subs=()=>engine.subjects(grade), sub=()=>subs().find(s=>s.id===subject)||subs()[0], roster=()=>practiceRoster(), gk=()=>`g${grade}`, sk=(id=sub().id)=>`${gk()}-${id}`, rk=(r=room)=>`${sk()}-r${r}`;
+const stage=(b=B(),id=sub().id)=>(b?.subjects?.[sk(id)]||{}), fin=(b=B())=>b?.final?.[gk()]||{}, sem=(b=B())=>b?.kind==='sem', semesterBasis=()=>T().bases.find(b=>sem(b))??null;
+const currStudent=()=>roster().find(s=>s.id===studentId);
+const est=(id=sub().id)=>T().estimate[sk(id)]||{}, estFin=()=>T().estimateClose[gk()]||{}, ass=(id=sub().id)=>T().assess[sk(id)]||{}, assState=(id,subjectId=sub().id)=>ass(subjectId)[id]??(legacyAssessment(id,subjectId)?3:-1);
+function entryFor(id,subjectId=sub().id){return T().entries?.[sk(subjectId)]?.[id];}
+function legacyAssessment(id,subjectId=sub().id){if(entryFor(id,subjectId))return false;return Object.hasOwn(ass(subjectId),id)||T().bases.some(b=>stage(b,subjectId).items?.some(x=>x.id===id)||(xNeedsRef(stage(b,subjectId),id)));}
+function xNeedsRef(q,id){return !!q.points&&q.items?.some(x=>x.reference===id);}
+function practiceRoster(subjectId=sub().id){const sources=Object.fromEntries(evals.map(a=>[a.id,{entered:entryFor(a.id,subjectId),legacy:legacyAssessment(a.id,subjectId)}]));return engine.students(grade,subjectId).map(s=>{const scores={},absences={};for(const [id,{entered,legacy}] of Object.entries(sources)){const rec=entered?.[s.id];scores[id]=rec?.score??(legacy?s.scores[id]:null);const reason=rec?.reason||(legacy?s.absences[id]:null);if(reason)absences[id]=reason;}return {...s,scores,absences};});}
+const ad=()=>T().attendance[gk()]||{}, lib=()=>T().liberal[gk()]||{}, guidance=()=>T().guidance[gk()]||{}, G=()=>guidance()[sk()]||{};
+const old=()=>grade===3;
+const allowed=()=>view==='absence'||view==='rules'||view==='cuts'||view==='ties' ? !!B()&&sem() : !!B();
+const num=x=>typeof x==='number'?x.toLocaleString('ko',{maximumFractionDigits:2}):x==null?'—':e(x);
+const stamp=()=>new Date().toISOString();
+const datestr=x=>x?new Intl.DateTimeFormat('ko-KR',{dateStyle:'short',timeStyle:'short'}).format(new Date(x)):'—';
+const mk=(title,content,toolbar='',foot='')=>`<section class="card"><div class="sectionhead"><h2>${title}</h2>${toolbar?`<div class="toolbar">${toolbar}</div>`:''}</div>${content}${foot?`<div class="toolbar-footer">${foot}</div>`:''}</section>`;
+const pill=(text,kind='')=>`<span class="pill ${kind}">${e(text)}</span>`;
+const btn=(label,act,style='',off=false,value='')=>`<button type="button" class="button ${style}" data-do="${act}"${value!==''?` data-value="${e(value)}"`:''}${off?' disabled':''}>${e(label)}</button>`;
+const nav=(id,label=names[id])=>btn(label,'nav','',false,id);
+const next=id=>nav(id,`${names[id]} ›`);
+const o=(v,l,s)=>`<option value="${e(v)}"${String(v)===String(s)?' selected':''}>${e(l)}</option>`;
+const options=(obj,s)=>Object.entries(obj).map(([k,v])=>o(k,v,s)).join('');
+const sel=(id,opts,off=false)=>`<select id="${id}"${off?' disabled':''}>${opts}</select>`;
+const input=(id,v,opt='')=>`<input id="${id}" value="${e(v)}" ${opt}>`;
+const field=(label,el,cls='')=>`<label class="field ${cls}">${label}${el}</label>`;
+const ck=(id,on,off=false,label='선택')=>`<input id="${id}" type="checkbox" aria-label="${e(label)}"${on?' checked':''}${off?' disabled':''}>`;
+const magnifier='<svg class="grid-empty-icon" viewBox="0 0 64 64" width="50" height="50" aria-hidden="true"><circle cx="23" cy="22" r="16" fill="#e9f4ff" stroke="#555b60" stroke-width="4"/><path d="m34 34 8 8" stroke="#616772" stroke-width="5"/><path d="m43 43 13 13" stroke="#efa921" stroke-width="9" stroke-linecap="round"/><path d="m43 41 13 13" stroke="#ffd484" stroke-width="3" stroke-linecap="round"/></svg>';
+const table=(h,rs,empty='조회된 자료가 없습니다.',rowAttrs=()=>'',extra='')=>`<div class="table-wrap ${extra}"><table><thead><tr>${h.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rs.length?rs.map((r,i)=>`<tr ${rowAttrs(i)}>${r.map(x=>`<td>${x??'—'}</td>`).join('')}</tr>`).join(''):`<tr><td class="grid-empty" colspan="${h.length}">${magnifier}<span>${e(empty)}</span></td></tr>`}</tbody></table></div>`;
+const check=id=>Boolean($('#'+id)?.checked), val=id=>$('#'+id)?.value??'', numeric=(id,min,max)=>{const x=val(id), n=Number(x);D(x!==''&&Number.isFinite(n)&&n>=min&&n<=max,`${min}~${max} 사이 숫자를 입력하세요.`);return n;};
+const br='<span aria-hidden="true"> › </span>';
+const logo=`<span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-2-5-2.5-9-2v14c4-.5 7 0 9 2 2-2 5-2.5 9-2V4c-4-.5-7 0-9 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></svg></span>`;
+
+const toast=(s,bad=false)=>{const n=$('#toast');n.textContent=s;n.classList.toggle('bad',bad);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.textContent='',5200);};
+const modal=(title,html,print=false)=>{const d=$('#modal'), f=d.querySelector('.modal-footer'); $('#modal-content').innerHTML=`<h2>${e(title)}</h2>${html}`;f.innerHTML=`${print?btn('인쇄','print') : ''}<button class="button">닫기</button>`;if(!d.open)d.showModal();};
+function popupConfirm(title,message,act,value){const d=$('#modal');modal(title,`<p class="statusline">${e(message)}</p>`);d.querySelector('.modal-footer').insertAdjacentHTML('afterbegin',btn('삭제 확인',act,'danger',false,value));}
+
+
+function sync(){if(subject&&!subs().some(s=>s.id===subject))subject='';if(!B())basisId=semesterBasis()?.id||T().bases[0]?.id||'';}
+function save(fn,msg='현재 실습에 저장했습니다.') { const draft=structuredClone(state); const t=draft.terms[term]??=blankTerm(); const b=t.bases.find(b=>b.id===basisId); const q=b?((b.subjects??={})[sk()]??={}):null; const f=b?((b.final??={})[gk()]??={}):null; fn(t,b,q,f); state=draft; sync(); render(); toast(msg); }
+function go(id){if(!names[id])return;if(!viewVisible(id))id='home';const before=view;view=id;clearRole();history.replaceState(null,'',pagesHome()+(id==='home'?'':'#'+id));if(id!=='home'){const key=tabId(id);if(before!==id){foldQuery=false;studentsRoom=0;}workArea=viewArea(id);tabViews[key]=id;if(!tabs.includes(key))tabs.push(key);}render();if(before!==id)$('#app .neis-scroll')?.scrollTo(0,0);}
+
+
+const preSteps=['basis','items','students','rules','unit','cuts','ties'], calcSteps=['absence','calc'];
+const trainingViews=new Set(['home','assessment',...preSteps,...calcSteps,'liberal','close','report','notes','attendance','transfer','delegate','school']);
+const trainingRoles=new Set(['업무분장설정업무','학급담임','교과담임','부서장(교무기획부)']);
+
+let trainingMode=new URLSearchParams(location.search).get('training')!=='0';
+const viewVisible=id=>!trainingMode||trainingViews.has(id);
+const visibleTabs=()=>tabs.filter(viewVisible);
+const trainingGuidePaths=[['5–6','업무분장설정업무 › 학교업무분장설정 › 업무관리(메뉴, 자료권한 관리)'],['7','기본메뉴 › 권한관리 › 교무자료권한승인관리'],['8','교육과정 › 편제및과목개설관리 › 학생별수강과목편성']];
+function trainingRoleGroups(role){const groups=groupsByRole[role]??[];if(!trainingMode)return groups;return groups.map(([area,...sections])=>[area,...sections.filter(sub=>Boolean(navTrees[area]?.find(([label,...links])=>label===sub&&links.some(([,id])=>viewVisible(id)))&&sub!=='분할점수'))]).filter(([,first])=>first);}
+function trainingSwitch(){return `<button type="button" class="neis-training-toggle" aria-pressed="${trainingMode}" data-do="toggleTraining">${trainingMode?'전체 메뉴 보기':'12/02 연수 메뉴만 보기'}</button>`;}
+
+const stepNames={basis:'성적산출\n기준명 관리',items:'성적산출 대상\n(고사/영역) 관리',students:'성적산출 학생 관리',rules:'결시생 인정점\n부여기준 관리',unit:'성적산출 단위 관리',cuts:'분할점수 산출결과',ties:'동점자 처리규정\n등록',absence:'결시생 인정점 관리',calc:'과목별 성적산출'};
+const icons={user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-2a7 5 0 0 1 14 0v2ZM9 17v3m6-3v3',list:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM9 7h8M9 12h8M9 17h8M6 7h.01M6 12h.01M6 17h.01',bell:'M5 17h14l-2-3V9a5 5 0 1 0-10 0v5Zm5 3a2 2 0 0 0 4 0M12 2v1',search:'M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1.5 4.5 5 5',star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',gear:'M10 2h4l.5 3 2 .8 2.4-1.7 2.8 2.8L20 9.3l.8 2 3.2.7v4l-3 .5-.8 2 1.7 2.4-2.8 2.8-2.4-1.7-2 .8-.7 3.2h-4l-.5-3-2-.8-2.4 1.7-2.8-2.8 1.7-2.4-.8-2L0 16v-4l3-.5.8-2-1.7-2.4L4.9 4l2.4 1.7 2-.8ZM12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',chat:'M21 11c0 5-4 8-9 8-1 0-2-.2-3-.5L4 21l1-4c-1.3-1.3-2-3-2-6a9 8 0 0 1 18 0Zm-9-4v5m0 3h.01',doc:'M4 3h10l5 5v8m-7 5H4Zm10-18v5h5M7 11h8M7 15h5m1 4 1.5-3 5-5 2 2-5 5Z',copy:'M8 3h9l4 4v13H8ZM17 3v4h4M5 16H3V1h11M11 10h7m-7 3h7m-7 3h7',home:'m2 11 10-9 10 9M5 9v12h14V9M10 21v-6h4v6',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4v6h5',logout:'M13 3H3v18h10m1-14 6 5-6 5m-7-5h13',phone:'M6 3 3 6c1 8 7 14 15 15l3-3-4-4-3 2a11 11 0 0 1-6-6l2-3ZM15 3v5h5M15 8l5-5',film:'M2 4h20v16H2Zm0 5h20m-14-5-3 5m10-5-3 5m-2 3 6 3-6 3Z'};
+const ico=(id,cls='')=>`<svg class="${cls}" viewBox="0 0 ${id==='gear'?'25 27':'24 24'}" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[id]??icons.doc}"/></svg>`;
+const iconBtn=(title,action,icon,value='',extra='')=>`<button type="button" class="${extra}" aria-label="${e(title)}" title="${e(title)}" data-do="${action}"${value?` data-value="${e(value)}"`:''}>${icons[icon]?ico(icon):e(icon)}</button>`;
+const navTrees={
+ 성적:[['정기시험/수행평가선행작업',['정기시험·수행평가 마감관리','assessment']],['정기시험',['정기시험마감관리','assessment']],['정기시험조회/통계',['성적집계표','calc']],['수행평가',['수행평가마감관리','assessment']],['수행평가조회/통계',['개인별성적일람표조회','report']],['관찰기록관리'],['분할점수',['학기말추정분할점수산출','estimated'],['학기말추정분할점수마감관리','estimatedClose']],['성적처리선행작업',['성적산출선행작업관리','basis']],['성적처리',['성적산출관리','absence'],['교양교과이수관리','liberal'],['성적산출마감관리','close'],['과목별세부능력및특기사항','notes'],['최소성취수준보장지도(추가학습)이수관리','guidance']],['성적조회/통계',['학기말성적조회 › 개인별성적일람표조회','report']],['성적/학습분석자료조회']],
+ 학적:[['출결관리',['과목별출결관리 › 학기별과목출결마감','attendance']],['전입관리',['전입자료관리 › 전입생 성적관리','transfer']],['위탁·현장실습학생관리',['자료관리','delegate']]],
+ 학생부:[['학교생활기록부',['학생부반영','school']]]
+};
+const planningRole='부서장(교무기획부)';
+const topMenus=[['시스템관리','교원인사','지방공무원인사','교육공무직등인사','업무분장설정업무','교장·교감','학급담임'],['교과담임','동아리담임',planningRole,'NEIS관리'],['시간표','부서장(교육과정부)','부서장(neis총괄)','부서장(학교행정)'],['부서장(대입전형)','부서장(학생부 점검)','부서장(감사)','개발도구']];
+const roleGroups=[
+ ['경영지원','경영지원'],['학교정보','학교정보','성적/학생부수정이력','2차인증'],
+ ['교육과정','입학생학교교육과정관리','수요조사및수강신청관리','학급담임편성관리','편제및과목개설관리','학사일정관리','시간표관리','학교일지관리'],
+ ['학적','기본학적관리','전입관리','전출관리','학업중단관리','진급대상자 반편성관리','출결관리','출결현황및통계','위탁·현장실습학생관리','공동교육과정관리','타교수강생관리(위탁)','타교수강생관리(공동교육과정)','명예졸업관리','졸업/수료관리','졸업생자료관리','대외기관자료제공관리','미인정결석학생관리'],
+ ['학생생활','창의적체험활동','수상경력','자격증취득및NCS이수상황','진로정보관리','독서활동상황','행동특성및종합의견','학교폭력조치상황관리','학부모서비스승인관리'],
+ ['성적',...navTrees.성적.map(([n])=>n),'반편성고사/기타성적산출'],['학생부','학교생활기록부','정정대장관리'],
+ ['개별화교육계획','인적사항관리','개별화교육계획영역관리','개별화교육계획관리','개별화교육조회','전입생개별화교육추가','개별화교육계획전송관리'],
+ ['대입전형','생성현황조회'],['대입전형','전형자료생성','제공현황조회'],['보건','학생건강검사관리','건강검진연계관리','건강기록부관리','감염병환자관리'],
+ ['입학','입학관리'],['{일반설문공통}일반설문관리','설문관리'],['{시스템관리}코드','공통코드관리','주소코드관리'],['{시스템관리}조직코드','학교정보관리','조직코드관리'],['{시스템관리}사용자','사용자관리','원격업무관리','2차인증관리'],['{시스템관리}권한관리','사용자권한관리'],['{시스템관리}로그관리','로그관리'],['{시스템환경관리}시스템환경','접속제한관리','전달사항관리','QR코드관리'],['{업무승인관리}업무승인','결재문서관리','결재경로관리','결재현황관리','결재진행관리'],['전자이미지관인관리','전자이미지관인조회','전자이미지관인등록(법인)','전자이미지관인등록','전자이미지관인대장조회'],['학교업무분장','학교업무분장관리'],['교육활동신청관리','교외체험학습관리','출결관리']
+];
+const groupsByRole={
+ [planningRole]:roleGroups,
+ '교과담임':[['학교정보','성적/학생부수정이력'],['교육과정','시간표관리'],['학적','출결관리','출결현황및통계'],['학생생활','창의적체험활동'],roleGroups[5],roleGroups[7]],
+ '학급담임':roleGroups.filter(([n])=>['학교정보','교육과정','학적','학생생활','성적','학생부','개별화교육계획'].includes(n)),
+ '교장·교감':roleGroups.slice(0,11), '동아리담임':[['학생생활','창의적체험활동']],
+ '부서장(교육과정부)':roleGroups.filter(([n])=>['교육과정','학적','성적'].includes(n)),
+ '부서장(학생부 점검)':roleGroups.filter(([n])=>['학적','학생생활','성적','학생부'].includes(n)),
+ '부서장(대입전형)':roleGroups.filter(([n])=>['학생부','대입전형'].includes(n)),
+ '부서장(neis총괄)':roleGroups.slice(13), '부서장(학교행정)':roleGroups.filter(([n])=>['경영지원','학교정보','학적'].includes(n)), '부서장(감사)':roleGroups.filter(([n])=>['학교정보','성적','학생부'].includes(n)),
+ '시간표':[['교육과정','시간표관리']], 'NEIS관리':roleGroups.slice(13), '시스템관리':roleGroups.slice(13,20),
+ '업무분장설정업무':[['학교업무분장','학교업무분장관리']], '교원인사':[['교원인사','인사기록','복무']], '지방공무원인사':[['지방공무원인사','인사기록','복무']], '교육공무직등인사':[['교육공무직등인사','인사기록','복무']], '개발도구':[]
+};
+let hoverRole='', rolePinned=false, roleTimer=0;
+const roleTarget=(area,sub)=>navTrees[area]?.some(([n,...links])=>n===sub&&links.length);
+const roleValue=(area,sub='')=>JSON.stringify([area,sub]);
+function neisRolePanel(role){const groups=trainingRoleGroups(role);const wide=groups.length>4;const row=g=>`<div class="neis-group-row">${g.map(([area,...sections],i)=>`<section class="neis-menu-group"><h2>${navTrees[area]?btn(area,'chooseGroup','',false,roleValue(area)):e(area)}</h2><ul>${sections.map(sub=>`<li>${roleTarget(area,sub)?btn(sub,'chooseGroup','',false,roleValue(area,sub)): `<button type="button" class="outside-practice" data-do="menuOutside" data-value="${e(sub)}" title="이 업무는 실습 범위에 포함되지 않습니다">${e(sub)}</button>`}</li>`).join('')}</ul></section>`).join('')}</div>`;return `<div class="neis-mega-inner${wide?' wide':''}"><div class="neis-mega-top"><span>${e(role)}</span>${iconBtn('하위 메뉴 닫기','closeMega','×')}</div>${groups.length?(wide?row(groups.slice(0,5))+row(groups.slice(5,11))+row(groups.slice(11,17))+row(groups.slice(17)):row(groups)):trainingMode&&role==='업무분장설정업무'?`<div class="statusline">이번 연수에서는 경로를 확인만 합니다. ${btn('업무분장·권한·편성 경로 보기','trainingGuide')}</div>`:'<p class="statusline">이 역할은 실습 범위에 포함되지 않습니다.</p>'}</div>`;}
+function showRole(role,pin=false){const group=$('.neis-role-menu'), panel=$('#neis-mega');if(!group||!panel||!Object.hasOwn(groupsByRole,role))return;clearTimeout(roleTimer);if(hoverRole!==role||panel.hidden){panel.innerHTML=neisRolePanel(role);hoverRole=role;panel.hidden=false;}rolePinned=pin;group.classList.add('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{const active=b.dataset.value===role;b.setAttribute('aria-expanded',String(active));b.classList.toggle('hovered',active);});}
+function clearRole(focus=false){clearTimeout(roleTimer);const group=$('.neis-role-menu');if(!group)return;const active=group.querySelector('[aria-expanded="true"]');$('#neis-mega').hidden=true;hoverRole='';rolePinned=false;group.classList.remove('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{b.classList.remove('hovered');b.setAttribute('aria-expanded','false');});if(focus&&active){const fallback=group.querySelector(`[data-value="${planningRole}"]`);(active.getClientRects().length?active:fallback)?.focus({preventScroll:true});}}
+function roleButton(role){return `<button type="button" class="${roleMenu===role?'current':''}" data-do="role" data-value="${e(role)}" aria-expanded="false" aria-controls="neis-mega">${e(role)}</button>`;}
+function neisRoleMenu(){return `<div class="neis-role-menu"><nav class="neis-topnav" aria-label="상단 업무 메뉴">${topMenus.map((row,i)=>{const shown=trainingMode?row.filter(role=>trainingRoles.has(role)):row;return shown.length?`<div class="neis-role-row role-row-${i}">${shown.map(roleButton).join('')}</div>`:'';}).join('')}</nav><nav id="neis-mega" class="neis-mega" aria-label="업무 영역" hidden></nav></div>`;}
+let roleMenu='',workArea='성적', treeOpen=new Set(), treeHidden=false, railHidden=false, foldQuery=false, hideInstruction=new Set(), program='일반계', includeFilter='', studentsRoom=0, pinned=new Set(), stars=new Set(), zoom=1, calDate=new Date();
+const tabId=id=>preSteps.includes(id)?'basis':calcSteps.includes(id)?'absence':id;
+const tabName=id=>id==='home'?'초기화면':id==='basis'?'성적산출선행작업관리':id==='absence'?'성적산출관리':names[id];
+let tabViews={};
+const viewArea=id=>['attendance','transfer','delegate'].includes(id)?'학적':id==='school'?'학생부':'성적';
+const menuNavigate=(id,remember=false)=>go(remember?(tabViews[tabId(id)]??id):id);
+function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 실습 시스템</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span>가상고등학교(연수용)</span></div><div class="neis-top-actions">${trainingMode?'<span class="neis-training-mode">12/02 연수</span>':''}${trainingSwitch()}<span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">실습 전용 · 1학년 2학기</span><button data-do="resetPractice" title="현재 탭의 작업을 비우고 처음부터 시작합니다.">${ico('clock')} 처음부터</button><label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect"><option>가상고등학교</option>${['교과담임','학급담임',planningRole].map(n=>o(n,n,roleMenu)).join('')}</select></label><button data-do="manual">${ico('doc')} 튜토리얼</button><span class="neis-practice">저장 없이 실습</span></div></div>${neisRoleMenu()}</header>`;}
+function neisTree(){return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴">${trainingMode?'<div class="neis-training-tree"><strong>12/02 연수 메뉴</strong><button type="button" data-do="trainingGuide">연수 경로 안내</button></div>':''}<nav>${navTrees[workArea].map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id))]).filter(([title,...items])=>!trainingMode||items.length>0&&title!=='분할점수').map(([title,...items])=>{const activeGroup=preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null;const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}</summary>${items.length?items.map(([label,id])=>`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`).join(''):'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
+function neisRail(){return `<aside class="neis-rail" aria-label="바로 가기">${iconBtn('초기화면','nav','user','home')}${iconBtn('화면 메뉴','treeToggle','list','','current')}${iconBtn('실습 업무 진행 현황','progress','bell')}${iconBtn('메뉴 검색','menuSearch','search')}${iconBtn('즐겨찾기','favorites','star')}${iconBtn('화면 설정','displayPrefs','gear')}${iconBtn('실습 도움말','manual','chat')}${iconBtn('맞춤','treeToggle','맞춤','','neis-fit')}</aside>`;}
+function neisTabs(){const curr=tabId(view);return `<footer class="neis-tabs"><div class="neis-worktabs" role="tablist" aria-label="열린 업무"><div class="neis-tab-home${curr==='home'?' current':''}"><button role="tab" aria-selected="${curr==='home'}" data-do="nav" data-value="home">초기화면</button></div>${visibleTabs().map(id=>`<div class="neis-tab${curr===id?' current':''}"><button role="tab" aria-selected="${curr===id}" data-do="menuNav" data-value="${id}">${ico('copy')}${pinned.has(id)?'▪ ':''}${tabName(id)}</button>${iconBtn('탭 닫기: '+tabName(id),'tabClose','×',id,'neis-close')}</div>`).join('')}</div><div class="neis-tab-tools">${iconBtn('이전 탭','tabSlide','‹','-1')}${iconBtn('다음 탭','tabSlide','›','1')}${iconBtn('탭 아이템 전체 닫기','tabsClear','A')}${iconBtn('활성 탭 이외 닫기','tabsKeep','1')}${iconBtn('탭 목록','tabList','list')}${iconBtn('전체화면','screenFit','↗')}</div></footer>`;}
+function neisSteps(){const list=preSteps.includes(view)?preSteps:calcSteps.includes(view)?calcSteps:[];if(!list.length)return '';return `<div class="neis-stepper ${list.length===2?'two':''}" aria-label="업무 절차">${list.map((id,i)=>`${i?'<span class="step-arrow" aria-hidden="true">▸</span>':''}<button type="button" class="${id===view?'current':''}" data-do="nav" data-value="${id}"${id===view?' aria-current="step"':''}>${ico(id==='cuts'?'copy':'doc','step-icon')}<span>${e(stepNames[id]).replaceAll('\n','<br>')}</span></button>`).join('')}</div>`;}
+function neisFilter(){const required=(label,html)=>field('<span>'+e(label)+'</span>',html,'required');const subjectField=required('과목',sel('subject',blankOption(subject,'과목 선택')+subs().map(s=>o(s.id,s.name,subject)).join('')));const basisField=required('산출기준',sel('basis',T().bases.length?T().bases.map(b=>o(b.id,b.name,basisId)).join(''):o('','등록된 기준 없음','')));const roomField=required('강의실',sel('room',choice({1:'1반',2:'2반'},room||'')));let opts=({basis:[],assessment:[subjectField],estimated:[basisField,subjectField],estimatedClose:[],attendance:[subjectField,roomField],liberal:[required('교양 과목',input('liberalSubject','진로와 직업','readonly')),roomField],guidance:[subjectField],notes:[subjectField],transfer:[subjectField],delegate:[subjectField],school:[subjectField],close:[basisField]})[view]??[basisField,subjectField];if(view==='students')opts=[...opts,field('<span>포함여부</span>',sel('includeFilter',options({'':'전체',in:'포함',out:'포함안함'},includeFilter)))];const vals=[required('학년도',sel('year',o('2026','2026','2026'))),required('학기',sel('term',o(term,`${term}학기`,term))),...(view==='basis'?[required('과정',sel('program',options({'일반계':'일반계','특수목적':'특수목적'},program)))]:[]),required('계열/학년/학과',sel('grade',o(grade,`${grade}학년`,grade))),...opts];return `<div class="neis-filter filter" aria-label="조회 조건"><div class="neis-filter-fields">${vals.join('')}</div><button type="button" class="button primary query-button" data-do="query">조회</button></div>`;}
+function neisInstruct(){if(hideInstruction.has(view))return '';const extras={students:['[대상자가져오기]는 과목별 수강생 편성 자료에서 산출 대상 학생을 불러오는 기능입니다.','대상자 자료에 문제가 있을 경우 [대상자자료검증]을 이용하세요.','정기시험 자체 석차 산출 시 결시생을 제외하고, 학기말 산출 시 기본 포함합니다.'],basis:['학기말에 해당하는 기준명은 학기당 1개만 등록할 수 있습니다.','정기시험 성적을 별도로 산출하려면 성적구분을 학생부 미반영으로 저장하세요.'],items:['마감 및 승인된 고사·영역을 산출대상으로 선택하세요.','학기말의 고사·영역 반영비율 합계는 100%로 저장합니다.']};return `<aside class="neis-instructions"><b>※ ${stepNames[view]?.replaceAll('\n',' ')??names[view]} 유의사항</b>${(extras[view]??[help[view][1]]).map((x,i)=>`<p>${i+1}. ${e(x)}</p>`).join('')}${iconBtn('지시문 닫기','closeInstruction','×')}</aside>`;}
+function trainingHome(){return `<section class="neis-training-home" aria-label="12월 2일 연수"><h2>12/02 나이스 연수 실습</h2><p>1학년 2학기 · 공통국어1, 공통수학1. 지금 탭에서만 작업이 유지되며 새로고침하거나 탭을 닫으면 초기화됩니다.</p><div class="toolbar">${nav('attendance','과목별 출결')}${nav('assessment','정기시험·수행평가')}${nav('basis','성적산출선행작업')}${nav('calc','과목별성적산출')}${nav('close','성적산출마감관리')}${nav('notes','과목별 세특')}${nav('school','학생부반영')}${btn('업무분장·권한·편성 경로 안내','trainingGuide')}</div></section>`;}
+function realHome(){const today=new Date(), yy=calDate.getFullYear(), mm=calDate.getMonth(), first=new Date(yy,mm,1).getDay(), days=new Date(yy,mm+1,0).getDate(), weekdays=['일','월','화','수','목','금','토'];const start=1-first;const weekCount=Math.ceil((first+days)/7);let calendar='';for(let w=0;w<weekCount;w++)calendar+='<tr>'+weekdays.map((_,d)=>{const n=start+w*7+d,z=new Date(yy,mm,n), inMonth=n>0&&n<=days,isToday=yy===today.getFullYear()&&mm===today.getMonth()&&today.getDate()===n;return `<td class="${!inMonth?'dim ':''}${d===0?'sun ':d===6?'sat ':''}${isToday?'today':''}">${z.getDate()}${inMonth&&d===6?'<small>· 토요휴업일</small>':''}</td>`;}).join('')+'</tr>';return `${trainingMode?trainingHome():''}<div class="neis-home"><div class="neis-home-left"><section class="neis-home-box"><div class="sectionhead"><h2>월간일정</h2><div class="toolbar">${iconBtn('지난달','calendar','‹','-1')}<strong>${yy}년 ${mm+1}월</strong>${iconBtn('다음달','calendar','›','1')}</div><small>– 학사일정　· 기타일정</small></div><div class="table-wrap neis-calendar"><table><thead><tr>${weekdays.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${calendar}</tbody></table></div></section></div><div class="neis-home-right"><section class="neis-home-box"><div class="sectionhead"><h2>공지사항</h2>${btn('튜토리얼','manual')}</div>${table(['순번','제목','날짜'],[[1,'2026학년도 고등학교 학기말 교무업무 실습 안내','2026-12-01'],[2,'번호별 저장 및 연습 계정 안내','2026-12-01']])}</section><section class="neis-home-box"><div class="sectionhead"><h2>업무요청내역</h2></div>${table(['업무','요청내용','이동'],[['성적','성적산출 기준 등록부터 시작합니다.',nav('basis','성적산출선행작업관리')],['성적','인정점과 과목별 성적을 산출합니다.',nav('calc','성적산출관리')],['마감','전체마감 및 학생/학부모서비스 모의 반영을 실습합니다.',nav('close','성적산출마감관리')]])}</section></div></div>`;}
+function workData(){const subjectFree=['basis','estimatedClose','close','liberal'];const roomNeeded=['attendance','liberal'];if(!subjectFree.includes(view)&&!subject)return mk('조회 조건 선택','<div class="empty">상단 조회 조건에서 과목을 선택하세요.</div>');if(roomNeeded.includes(view)&&!room)return mk('강의실 선택','<div class="empty">상단 조회 조건에서 강의실을 선택하세요.</div>');return screens[view]();}
+function neisWork(){const name=tabName(tabId(view));const p=paths[view]??'성적처리선행작업';return `<div class="neis-head"><h1>${name}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(`${viewArea(view)} › ${p} › ${name}`)}">${ico('home')}<span>…${name}</span></span>${iconBtn('화면 확대','zoom','A','1')}${iconBtn('화면 축소','zoom','A','-1')}${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처 안내','viewHelp','phone')}${iconBtn('온라인콘텐츠 안내','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${btn(foldQuery?'조회표시':'조회숨김','foldQuery')}</div></div><div class="neis-query-block">${foldQuery?'':`${neisSteps()}${neisFilter()}${neisInstruct()}`}${iconBtn(foldQuery?'조회 영역 펼치기':'조회 영역 접기','foldQuery',foldQuery?'▾':'▴','','neis-query-fold')}</div><div class="neis-data">${workData()}</div>`;}
+function workspace(){return `<div class="neis-ui${trainingMode?' neis-training':''}">${neisHeader()}<div class="neis-body${treeHidden?' tree-hidden':''}${railHidden?' rail-hidden':''}">${neisRail()}${neisTree()}${iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle')}<main class="neis-main"><div class="neis-scroll"><div class="neis-content" data-zoom="${zoom}">${view==='home'?realHome():neisWork()}</div></div>${neisTabs()}</main></div></div>`;}
+function initialView(){const id=location.hash.slice(1);if(Object.hasOwn(names,id))go(id);else render();}
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(Object.hasOwn(names,id)&&id!==view)go(id);});
+function render(){clearRole();const scroll=$('.neis-scroll')?.scrollTop??0, center=$('.neis-worktabs')?.scrollLeft??0;app.innerHTML=workspace();const z=$('.neis-scroll');if(z)z.scrollTop=scroll;const t=$('.neis-worktabs');if(t)t.scrollLeft=center;applyStudentFilter();}
+const locked=()=>!!fin().lock||!!stage().lock;
+const noBasis=()=>mk('산출기준 선택','<div class="empty">해당 업무에 사용할 산출기준이 없습니다. 학기말 전용 작업은 학기말 기준을 선택하세요.</div>',nav('basis'));
+const asName=id=>evals.find(a=>a.id===id)?.name??id;
+const asStatus={[-1]:'미입력',0:'입력 완료',1:'교과 마감',2:'업무 마감',3:'결재완결'};
+const order=['mid','fin','pr'];
+function basisScreen(){let rows=T().bases.map(b=>[e(b.name),sem(b)?'학기말':'학생부 미반영',b.exam?e(asName(b.exam)):'—',b.dot?'점으로 표기':'석차등급',b.id===basisId?pill('선택됨','blue'):btn('선택','selectBasis','',false,b.id),btn('삭제','confirmBasis','danger',Object.values(b.final??{}).some(f=>f.lock)||Object.values(b.subjects??{}).some(q=>q.lock),b.id)]);return mk('산출기준명 목록',table(['기준명','성적구분','정기시험','소인수 표기','현재 기준','관리'],rows,'등록된 기준이 없습니다. 아래에서 기준명을 추가하세요.'))+mk('산출기준명 등록',`<div class="filter">${field('성적구분',sel('newKind',choice({sem:'학기말',mid:'학생부 미반영 · 1차 정기시험',fin:'학생부 미반영 · 2차 정기시험'})))}${field('기준명',input('basisName','','maxlength="35"'))}${field('소인수과목처리구분',sel('dot',choice({rank:'석차등급',dot:'점으로 표기'})))}${btn('저장','newBasis','primary')}</div>`,'',`<span>등록한 산출기준은 이후 메뉴의 조회 조건에서 사용합니다.</span>${next('items')}`);}
+function assessmentScreen(){const a=evals.find(x=>x.id===assessmentId)??evals[0], phase=assState(a.id), rows=roster(), lockedEval=phase>0, status=mk('고사 / 영역 상태',table(['고사/영역명','만점','마감 및 승인','작업'],evals.map(x=>{const k=assState(x.id);return [btn(x.name,'chooseAssessment',x.id===a.id?'primary':'link',false,x.id),x.max,pill(asStatus[k],k===3?'ok':'warn'),btn(k===3?'마감취소':k<=0?'교과 마감':k===1?'업무담당자 마감':'승인요청 / 모의 완결','assessmentStep',k===3?'':'primary',k<0,x.id)];})));const entry=table(['성명','반','점수','결시명칭'],rows.map((student,i)=>[e(student.name),student.room,input(`score-${a.id}-${i}`,student.scores[a.id]??'',`type="number" min="0" max="${a.max}" step="0.01" aria-label="${e(student.name)} ${e(a.name)} 점수"${lockedEval?' disabled':''}`),sel(`reason-${a.id}-${i}`,options({'':'선택 안 함',...Object.fromEntries(scoreReasons.map(r=>[r,r]))},student.absences[a.id]??''),lockedEval)]),'수강생이 없습니다.',()=>'', 'assessment-entry');return status+mk(e(a.name)+' 점수·결시 입력',entry,btn('가상 입력 예시 보기','scores')+btn('점수 저장','saveAssessmentScores','primary',lockedEval),'<span>가상 학생마다 점수 또는 결시명칭 중 하나를 입력하세요. 모든 학생의 입력값을 저장해야 교과 마감할 수 있습니다.</span>');}
+function itemsScreen(){if(!allowed())return noBasis();const q=stage(),is=locked(), src=q.items??[];return mk('고사 / 영역별 반영비율',table(['포함','고사/영역명','마감','만점','반영비율(%)','기준고사/영역'],evals.map(a=>{const x=src.find(x=>x.id===a.id), fixed=!sem()&&B().exam!==a.id, off=is||fixed||assState(a.id)!==3;return [ck(`inc-${a.id}`,!!x&&x.weight>0,off,`${a.name} 포함`),e(a.name),pill(asStatus[assState(a.id)],assState(a.id)===3?'ok':'warn'),a.max,input(`wt-${a.id}`,x?.weight??'',`type="number" min="0" max="100" step="0.01" aria-label="${e(a.name)} 반영비율"${off?' disabled':''}`),sel(`ref-${a.id}`,o('','선택 없음',x?.reference)+evals.filter(r=>r.id!==a.id).map(r=>o(r.id,r.name,x?.reference)).join(''),off||!sem())];})),btn('저장','saveItems','primary',is),`<span>${q.items?'저장된 반영비율 합계 100%':'반영비율을 저장하세요.'}</span>${next('students')}`);}
+function studentsScreen(){const q=stage(),rows=roster(),ids=q.students,empty='데이터를 조회해 주십시오.';const left=table(['반','대상자'],ids?[0,1,2].map(r=>[btn(r===0?'전체':r+'반','studentRoom',studentsRoom===r?'primary':'link',false,String(r)),rows.filter(s=>(!r||s.room===r)&&ids.includes(s.id)).length]):[],empty);const right=table(['순번','성명','학적변동구분','대상자포함 여부','결시 정보'],ids?rows.map((s,i)=>[i+1,e(s.name),'—',ck(`s-${i}`,ids.includes(s.id),locked()||!sem()&&s.scores[B().exam]==null,`${s.name} 포함`),e(Object.entries(s.absences).filter(([id])=>sem()||id===B().exam).map(([id,r])=>`${asName(id)}: ${r}`).join(' / ')||'—')]):[],empty,i=>`data-room="${rows[i].room}"`,'student-grid');return `<div class="neis-panes"><section class="neis-pane"><div class="toolbar">${btn('대상자자료검증','verifyStudents','',!ids)}${btn('대상자가져오기','importStudents','',!B()||locked()||!q.items)}</div>${left}</section><section class="neis-pane"><div class="toolbar">${btn('저장','saveStudents','primary',locked()||!ids)}</div>${right}</section></div>`;}
+function rulesScreen(){if(!allowed())return noBasis();const r=stage().rules??{}, off=locked();return mk('학업성적관리규정 설정',`<div class="filter">${field('일반결시 기준',sel('ruleNormal',choice({ratio:'기준고사 점수 × 평균점수 비율',reference:'기준고사 점수',mean:'당해고사 평균점수'},r.normal),off))}${field('모두결시 기준',sel('ruleAll',choice({mean:'당해고사 평균점수',zero:'0점'},r.all),off))}${field('인정결시(%)',input('excused',r.excused,`type="number" min="0" max="100"${off?' disabled':''}`))}${field('질병결시(%)',input('sick',r.sick,`type="number" min="0" max="100"${off?' disabled':''}`))}${field('미인정결시(% 적용 후 차감)',input('unexcused',r.unexcused,`type="number" min="0" max="100"${off?' disabled':''}`))}${field('미인정결시 최하점 차감점',input('deduction',r.deduction,`type="number" min="0" max="100"${off?' disabled':''}`))}</div>`,btn('저장','saveRules','primary',off),`<span>${stage().rules?'기준 저장 완료':'부여기준과 결시 유형별 비율을 직접 입력하세요.'}</span>${next('cuts')}`);}
+function unitScreen(){if(!allowed())return noBasis();return mk('석차산출처리단위',`<div class="filter">${field('과목',input('unitSub',sub().name,'readonly'))}${field('산출처리단위',sel('unit',choice(units,stage().unit),locked()))}</div>`,btn('저장','saveUnit','primary',locked()),`<span>${stage().unit?e(units[stage().unit]):'처리단위를 저장하세요.'}</span>${next(sem()?'rules':'calc')}`);}
+function cutsScreen(){if(!allowed())return noBasis();const q=stage(),off=locked(),pts=q.thresholds??['','','',''];return mk('성취수준별 분할점수',`<div class="filter">${pts.map((p,i)=>field('ABCD'[i]+' 하한',input(`cut${i}`,p,`type="number" min="0" max="100" step="0.01"${off?' disabled':''}`))).join('')}${field('E 하한',input('cutE',0,'readonly type="number"'))}</div>`,btn('고정분할점수적용','fixedCut','',off)+btn('산출결과가져오기','estimatedCut','',off||!estFin().approval||!est().lock||est().basisId!==basisId)+btn('저장','saveCuts','primary',off),`<span>${q.thresholds?`저장됨 · ${q.cutSource==='estimated'?'추정':'고정/직접 입력'}`:'추정 결과는 학기별 승인 완료 후 가져올 수 있습니다.'}</span>${next('ties')}`);}
+function tiesScreen(){if(!allowed())return noBasis();const q=stage(), opts={none:'미적용',...Object.fromEntries(evals.filter(a=>q.items?.some(x=>x.id===a.id)).map(a=>[a.id,a.name+' 점수순']))};return mk('동점자처리규정',`<div class="filter">${field('규정',sel('tie',choice(opts,q.tie),locked()))}</div>`,btn('저장','saveTies','primary',locked()),'<span>문항별 O/X 및 배점순 비교는 포함하지 않습니다.</span>'+next('absence'));}
+function estimateScreen(){const q=est();const disabled=!!estFin().lock;return mk('과목별 추정분할점수',q.points?table(['과목','A','B','C','D','E','상태'],[[e(sub().name),...q.points.map(num),0,pill(q.lock?'마감':'산출 완료',q.lock?'ok':'blue')]]):'<div class="empty">저장된 추정분할점수가 없습니다.</div>',btn('추정분할점수산출','estimate','primary',disabled||q.lock||!sem())+btn(q.lock?'마감취소':'마감','estimateLock','',disabled||!q.points)+btn('과목별출력','estimatePrint','',!q.points,'one')+btn('전과목출력','estimatePrint','',!subs().some(s=>est(s.id).points),'all'),`<span>추정분할점수는 모의 문항 데이터를 반영한 실습값입니다.</span>${next('estimatedClose')}`);}
+function estimateCloseScreen(){const f=estFin();return mk('학기말분할점수 마감 현황',table(['과목','산출','마감'],subs().map(s=>{const q=est(s.id);return [e(s.name),q.points?'완료':'미산출',pill(q.lock?'마감':'미마감',q.lock?'ok':'warn')];})),btn('출력','estimatePrint','',!subs().some(s=>est(s.id).points),'all')+btn(f.lock?'학기별마감취소':'학기별마감','estFinalLock','primary',!!f.approval)+btn(f.approval?'기결문서취소':'승인요청 / 모의 완결','estApproval','',!f.lock),f.approval?pill('결재완결','ok'):pill(f.lock?'학기별마감':'미마감',f.lock?'blue':'warn'));}
+function absenceScreen(){if(!allowed())return noBasis();const q=stage(), pts=q.points??[], m=new Map(roster().map(s=>[s.id,s.name]));return mk('결시생 인정점',table(['성명','고사/영역','결시명칭','기준점','인정점'],pts.map((p,i)=>[btn(m.get(p.studentId),'pointDetail','link',false,i),e(asName(p.assessmentId)),e(p.reason),num(p.base),num(p.score)]),q.points?'인정점 산출을 완료했습니다. 대상 결시생이 없습니다.':'인정점산출을 실행하세요.'),btn('인정점산출','recognize','primary',locked())+btn('인정점삭제','removePoints','danger',locked()||!q.points)+btn('평균점수조회','averages'),`<span>${pts.length}건 · ${q.points?'산출 완료':'미산출'}</span>${next('calc')}`);}
+function resultTable(result,isSem){return table(['성명','반','산출단위','환산점수','원점수',...(isSem?['성취도','석차등급']:[]),'석차(동석차수) / 수강자수','과목평균',...(old()&&isSem?['표준편차']:[])],result.rows.map(r=>[e(r.name),r.room,e(r.group),num(r.total),num(r.raw),...(isSem?[e(r.achievement),num(r.rankGrade)]:[]),`${num(r.rank)}(${num(r.tied)}) / ${num(r.count)}`,num(r.average),...(old()&&isSem?[num(r.sd)]:[])]));}
+function calcScreen(){if(!allowed())return noBasis();const q=stage();return mk(`과목별 산출 결과 <small>산출대상자 ${q.students?.length??0}명 / ${roster().length}명</small>`,q.result?resultTable(q.result,sem()):'<div class="empty">산출된 성적이 없습니다. 선행 작업을 저장한 뒤 성적산출을 누르세요.</div>',btn('성적산출','calculate','primary',locked())+btn(q.lock?'마감취소':'마감','subjectLock','',!!fin().lock||!q.result)+btn('성적집계표','groups','',!q.result),`<span>${q.lock?'과목 마감 완료':q.result?'성적 산출 완료':'성적 미산출'} · 점수는 모의 산출값입니다.</span>${next('close')}`);}
+function liberalScreen(){const l=lib(),h=l[room]??{}, rows=roster().filter(s=>s.room===room), off=!semesterBasis()||!old()&&!ad().libRooms?.[room]||!!fin(semesterBasis()).lock;return mk(`진로와 직업 · ${room}반`,table(['성명','이수여부','이수처리제외'],rows.map((s,i)=>[e(s.name),sel(`lib-${i}`,options({'':'미입력',P:'P'},h[s.id]??''),off),ck(`libx-${i}`,h[s.id]==='X',off,`${s.name} 이수 제외`)])),btn('전체 P','allLiberal','',off)+btn('저장','saveLiberal','primary',off)+btn('이수처리취소','clearLiberal','',!lib()[room]||!!fin(semesterBasis()).lock),'<span>1·2학년은 교양 과목의 강의실별 출결마감이 필요합니다.</span>'+next(off&&!old()?'attendance':'close'));}
+function closeScreen(){if(!allowed())return noBasis();const f=fin();let rows=subs().map(s=>{const q=stage(B(),s.id);return [e(s.name),q.students?.length??0,pill(q.result?'산출 완료':'미산출',q.result?'ok':'warn'),pill(q.lock?'마감':'미마감',q.lock?'ok':'warn')];});if(sem())rows.push(['진로와 직업', '—', pill(lib()[1]&&lib()[2]?'이수처리 완료':'이수처리 필요',lib()[1]&&lib()[2]?'ok':'warn'),'교양']);return mk('성적산출 현황',table(['과목','산출대상자','처리 현황','과목별 마감'],rows),btn(f.lock?'성적산출전체마감취소':'성적산출전체마감','finalLock','primary',!!f.approval||!!f.published)+(sem()?btn(f.approval?'기결문서취소':'승인요청 / 모의 완결','approval','',!f.lock):btn(f.published?'서비스반영취소':'학생/학부모서비스반영','publish','',!f.lock)),`<div class="badge-line">${pill(f.lock?'전체마감':'전체미마감',f.lock?'ok':'warn')}${sem()?pill(f.approval?'결재완결':'미상신',f.approval?'ok':''):pill(f.published?'서비스 모의 반영':'서비스 미반영',f.published?'ok':'')}</div>${next('report')}`);}
+function personField(){return field('가상 학생',sel('student',blankOption(studentId,'학생 선택')+roster().map(s=>o(s.id,`${s.room}반 ${s.name}`,studentId)).join('')));}
+function reportScreen(){if(!allowed())return noBasis();const s=currStudent(), q=stage(), f=fin();return mk('개인별 조회',`<div class="filter">${personField()}${btn('인쇄','printReport','primary',!s||!(f.approval||f.published)||!q.result?.rows.some(r=>r.id===s.id))}</div>${f.approval||f.published?s?reportGrid(s):'<div class="empty">학생을 선택하세요.</div>':'<div class="empty">학기말 성적 승인 또는 정기시험 서비스 모의 반영 후 조회할 수 있습니다.</div>'}`);}
+function reportGrid(s){const r=stage().result?.rows.find(x=>x.id===s.id);return table(['과목','성명','원점수','과목평균',...(sem()?['성취도','석차등급']:[]),'석차 / 수강자수'],r?[[e(sub().name),e(s.name),num(r.raw),num(r.average),...(sem()?[e(r.achievement),num(r.rankGrade)]:[]),`${num(r.rank)} / ${num(r.count)}`]]:[],'이 학생은 해당 산출기준의 대상자가 아닙니다.');}
+function attendanceScreen(){const a=ad(), one=!!a.rooms?.[rk()], l=!!a.libRooms?.[room];const rr=roster().filter(s=>s.room===room);return mk(`과목별출결 · ${e(sub().name)} ${room}반`,table(['학생','수업시수','출석시수','출석률','이수기준'],rr.map(s=>[e(s.name),s.total,s.attended,`${num(s.attended*100/s.total)}%`,pill(s.attended*3>=s.total*2?'충족':'미도달',s.attended*3>=s.total*2?'ok':'warn')])),btn(one?'학기별과목마감취소':'학기별과목마감','roomAttendance','primary',!!a.lock)+btn(l?'교양 출결마감취소':'교양 출결마감','libAttendance','',!!a.lock||!!lib()[room]),one?pill('강의실 마감','ok'):pill('강의실 미마감','warn'))+mk('학년 전체 출결마감',table(['과목','1반','2반'],[...subs().map(s=>[e(s.name),...[1,2].map(r=>a.rooms?.[`${sk(s.id)}-r${r}`]?'마감':'미마감')]),['진로와 직업',...[1,2].map(r=>a.libRooms?.[r]?'마감':'미마감')]]),btn(a.lock?'전체마감취소':'전체마감','attLock','primary',!!a.approval)+btn(a.approval?'기결문서취소':'승인요청 / 모의 완결','attApprove','',!a.lock),a.approval?pill('결재완결','ok'):pill(a.lock?'전체 마감':'전체 미마감',a.lock?'blue':'warn'));}
+const stepsGuid={target:'대상자',exempt:'예외처리',take:'이수관리',credit:'학점반영·마감',approval:'마감관리'};
+function guidanceScreen(){if(old())return mk('적용 대상','<div class="empty">2026학년도 1·2학년 실습에서 이용할 수 있습니다.</div>');const g=G(),k=guidance(), rr=roster();const f=fin(semesterBasis()), a=ad(), ready=!!f.lock&&[1,2].every(r=>a.rooms?.[rk(r)]), goTabs=Object.entries(stepsGuid).map(([id,label])=>btn(label,'guid',guid===id?'primary':'',false,id)).join('');const people=(g.ids??[]).map(id=>rr.find(s=>s.id===id)).filter(Boolean);const locked=!!g.lock||!!k.lock;
+let cols=[], rows=[], buttons='';if(guid==='target'){cols=['학생','출석률','학업성취율','대상 사유'];rows=people.map(s=>{const x=stage(semesterBasis()).result?.rows.find(x=>x.id===s.id);return [e(s.name),`${num(s.attended/s.total*100)}%`,x?`${num(x.raw)}%`:'—',e([s.attended*3<s.total*2?'출석률 미도달':'',grade===1&&x?.raw<40?'학업성취율 미도달':''].filter(Boolean).join(' · '))];});buttons=btn('대상자가져오기','guidImport','primary',!ready||locked)+btn('대상자삭제','guidDelete','danger',!g.ids||locked);}
+if(guid==='exempt'){cols=['학생','예외 사유','기타 사유'];rows=people.map((s,i)=>[e(s.name),sel(`ex-${i}`,options({'':'해당 없음','특수교육대상자':'특수교육대상자','학교외 장소 수강':'학교외 장소 수강',기타:'기타'},g.exempt?.[s.id]?.reason??''),locked),input(`why-${i}`,g.exempt?.[s.id]?.detail??'',`maxlength="80" aria-label="기타 사유"${locked?' disabled':''}`)]);buttons=btn('저장','guidExempt','primary',!g.ids||locked);}
+if(guid==='take'){cols=['학생','학점','기준시수','참여시수','이수상태'];rows=people.map((s,i)=>[e(s.name),3,g.hours??9,input(`hrs-${i}`,g.taken?.[s.id]??'',`type="number" min="0" max="100" aria-label="참여시수"${locked?' disabled':''}`),pill(g.exempt?.[s.id]?'예외':(g.taken?.[s.id]??0)>=(g.hours??9)?'이수':'미이수')]);buttons=btn('저장','guidTake','primary',!g.ids||locked);}
+if(guid==='credit'){cols=['대상자','예외처리자','이수자','미이수자','학점처리'];const ex=people.filter(s=>g.exempt?.[s.id]).length, pass=people.filter(s=>!g.exempt?.[s.id]&&(g.taken?.[s.id]??0)>=(g.hours??9)).length;rows=g.ids?[[people.length,ex,pass,people.length-ex-pass,g.credited?'반영 완료':'미반영']]:[];buttons=btn('학점반영','guidCredit','primary',!g.ids||locked)+btn(g.lock?'마감취소':'마감','guidLock','',!g.credited||!!k.lock);}
+if(guid==='approval'){cols=['과목','마감'];rows=subs().map(s=>[e(s.name),pill(guidance()[sk(s.id)]?.lock?'마감':'미마감')]);buttons=btn(k.lock?'마감정보취소':'마감정보저장','guidFinal','primary',!!k.approval)+btn(k.approval?'기결문서취소':'승인요청 / 모의 완결','guidApprove','',!k.lock);}
+return mk('보장지도 실습 단계',`<div class="filter toolbar">${goTabs}</div><div class="statusline">학기말 성적: ${f.lock?'마감':'미마감'} · 과목 출결: ${[1,2].every(r=>a.rooms?.[rk(r)])?'마감':'미마감'}${k.approval?' · 보장지도 승인 완료':''}</div>`)+mk(stepsGuid[guid],table(cols,rows,g.ids?'보장지도 대상자가 없습니다.':'대상자가져오기를 먼저 실행하세요.'),buttons,next('school'));}
+function notesScreen(){const s=currStudent(),v=T().notes[sk()]?.[s?.id]??'';return mk('과목별 특기사항',`<div class="filter">${personField()}</div><div class="pad">${field('세부능력 및 특기사항 (최대 500자)',`<textarea class="safe-text" id="note" ${s?'':'disabled'} maxlength="500" rows="5" placeholder="가상 학생의 수행 과정을 관찰한 내용만 입력하세요.">${e(v)}</textarea>`,'grow')}</div>`,btn('저장','saveNote','primary',!s),'<span>저장된 내용은 실제 나이스에 반영되지 않습니다.</span>');}
+const tt={mid:'정기시험',pr:'수행평가',sem:'학기말',note:'세부능력 및 특기사항'};
+function externalScreen(){const is= view==='transfer', tab=is?transferTab:(transferTab==='note'?'note':'sem');const name=is?'전입 연습학생':'위탁 연습학생';const entry=T()[view][sk()]?.[tab]??{};const off=!!entry.approved, isNote=tab==='note', isSem=tab==='sem', max=isSem||tab==='mid'?100:50;return mk(is?'전입자료관리':'위탁·현장실습 학생 자료',`<div class="filter toolbar">${Object.entries(tt).filter(([id])=>is||['sem','note'].includes(id)).map(([id,label])=>btn(label,'externalTab',tab===id?'primary':'',false,id)).join('')}</div>${table(['성명','과목','자료상태'],[[name,e(sub().name),entry.approved?'반영(모의)':entry.saved?'저장 · 미상신':'가상 자료 제공']])}<div class="filter">${isNote?field('특기사항',`<textarea class="safe-text" id="extNote" maxlength="500" ${off?'readonly':''}>${e(entry.note??'')}</textarea>`,'grow'):field('점수',input('extScore',entry.score??'',`type="number" min="0" max="${max}" step="0.01"${off?' readonly':''}`))+(isSem?field('학점',input('extCredit',entry.credit??'',`type="number" min="1" max="8"${off?' readonly':''}`)):field('결시명칭',sel('extAbsent',options({'':'해당 없음','인정결시':'인정결시','질병결시':'질병결시','미인정결시':'미인정결시'},entry.absent??''),off)))}</div>`,btn(is?'이전학교자료보기':'기관자료보기','extExample')+btn('저장','extSave','primary',off||!is&&!semesterBasis())+(isSem&&is?btn(off?'기결문서취소':'승인요청 / 모의 완결','extApproval','',!entry.saved):''),'<span>가상 단일 학생·과목 예제입니다. 외부 전송과 실제 학생부 연계는 없습니다.</span>');}
+function schoolScreen(){const s=currStudent(), b=semesterBasis(), approval=fin(b).approval, q=T().school[sk()]?.[s?.id];return mk('교과학습발달상황',`<div class="filter">${personField()}</div>${table(['학생','승인된 성적','학생부 반영','반영 성취도 / 원점수','보장지도','저장된 세특'],[[e(s?.name??'학생 선택'),approval?'결재완결':'미승인',q?.at?datestr(q.at):'미반영',q?`${e(q.achievement)} / ${num(q.raw)}`:'—',q?e(q.guidance):'—',q?.note?e(q.note):'—']])}`,btn('개인별반영','schoolReflect','primary',!s||!approval||!stage(b).result?.rows.some(r=>r.id===s.id))+btn('반영취소','schoolCancel','',!q));}
+const screens={basis:basisScreen,assessment:assessmentScreen,items:itemsScreen,students:studentsScreen,rules:rulesScreen,unit:unitScreen,cuts:cutsScreen,ties:tiesScreen,estimated:estimateScreen,estimatedClose:estimateCloseScreen,absence:absenceScreen,calc:calcScreen,liberal:liberalScreen,close:closeScreen,report:reportScreen,notes:notesScreen,attendance:attendanceScreen,guidance:guidanceScreen,transfer:externalScreen,delegate:externalScreen,school:schoolScreen};
+const checkOpen=()=>D(!locked(),'마감 상태입니다. 성적산출마감관리에서 마감을 취소한 뒤 수정하세요.');
+const need=(value,where)=>D(value,`${where} 작업을 먼저 완료하세요.`);
+const wipe=(q,...keys)=>keys.forEach(k=>delete q[k]);
+const initGuid=t=>(t.guidance[gk()]??={});
+const initAttendance=t=>(t.attendance[gk()]??={});
+const pointsArg=q=>({items:q.items,rules:q.rules,students:q.students,unit:q.unit,thresholds:q.thresholds,tie:q.tie,points:q.points,semester:sem(),grade,dot:!!B().dot});
+const libDone=(r)=>!!lib()[r]&&roster().filter(s=>s.room===r).every(s=>['P','X'].includes(lib()[r][s.id]));
+const guidPeople=()=> (G().ids??[]).slice();
+const compareCut=()=>{const a=Array.from({length:4},(_,i)=>numeric(`cut${i}`,0,100));D(a.every((x,i)=>!i||a[i-1]>x),'분할점수는 A > B > C > D 순으로 입력하세요.');return a;};
+const selectedItems=()=>evals.filter(a=>check(`inc-${a.id}`)).map(a=>({id:a.id,weight:numeric(`wt-${a.id}`,0.01,100),reference:sem()?val(`ref-${a.id}`):'',max:a.max}));
+const actions={
+  toggleTraining:()=>{trainingMode=!trainingMode;if(!viewVisible(view))go('home');else render();$('.neis-training-toggle')?.focus({preventScroll:true});},
+  resetPractice:()=>modal('실습을 처음부터 시작할까요?',`<p class="statusline">현재 탭에서 입력한 점수와 설정이 모두 비워집니다.</p><div class="toolbar">${btn('실습 초기화','resetConfirm','danger')}</div>`),
+  resetConfirm:()=>{history.replaceState(null,'',pagesHome());location.reload();},
+  trainingGuide:()=>modal('12/02 연수 경로 안내',`<p class="statusline">아래는 자료에서 경로만 확인하는 항목입니다. 현재 실습 사이트에 전용 화면은 없습니다.</p>${table(['슬라이드','나이스 메뉴 경로'],trainingGuidePaths.map(([n,path])=>[e(n),e(path)]))}<p class="statusline">2차시 Gemini Notebook과 Task 실습은 별도 서비스에서 진행합니다.</p>`),
+  menuNav:id=>{if($('#modal').open)$('#modal').close();menuNavigate(id,true);},
+  role:id=>{if(hoverRole===id&&rolePinned)clearRole(true);else showRole(id,true);},
+  closeMega:()=>clearRole(true),
+  chooseGroup:value=>{const [area,sub]=JSON.parse(value);if(!navTrees[area])return;roleMenu=hoverRole||roleMenu;clearRole();workArea=area;treeOpen=new Set(sub?[sub]:[]);treeHidden=false;render();const details=[...document.querySelectorAll('.neis-tree details')].find(d=>d.dataset.tree===sub);if(details){details.scrollIntoView({block:'nearest'});details.querySelector('summary').focus({preventScroll:true});}},
+  menuOutside:name=>{toast(name+'은 이 실습에서 제공하지 않습니다.');},
+  treeToggle:()=>{treeHidden=!treeHidden;render();},
+  foldQuery:()=>{foldQuery=!foldQuery;render();},
+  closeInstruction:()=>{hideInstruction.add(view);render();},
+  viewHelp:()=>modal(names[view],`<div class="hint">연수 매뉴얼 ${help[view]?.[0]??'안내'}쪽</div><p class="statusline">${e(help[view]?.[1]??'가상 데이터로 연습하는 독립 실습 사이트입니다.')}</p>${btn('지시문 표시','showInstruction')}`),
+  showInstruction:()=>{hideInstruction.delete(view);$('#modal').close();render();},
+  tabClose:id=>{if(pinned.has(id)){toast('고정된 탭입니다. 탭 목록에서 고정을 해제하세요.');return;}tabs=tabs.filter(x=>x!==id);delete tabViews[id];if(tabId(view)===id)menuNavigate(tabs.at(-1)??'home',true);else render();},
+  tabsClear:()=>{tabs=tabs.filter(id=>pinned.has(id));for(const id of Object.keys(tabViews))if(!pinned.has(id))delete tabViews[id];menuNavigate(tabs.at(-1)??'home',true);},
+  tabsKeep:()=>{const curr=tabId(view);tabs=tabs.filter(id=>id===curr||pinned.has(id));for(const id of Object.keys(tabViews))if(!tabs.includes(id))delete tabViews[id];render();},
+  tabSlide:d=>{const ids=['home',...visibleTabs()], i=ids.indexOf(tabId(view));menuNavigate(ids[(i+Number(d)+ids.length)%ids.length],true);},
+  tabList:()=>modal('열린 업무 탭',table(['업무','이동','고정'],visibleTabs().map(id=>[e(tabName(id)),btn('열기','menuNav','',false,id),btn(pinned.has(id)?'고정 해제':'고정','pinTab','',false,id)]),'열린 업무 탭이 없습니다.')),
+  pinTab:id=>{if(pinned.has(id))pinned.delete(id);else pinned.add(id);render();actions.tabList();},
+  screenFit:()=>{treeHidden=!treeHidden;railHidden=treeHidden;render();},
+  zoom:d=>{zoom=Math.min(1.2,Math.max(.85,Math.round((zoom+Number(d)*.05)*100)/100));render();},
+  displayPrefs:()=>modal('화면 설정',`<div class="toolbar">${btn('화면 확대','zoom','',false,'1')}${btn('화면 축소','zoom','',false,'-1')}${btn('기본 크기','resetZoom')}${btn('전체화면 전환','screenFit')}</div>`),
+  resetZoom:()=>{zoom=1;render();},
+  starWork:()=>{if(stars.has(view)){stars.delete(view);toast('즐겨찾기에서 해제했습니다.');}else{stars.add(view);toast('즐겨찾기에 추가했습니다.');}render();},
+  favorites:()=>modal('즐겨찾기',table(['업무','이동'],[...stars].filter(viewVisible).map(id=>[e(names[id]),btn('열기','menuExact','',false,id)]),'업무 화면 오른쪽의 별 버튼으로 추가하세요.')),
+  menuExact:id=>{if($('#modal').open)$('#modal').close();go(id);},
+  menuSearch:()=>{modal('메뉴 검색',`<div class="filter">${field('메뉴명',input('neisSearch','','type="search" autocomplete="off" placeholder="예: 성적산출"'),'grow')}</div><div id="neisSearchResults"></div>`);drawMenuSearch();$('#neisSearch').focus();},
+  progress:()=>{modal('실습 업무 진행 현황',table(['업무','현재 선택 과목','이동'],[['산출대상 등록',stage().items?'완료':'미등록',btn('열기','menuExact','',false,'items')],['성적산출',stage().result?'완료':'미산출',btn('열기','menuExact','',false,'calc')],['전체마감',fin().lock?'완료':'미마감',btn('열기','menuExact','',false,'close')]]));},
+  calendar:d=>{calDate=new Date(calDate.getFullYear(),calDate.getMonth()+Number(d),1);render();},
+  studentRoom:r=>{studentsRoom=Number(r);applyStudentFilter();for(const b of document.querySelectorAll('.neis-panes [data-do="studentRoom"]'))b.classList.toggle('primary',b.dataset.value===r);},
+  verifyStudents:()=>{const n=stage().students?.length??0;modal('대상자자료검증',`<p class="statusline">${e(sub().name)}: 수강생 ${roster().length}명 중 ${n}명이 저장된 산출대상입니다.</p>`);},
+
+  nav:id=>go(id), query:()=>{if(view==='students')applyStudentFilter();toast('선택한 조건으로 조회했습니다.');},
+
+  manual:()=>modal('연수 도움말',`<div class="hint">첨부 매뉴얼: 2026학년도 일반고 및 특목고(자율고 포함) 나이스 교무업무 학기말 사용자 연수</div>${table(['주제','쪽'],[['정기시험 서비스 반영','2–3'],['추정분할점수','4–6'],['성적산출선행작업관리','18–35'],['성적산출과 마감','37–50'],['세부능력 및 특기사항','51–60'],['최소 성취수준 보장지도','66–87'],['전입생 및 위탁학생','88–106']])}`),
+  selectBasis:id=>{basisId=id;render();},
+  newBasis:async()=>{const kind=val('newKind'),name=val('basisName').trim();D(['sem','mid','fin'].includes(kind),'성적구분을 선택하세요.');D(['rank','dot'].includes(val('dot')),'소인수과목처리구분을 선택하세요.');D(name&&name.length<=35,'기준명을 1~35자로 입력하세요.');D(!T().bases.some(b=>b.name===name),'같은 이름의 기준이 있습니다.');D(kind!=='sem'||!semesterBasis(),'한 학기에 학기말 기준은 하나만 등록할 수 있습니다.');const id=(globalThis.crypto?.randomUUID?.()??'practice-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)), dot=val('dot')==='dot';await save(t=>t.bases.push({id,name,kind,exam:kind==='sem'?'':kind,dot,subjects:{},final:{}}));basisId=id;render();},
+  confirmBasis:id=>popupConfirm('산출기준 삭제','선택한 기준과 연결된 이 학기의 실습 기록을 삭제할까요?','deleteBasis',id),
+  deleteBasis:async id=>{const b=T().bases.find(b=>b.id===id);need(b,'산출기준 등록');D(!Object.values(b.final??{}).some(f=>f.lock)&&!Object.values(b.subjects??{}).some(q=>q.lock),'과목별 마감과 전체 마감을 먼저 취소하세요.');await save(t=>{t.bases=t.bases.filter(b=>b.id!==id);for(const k of Object.keys(t.estimate))if(t.estimate[k].basisId===id)delete t.estimate[k];if(sem(b)){t.liberal={};t.guidance={};t.school={};t.estimateClose={};}},'산출기준을 삭제했습니다.');$('#modal').close();},
+  chooseAssessment:id=>{if(evals.some(a=>a.id===id)){assessmentId=id;render();}},
+  saveAssessmentScores:()=>{const a=evals.find(x=>x.id===assessmentId);D(a&&assState(a.id)<=0,'고사 마감을 먼저 취소하세요.');const records={};let count=0;for(const [i,s] of roster().entries()){const raw=val('score-'+a.id+'-'+i),reason=val('reason-'+a.id+'-'+i);D(!(raw!==''&&reason),s.name+'의 점수와 결시명칭 중 하나만 입력하세요.');if(raw!==''){const n=Number(raw);D(Number.isFinite(n)&&n>=0&&n<=a.max,s.name+' 점수는 0~'+a.max+'점으로 입력하세요.');records[s.id]={score:n};count++;}else if(reason){D(scoreReasons.includes(reason),'결시명칭을 확인하세요.');records[s.id]={reason};count++;}}return save(t=>{((t.entries??={})[sk()]??={})[a.id]=records;(t.assess[sk()]??={})[a.id]=count===roster().length?0:-1;for(const b of t.bases){const q=b.subjects?.[sk()];if(q?.items?.some(item=>item.id===a.id||item.reference===a.id))wipe(q,'points','result');}},count+'명 입력을 저장했습니다.');},
+  assessmentStep:id=>{const s=assState(id);D(s>=0,'이 고사의 모든 가상 학생에게 점수 또는 결시명칭을 저장하세요.');if(s===3){D(!T().bases.some(b=>stage(b).items?.some(a=>a.id===id||a.reference===id)&&(stage(b).lock||fin(b).lock)),'이 고사를 사용하는 산출기준의 성적 마감을 먼저 취소하세요.');D(!est().lock&&!estFin().lock,'추정분할점수 마감을 먼저 취소하세요.');}return save(t=>{(t.assess[sk()]??={})[id]=(s+1)%4;if(s===3){for(const b of t.bases){let q=b.subjects?.[sk()];if(q?.items?.some(a=>a.id===id||a.reference===id))wipe(q,'points','result');}delete t.estimate[sk()];}},s===2?'모의 결재를 완료했습니다.':'마감 상태를 저장했습니다.');},
+  scores:()=>{const a=evals.find(x=>x.id===assessmentId);modal('가상 입력 예시 · '+a.name,`<p class="statusline">참고용 값입니다. 예시를 열어도 입력란이나 저장 기록은 바뀌지 않습니다.</p>${table(['성명','반','점수 또는 결시명칭'],engine.students(grade,sub().id).map(s=>[e(s.name),s.room,e(s.scores[a.id]??s.absences[a.id]??'')]))}`);},
+  saveItems:()=>{checkOpen();const items=selectedItems();D(items.length,'점수 입력과 모의 승인을 끝낸 뒤 포함할 고사·영역을 선택하세요.');D(items.every(a=>assState(a.id)===3),'마감 및 승인된 고사만 포함할 수 있습니다.');D(Math.abs(items.reduce((sum,a)=>sum+a.weight,0)-100)<0.00001,'포함한 고사·영역의 반영비율 합계가 100%여야 합니다.');if(sem()){let mid=items.find(x=>x.id==='mid'), final=items.find(x=>x.id==='fin');D(!mid||!final||(mid.reference==='fin'&&final.reference==='mid'),'1·2차 정기시험의 기준고사를 서로 교차 설정하세요.');D(!est().lock&&!estFin().lock||est().basisId!==basisId,'추정분할점수 마감을 먼저 취소하세요.');}else D(items.length===1&&items[0].id===B().exam,'이 기준에 등록된 정기시험만 선택하세요.');return save((t,b,q)=>{q.items=items;if(q.tie&&q.tie!=='none'&&!items.some(a=>a.id===q.tie))delete q.tie;if(t.estimate[sk()]?.basisId===b.id){delete t.estimate[sk()];if(q.cutSource==='estimated')wipe(q,'thresholds','cutSource');}wipe(q,'points','result');});},
+  importStudents:()=>{checkOpen();need(stage().items,'성적산출대상 저장');let ids=roster().filter(s=>sem()||s.scores[B().exam]!=null).map(s=>s.id);D(ids.length,'이 평가의 응시 학생이 없습니다. 점수와 결시명칭을 먼저 확인하세요.');return save((t,b,q)=>{q.students=ids;wipe(q,'points','result');},`${ids.length}명의 대상자를 가져왔습니다.`);},
+  saveStudents:()=>{checkOpen();const ids=roster().filter((s,i)=>check(`s-${i}`)&&(sem()||s.scores[B().exam]!=null)).map(s=>s.id);D(ids.length,'대상 학생을 한 명 이상 선택하세요.');return save((t,b,q)=>{q.students=ids;wipe(q,'points','result');});},
+  saveRules:()=>{checkOpen();D(val('ruleNormal')&&val('ruleAll'),'일반결시와 모두결시 기준을 선택하세요.');const r={normal:val('ruleNormal'),all:val('ruleAll'),excused:numeric('excused',0,100),sick:numeric('sick',0,100),unexcused:numeric('unexcused',0,100),deduction:numeric('deduction',0,100)};return save((t,b,q)=>{q.rules=r;wipe(q,'points','result');});},
+  saveUnit:()=>{checkOpen();const unit=val('unit');D(Object.hasOwn(units,unit),'산출처리단위를 선택하세요.');return save((t,b,q)=>{q.unit=unit;wipe(q,'points','result');});},
+  fixedCut:()=>{checkOpen();return save((t,b,q)=>{q.thresholds=[90,80,70,60];q.cutSource='fixed';delete q.result;},'고정분할점수를 적용했습니다.');},
+  estimatedCut:()=>{checkOpen();const es=est();D(estFin().approval&&es.lock&&es.basisId===basisId,'이 기준으로 학기별 승인된 추정 결과가 필요합니다.');return save((t,b,q)=>{q.thresholds=es.points;q.cutSource='estimated';delete q.result;},'학기말 추정분할점수를 적용했습니다.');},
+  saveCuts:()=>{checkOpen();const cuts=compareCut();return save((t,b,q)=>{q.thresholds=cuts;q.cutSource='fixed';delete q.result;});},
+  saveTies:()=>{checkOpen();const tie=val('tie');D(tie,'동점자 처리규정을 선택하세요.');return save((t,b,q)=>{q.tie=tie;delete q.result;});},
+  estimate:()=>{D(sem(),'학기말 산출기준을 선택하세요.');need(stage().items,'성적산출대상 저장');D(!est().lock&&!estFin().lock,'추정분할점수 마감을 취소하세요.');const model={mid:[90,80,70,60],fin:[86,75,66,55],pr:[93,82,70,60]};const a=[0,1,2,3].map(i=>Number(stage().items.reduce((s,x)=>s+x.weight*model[x.id][i]/100,0).toFixed(2)));return save(t=>{t.estimate[sk()]={points:a,basisId};},'모의 추정분할점수를 산출했습니다.');},
+  estimateLock:()=>save(t=>{t.estimate[sk()].lock=!est().lock;}),
+  estFinalLock:()=>{const f=estFin(), all=subs().map(s=>est(s.id));D(f.lock||all.some(q=>q.points)&&all.every(q=>!q.points||q.lock),'분할점수가 산출된 과목을 모두 마감하세요.');return save(t=>{(t.estimateClose[gk()]??={}).lock=!f.lock;});},
+  estApproval:()=>save(t=>{t.estimateClose[gk()].approval=estFin().approval?'':stamp();},'모의 결재 상태를 저장했습니다.'),
+  estimatePrint:mode=>modal('학기말 추정분할점수 출력',table(['과목','A','B','C','D','E'],(mode==='all'?subs():[sub()]).filter(s=>est(s.id).points).map(s=>[e(s.name),...est(s.id).points.map(num),0])),true),
+  recognize:()=>{checkOpen();const q=stage();need(q.rules,'결시생인정점부여기준 저장');need(q.items,'반영비율 저장');need(q.students,'대상 학생 등록');need(q.unit,'성적산출단위 저장');D(q.items.every(a=>assState(a.id)===3),'모든 대상 고사·영역을 먼저 마감하고 승인하세요.');const pts=engine.recognize(roster(),pointsArg(q)).filter(p=>q.students.includes(p.studentId));return save((t,b,q)=>{q.points=pts;delete q.result;},`인정점 산출을 완료했습니다. ${pts.length}건`);},
+  removePoints:()=>{checkOpen();return save((t,b,q)=>wipe(q,'points','result'),'인정점과 이전 성적을 삭제했습니다.');},
+  pointDetail:i=>{const p=stage().points[Number(i)];modal('인정점 세부내역',table(['학생','고사','결시명칭','기준점','인정점'],[[e(roster().find(s=>s.id===p.studentId)?.name),e(asName(p.assessmentId)),e(p.reason),num(p.base),num(p.score)]]));},
+  averages:()=>modal('고사별 평균점수',table(['고사/영역','실응시 학생 수','평균','최하점'],evals.map(a=>{const xs=roster().map(s=>s.scores[a.id]).filter(x=>x!=null);return [e(a.name),xs.length,num(xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null),num(xs.length?Math.min(...xs):null)];}))),
+  calculate:()=>{checkOpen();const q=stage();need(q.items,'성적산출대상 저장');D(q.items.every(a=>assState(a.id)===3),'모든 대상 고사·영역을 먼저 마감하고 승인하세요.');need(q.students?.length,'성적산출학생 등록');need(q.unit,'성적산출단위 저장');if(sem()){need(q.thresholds,'분할점수 저장');need(q.tie,'동점자처리규정 저장');need(q.points,'결시생 인정점 산출');}const out=engine.calculate(roster(),pointsArg(q));D(out.rows.length,'산출 가능한 학생이 없습니다.');return save((t,b,q)=>{q.result=out;},`성적을 산출했습니다. ${out.rows.length}명`);},
+  groups:()=>modal('성적집계표',table(['산출단위','수강자수','과목평균',...(sem()&&old()?['표준편차']:[]),...(sem()&&!old()?['A','B','C','D','E']:[])],stage().result.groups.map(g=>[e(g.name),g.count,num(g.average),...(sem()&&old()?[num(g.sd)]:[]),...(sem()&&!old()?'ABCDE'.split('').map(l=>`${num(g.distribution[l])}%`):[])])),true),
+  subjectLock:()=>{D(!fin().lock,'전체 마감을 먼저 취소하세요.');return save((t,b,q)=>{q.lock=!q.lock;},stage().lock?'과목 마감을 취소했습니다.':'과목 마감했습니다.');},
+  allLiberal:()=>{roster().filter(s=>s.room===room).forEach((s,i)=>{if(!check(`libx-${i}`))$('#lib-'+i).value='P';});},
+  saveLiberal:()=>{need(semesterBasis(),'학기말 기준 등록');D(old()||ad().libRooms?.[room],'해당 강의실의 교양 출결을 먼저 마감하세요.');D(!fin(semesterBasis()).lock,'학기말 성적 전체 마감을 먼저 취소하세요.');const r=Object.fromEntries(roster().filter(s=>s.room===room).map((s,i)=>[s.id,check(`libx-${i}`)?'X':val(`lib-${i}`)]));D(Object.values(r).every(Boolean),'모든 학생에게 P 또는 이수처리제외를 선택하세요.');return save(t=>{(t.liberal[gk()]??={})[room]=r;});},
+  clearLiberal:()=>{D(!fin(semesterBasis()).lock,'학기말 성적 전체 마감을 먼저 취소하세요.');return save(t=>{delete t.liberal[gk()][room];},'해당 강의실의 교양 이수처리를 취소했습니다.');},
+  finalLock:()=>{const f=fin();D(!f.approval&&!f.published,'결재 또는 서비스 반영을 먼저 취소하세요.');if(f.lock&&sem())D(!Object.values(guidance()).some(o=>o?.ids)&&!subs().some(s=>Object.keys(T().school[sk(s.id)]??{}).length),'보장지도 대상자 및 학생부 모의 반영을 먼저 취소하세요.');if(!f.lock){D(subs().every(s=>stage(B(),s.id).result),'해당 학년의 모든 과목을 먼저 성적산출하세요.');if(sem())D([1,2].every(libDone),'교양교과 두 강의실의 이수처리를 완료하세요.');}return save((t,b,q,f)=>{f.lock=!f.lock;for(const s of subs())b.subjects[sk(s.id)].lock=f.lock;},f.lock?'전체 마감을 취소했습니다.':'전체 마감했습니다.');},
+  approval:()=>{D(fin().lock&&sem(),'학기말 성적을 먼저 전체 마감하세요.');return save((t,b,q,f)=>{f.approval=f.approval?'':stamp();},'모의 결재 상태를 저장했습니다.');},
+  publish:()=>{D(fin().lock&&!sem(),'정기시험 성적을 먼저 전체 마감하세요.');return save((t,b,q,f)=>{f.published=f.published?'':stamp();},'학생/학부모서비스 모의 반영 상태를 저장했습니다.');},
+  printReport:()=>modal('개인별 성적일람표 · 실습용',reportGrid(currStudent()),true), print:()=>window.print(),
+  roomAttendance:()=>{D(!ad().lock,'학년 전체 출결마감을 먼저 취소하세요.');D(!ad().rooms?.[rk()]||!G().ids,'보장지도 대상자 자료를 먼저 삭제하세요.');return save(t=>{const a=initAttendance(t);(a.rooms??={})[rk()]=!ad().rooms?.[rk()];});},
+  libAttendance:()=>{D(!ad().lock&&!lib()[room],'학년 마감과 강의실 이수 상태를 먼저 해제하세요.');return save(t=>{const a=initAttendance(t);(a.libRooms??={})[room]=!ad().libRooms?.[room];});},
+  attLock:()=>{const a=ad();D(!a.approval,'출결 결재를 먼저 취소하세요.');D(a.lock||subs().every(s=>[1,2].every(r=>a.rooms?.[`${sk(s.id)}-r${r}`]))&&[1,2].every(r=>a.libRooms?.[r]),'모든 과목 및 교양 강의실의 출결을 먼저 마감하세요.');return save(t=>{initAttendance(t).lock=!a.lock;});},
+  attApprove:()=>save(t=>{initAttendance(t).approval=ad().approval?'':stamp();},'출결의 모의 결재 상태를 저장했습니다.'),
+  guid:id=>{guid=id;render();},
+  guidImport:()=>{const b=semesterBasis(),q=stage(b);D(!old()&&fin(b).lock&&[1,2].every(r=>ad().rooms?.[rk(r)]),'학기말 성적과 과목 출결을 모두 마감하세요.');const ids=roster().filter(s=>q.result.rows.some(r=>r.id===s.id&&(s.attended*3<s.total*2||grade===1&&r.raw<40))).map(s=>s.id);return save(t=>{initGuid(t)[sk()]={ids,hours:9};},`${ids.length}명의 대상자를 가져왔습니다.`);},
+  guidDelete:()=>save(t=>{delete initGuid(t)[sk()];},'보장지도 대상자 및 진행 기록을 삭제했습니다.'),
+  guidExempt:()=>{const list=guidPeople().map((id,i)=>[id,{reason:val(`ex-${i}`),detail:val(`ex-${i}`)==='기타'?val(`why-${i}`).trim():''}]);D(list.every(([,x])=>x.reason!=='기타'||x.detail),'기타 사유를 입력하세요.');return save(t=>{let g=initGuid(t)[sk()];g.exempt=Object.fromEntries(list.filter(([,x])=>x.reason));delete g.credited;});},
+  guidTake:()=>{const r=Object.fromEntries(guidPeople().map((id,i)=>[id,numeric(`hrs-${i}`,0,100)]));return save(t=>{const g=initGuid(t)[sk()];g.taken=r;delete g.credited;});},
+  guidCredit:()=>save(t=>{const g=initGuid(t)[sk()];g.credited=stamp();},'학점이수 결과를 모의 반영했습니다.'),
+  guidLock:()=>save(t=>{const g=initGuid(t)[sk()];g.lock=!g.lock;}),
+  guidFinal:()=>{D(guidance().lock||subs().every(s=>guidance()[sk(s.id)]?.lock),'이 학년 과목별 보장지도 마감을 완료하세요.');return save(t=>{const g=initGuid(t);g.lock=!g.lock;});},
+  guidApprove:()=>save(t=>{const g=initGuid(t);g.approval=g.approval?'':stamp();},'보장지도 모의 결재 상태를 저장했습니다.'),
+  saveNote:()=>{const s=currStudent(),text=val('note').trim();return save(t=>{(t.notes[sk()]??={})[s.id]=text;},'가상 학생의 세부능력 및 특기사항을 저장했습니다.');},
+  externalTab:id=>{transferTab=id;render();},
+  extExample:()=>{const is=view==='transfer', tab=is?transferTab:(transferTab==='note'?'note':'sem');modal(is?'이전학교 가상 자료':'위탁기관 가상 자료',table(['자료','기관 원본(가상)'],[[e(tt[tab]),tab==='note'?'자료를 비교하고 근거를 들어 자신의 결과를 설명함.':tab==='pr'?'41 / 50점':tab==='mid'?'72 / 80점 (100점으로 환산 시 90점)':'원점수 87점 · 3학점']]));},
+  extSave:()=>{const is=view==='transfer',tab=is?transferTab:(transferTab==='note'?'note':'sem'), raw=val('extScore'), absent=val('extAbsent'), note=val('extNote').trim();if(tab==='note')D(note,'가상 특기사항을 입력하세요.');else if(tab==='sem')D(raw!=='','점수를 입력하세요.');else D(Boolean(raw)!==Boolean(absent),'점수 또는 결시명칭 중 하나를 입력하세요.');const x=tab==='note'?{note}:raw!==''?{score:numeric('extScore',0,tab==='pr'?50:100),...(tab==='sem'?{credit:numeric('extCredit',1,8)}:{})}:{absent};return save(t=>{(t[view][sk()]??={})[tab]={...x,saved:stamp()};},'실습 자료를 저장했습니다.');},
+  extApproval:()=>save(t=>{const rec=t.transfer[sk()].sem;rec.approved=rec.approved?'':stamp();}),
+  schoolReflect:()=>{const s=currStudent(),b=semesterBasis(),x=stage(b).result?.rows.find(r=>r.id===s.id),g=G();D(x&&fin(b).approval,'승인된 학기말 성적이 필요합니다.');const guidanceStatus=g.lock&&g.credited&&g.ids.includes(s.id)?g.exempt?.[s.id]||(g.taken?.[s.id]??0)>=(g.hours??9)?'이수':'미이수':'해당 없음';return save(t=>{(t.school[sk()]??={})[s.id]={at:stamp(),achievement:x.achievement,raw:x.raw,guidance:guidanceStatus,note:t.notes[sk()]?.[s.id]??''};},'교과학습발달상황을 모의 반영했습니다.');},
+  schoolCancel:()=>{const s=currStudent();return save(t=>{delete t.school[sk()][s.id];},'학생부 모의 반영을 취소했습니다.');},
+
+
+};
+
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-do]');if(!b||b.disabled)return;const action=actions[b.dataset.do];if(!action)return;try{await action(b.dataset.value);}catch(err){toast(err.message,true);console.warn(err.message);}});
+document.addEventListener('pointerover',ev=>{if(ev.pointerType==='touch')return;const menu=ev.target.closest('.neis-role-menu');if(!menu)return;clearTimeout(roleTimer);const target=ev.target.closest('.neis-role-row [data-do="role"]');// Hover opens the first preview only; changing an open role requires activation.
+if(target&&!hoverRole)showRole(target.dataset.value);});
+document.addEventListener('pointerout',ev=>{if(ev.pointerType==='touch')return;const menu=ev.target.closest('.neis-role-menu');if(!menu||menu.contains(ev.relatedTarget)||rolePinned)return;clearTimeout(roleTimer);roleTimer=setTimeout(()=>clearRole(),220);});
+document.addEventListener('pointerdown',ev=>{if(hoverRole&&!ev.target.closest('.neis-role-menu'))clearRole();});
+document.addEventListener('keydown',ev=>{const menu=ev.target.closest('.neis-role-menu');if(ev.key==='Escape'&&hoverRole){ev.preventDefault();clearRole(Boolean(menu));return;}const target=ev.target.closest('.neis-role-row [data-do="role"]');if(target&&ev.key==='ArrowDown'){ev.preventDefault();showRole(target.dataset.value,true);$('#neis-mega .neis-menu-group button')?.focus();}});
+document.addEventListener('focusout',ev=>{if(ev.target.closest('.neis-role-menu')&&hoverRole&&ev.relatedTarget&&!ev.relatedTarget.closest('.neis-role-menu')&&!ev.relatedTarget.closest('.neis-role-select'))clearRole();});
+document.addEventListener('change',ev=>{const id=ev.target.id,x=ev.target.value;if(id==='roleSelect'){if(x!=='가상고등학교')actions.role(x);return;}if(id==='program'){program=x;return;}if(id==='includeFilter'){includeFilter=x;applyStudentFilter();return;}if(id==='subject'){subject=x;studentId='';render();}else if(id==='basis'){basisId=x;render();}else if(id==='room'){room=Number(x);render();}else if(id==='student'){studentId=x;render();}else if(id==='newKind'){const name=$('#basisName');if(name)name.placeholder=x==='sem'?'예: 학기말':x?'예: '+asName(x):'';}});
+function applyStudentFilter(){if(view!=='students')return;document.querySelectorAll('.student-grid tbody tr[data-room]').forEach(r=>{const entered=r.querySelector('input')?.checked;r.hidden=Boolean(studentsRoom&&Number(r.dataset.room)!==studentsRoom||includeFilter==='in'&&!entered||includeFilter==='out'&&entered);});}
+function drawMenuSearch(){const q=($('#neisSearch')?.value??'').trim().replace(/\s/g,'').toLowerCase();const records=Object.entries(names).filter(([k,n])=>k!=='home'&&viewVisible(k)&&[n,tabName(tabId(k)),stepNames[k]].filter(Boolean).some(t=>t.replace(/\s/g,'').toLowerCase().includes(q)));const dst=$('#neisSearchResults');if(dst)dst.innerHTML=table(['업무','이동'],records.map(([id,n])=>[e(n),btn('열기','menuExact','',false,id)]),'검색 결과가 없습니다.');}
+document.addEventListener('input',ev=>{if(ev.target.id==='neisSearch')drawMenuSearch();});
+document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis-tree details'))return;if(n.open)treeOpen.add(n.dataset.tree);else treeOpen.delete(n.dataset.tree);},true);
+
+
+
+initialView();
+
+/* Contextual control guidance */
+'use strict';
+
+(() => {
+  const app = document.querySelector('#app');
+  if (!app || document.getElementById('lab-context-tooltip')) return;
+  const modal = document.querySelector('#modal');
+  const controls = 'button, select, textarea, input:not([type="hidden"])';
+  const disabledControls = ':is(button, select, textarea, input:not([type="hidden"])):disabled';
+  const proxyClass = 'lab-tooltip-focus';
+  const norm = (text = '') => text.replace(/\s+/g, ' ').trim();
+  const steps = {
+    assessment: '과목과 고사·영역을 선택하세요. 원점수 또는 결시명칭을 입력·저장한 뒤 교과 마감 → 업무담당자 마감 → 모의 결재 순으로 진행하세요.',
+    basis: '학기말 기준은 학기당 하나만 등록하세요. 정기시험만 산출하려면 해당 시험의 학생부 미반영 기준을 등록하세요.',
+    items: '결재완결된 고사·영역을 포함하고 반영비율 합계가 100%가 되게 저장하세요. 학기말 1·2차를 모두 포함하면 기준고사를 서로 지정하세요.',
+    students: '반영비율을 저장한 뒤 대상자가져오기를 누르세요. 포함 여부를 확인하고 저장하세요. 정기시험 결시생은 제외됩니다.',
+    unit: '과목 전체를 한 집단으로 계산하려면 통합산출, 학년·계열·학과별로 나누려면 해당 분리산출을 선택하고 저장하세요.',
+    rules: '일반·모두결시의 기준점 방식과 결시 유형별 인정비율을 확인하고 저장하세요. 실습 예시는 실제 학교 규정과 다를 수 있습니다.',
+    cuts: '고정점수나 승인된 추정 결과를 적용하거나, A>B>C>D 순서로 하한을 직접 입력하고 저장하세요. E 하한은 0점입니다.',
+    ties: '동점일 때 우선 비교할 고사·영역을 선택하세요. 비교하지 않으려면 미적용을 선택하고 저장하세요.',
+    estimated: '학기말 기준의 반영비율을 저장한 뒤 추정분할점수를 산출하고 과목별로 마감하세요.',
+    estimatedClose: '추정 점수가 산출된 과목을 모두 마감한 뒤 학기별마감 → 모의 결재 순으로 진행하세요.',
+    absence: '반영비율, 대상자, 처리단위, 인정점 기준을 저장하고 인정점산출을 누르세요. 결시생이 없어도 이 단계를 실행하세요.',
+    calc: '반영비율·대상자·처리단위를 저장하세요. 학기말은 분할점수·동점 규정·인정점까지 준비한 뒤 성적산출 결과를 확인하세요.',
+    attendance: '과목과 강의실을 바꿔 과목 출결을 마감하고, 교양 출결도 강의실별로 마감하세요. 이후 학년 전체마감과 모의 결재를 진행하세요.',
+    liberal: '학기말 기준을 등록하고 해당 강의실의 교양 출결을 마감하세요. 학생별 P 또는 이수처리제외를 선택해 두 강의실을 각각 저장하세요.',
+    close: '모든 대상 과목의 성적을 산출하세요. 학기말은 두 강의실의 교양 이수도 저장한 뒤 전체마감하고 모의 결재하세요. 정기시험은 서비스에 모의 반영하세요.',
+    report: '학기말 모의 결재 또는 정기시험 서비스 모의 반영 후 가상 학생을 선택해 성적일람표를 확인하세요.',
+    notes: '과목과 가상 학생을 선택하고, 수업에서 관찰한 수행 과정과 근거를 500자 이내로 기록해 저장하세요.',
+    transfer: '자료 유형을 선택해 이전학교 가상 자료를 확인하세요. 전입교 기준의 점수·결시 또는 세특을 저장하세요. 학기말 자료는 모의 결재할 수 있습니다.',
+    delegate: '기관 가상 자료를 확인하고 해당 과목의 학기말 점수·학점 또는 세특을 저장하세요. 실제 성적 산출에는 포함되지 않습니다.',
+    guidance: '학기말 성적과 두 강의실의 과목 출결을 마감하세요. 대상자 가져오기 → 예외·이수 → 학점 반영·과목 마감 → 학년 마감·모의 결재 순입니다.',
+    school: '학기말 성적을 모의 결재한 뒤 가상 학생을 선택하고 학생부에 개인별 모의 반영하세요.'
+  };
+  const guidSteps = {
+    target: '학기말 전체 성적과 해당 과목의 1·2반 출결을 마감한 뒤 대상자를 가져오세요.',
+    exempt: '해당 학생만 예외 사유를 선택하세요. 기타인 경우 구체적인 사유를 입력하고 저장하세요.',
+    take: '학생별 추가학습 참여시수를 입력하고 저장하세요. 기준시수와 이수 상태를 비교하세요.',
+    credit: '이수·미이수·예외 인원을 확인한 뒤 학점반영하고 과목을 마감하세요.',
+    approval: '모든 과목을 마감한 뒤 학년 마감정보를 저장하고 모의 결재하세요.'
+  };
+  const fields = {
+    loginNumber: '숫자 1~12자리의 실습 번호를 입력하세요. 이전에 사용한 번호로 기존 작업을 이어갈 수 있습니다.',
+    adminKey: '서버에 설정한 로컬 관리자 키를 입력하세요. 실습 번호와는 다릅니다.',
+    roleSelect: '교과담임·학급담임 등 담당 역할을 선택해 메뉴를 살펴보세요.',
+    neisSearch: '업무 메뉴명 일부를 입력하세요. 예: 성적산출.',
+    year: '실습 학년도는 2026년입니다.', term: '실습 학기는 2학기로 고정됩니다.', grade: '실습 학년은 1학년으로 고정됩니다.',
+    program: '산출기준을 조회할 교육과정을 선택하세요.',
+    basis: '먼저 사용할 학기말 또는 학생부 미반영 정기시험 산출기준을 선택하세요. 목록이 비어 있으면 기준명을 등록하세요.',
+    subject: '실습할 과목을 선택하세요. 입력·저장·마감은 선택 과목에 적용됩니다.',
+    room: '작업할 강의실을 선택하세요. 강의실별 이수나 출결은 1·2반에서 각각 처리하세요.',
+    includeFilter: '대상자 표에 포함·포함안함·전체 중 어느 학생을 표시할지 선택하세요. 필터는 저장된 명단을 바꾸지 않습니다.',
+    student: '조회·기록·모의 반영할 가상 학생 한 명을 선택하세요.',
+    newKind: '학기말은 한 학기당 하나만 등록됩니다. 별도 정기시험 산출은 해당 시험의 학생부 미반영을 선택하세요.',
+    basisName: '후속 단계에서 알아볼 수 있도록 중복되지 않는 기준명을 1~35자로 입력하세요. 예: 학기말 또는 1차 정기시험.',
+    dot: '소인수 과목 석차등급을 숫자 대신 점으로 표시할지 선택하세요.',
+    ruleNormal: '다른 고사를 응시한 결시생에게 적용할 기준점 계산 방식을 고르세요. 기본 비율식에는 기준고사와 평균점수를 사용합니다.',
+    ruleAll: '기준고사도 결시한 학생의 기준점을 당해고사 평균 또는 0점으로 설정하세요.',
+    excused: '인정결시의 기준점에 적용할 비율(0~100%)을 입력하세요. 실습 기본값은 100%입니다.',
+    sick: '질병결시의 기준점에 적용할 비율(0~100%)을 입력하세요. 실습 기본값은 80%입니다.',
+    unexcused: '미인정결시에 적용할 비율(0~100%)을 입력하세요. 실습에서는 이후 차감점을 적용합니다.',
+    deduction: '미인정결시 인정점을 계산할 때 최하점에서 차감할 점수(0~100점)를 입력하세요.',
+    unitSub: '현재 조회 조건에서 선택한 과목입니다. 변경은 위의 과목 선택에서 하세요.',
+    unit: steps.unit, tie: steps.ties,
+    cutE: 'E 성취수준의 하한은 0점으로 고정됩니다.',
+    liberalSubject: '이 실습의 교양 과목은 진로와 직업입니다.',
+    note: '가상 학생의 수행 과정과 관찰 근거를 500자 이내로 적고 저장하세요. 실제 학생의 이름이나 개인정보는 입력하지 마세요.',
+    extNote: '가상 자료의 세특을 500자 이내로 입력하세요. 실제 학생 자료는 넣지 마세요.',
+    extCredit: '가상 학기말 학점(1~8)을 입력하세요. 기관 예시의 값과 비교하세요.',
+    extAbsent: '결시 학생이면 해당 결시명칭을 선택하고 점수란은 비워 두세요. 점수를 입력했다면 해당 없음으로 두세요.'
+  };
+  const buttons = {
+    query: '위 학년도·학기·과목·산출기준 등 현재 선택 조건으로 조회하세요.',
+    newBasis: '성적구분, 기준명, 소인수 표기를 확인하고 등록하세요. 같은 이름이나 두 번째 학기말 기준은 저장할 수 없습니다.',
+    selectBasis: '이 기준을 현재 산출기준으로 선택하세요. 다음 단계에서 같은 기준인지 확인하세요.',
+    confirmBasis: '등록한 기준과 연결된 실습 기록을 삭제합니다. 다음 확인 화면에서 결정하세요.',
+    saveAssessmentScores: '이 고사·영역의 학생별 원점수 또는 결시명칭을 저장하세요. 점수와 결시명칭을 같은 학생에게 둘 다 입력하지 마세요.',
+    chooseAssessment: '점수 또는 결시명칭을 입력할 고사·영역을 여세요. 평가별로 입력값을 따로 저장해야 합니다.',
+    scores: '현재 고사·영역에 대한 가상 입력 예시를 확인하세요. 예시를 열어도 입력값은 바뀌지 않습니다.',
+    saveItems: steps.items,
+    importStudents: '저장한 반영비율을 바탕으로 수강생을 불러오세요. 학기말은 결시생도 기본 포함합니다.',
+    verifyStudents: '수강생 수와 저장된 산출 대상자 수를 비교해 명단을 점검하세요.',
+    studentRoom: '표에 표시할 반을 선택하세요. 대상자 포함 여부는 저장 버튼을 눌러야 반영됩니다.',
+    saveStudents: '포함할 학생을 한 명 이상 선택한 뒤 명단을 저장하세요.',
+    saveRules: steps.rules, saveUnit: steps.unit,
+    fixedCut: 'A 90, B 80, C 70, D 60, E 0의 고정분할점수를 바로 적용합니다.',
+    estimatedCut: '현재 학기말 기준·과목의 마감된 추정 결과를 가져와 적용하세요. 학기별 모의 결재가 완료되어야 합니다.',
+    saveCuts: '직접 입력한 A~D 하한을 높은 점수부터 내림차순으로 확인하고 저장하세요. E는 0점입니다.',
+    saveTies: steps.ties,
+    estimate: steps.estimated,
+    estimateLock: '이 과목의 추정분할점수를 확인하고 마감하거나 과목 마감을 취소하세요.',
+    estimatePrint: '산출된 추정분할점수를 인쇄용 화면에서 확인하세요.',
+    estFinalLock: steps.estimatedClose,
+    estApproval: '학기별마감 후 모의 결재를 완료하세요. 되돌리려면 기결문서취소가 먼저입니다.',
+    recognize: steps.absence,
+    removePoints: '저장한 인정점과 이전 성적 산출 결과를 삭제합니다. 기준을 점검한 뒤 다시 산출하세요.',
+    averages: '고사별 실응시 학생 수, 평균과 최하점을 확인하세요. 결시생은 평균에서 제외됩니다.',
+    pointDetail: '이 학생의 결시명칭, 기준점과 인정점 세부 내역을 확인하세요.',
+    calculate: steps.calc,
+    groups: '산출단위별 인원·평균·성취도 분포를 확인하세요.',
+    allLiberal: '현재 강의실에서 이수처리제외를 선택하지 않은 학생을 모두 P로 표시합니다. 저장을 눌러 확정하세요.',
+    saveLiberal: '현재 강의실의 모든 학생에게 P 또는 이수처리제외를 지정하고 저장하세요. 다른 강의실도 각각 처리하세요.',
+    clearLiberal: '현재 강의실의 저장된 교양 이수처리를 취소하세요.',
+    finalLock: steps.close,
+    approval: '학기말 성적 전체마감 후 모의 결재를 완료하거나 기결문서를 취소하세요.',
+    publish: '전체마감한 정기시험 성적을 학생/학부모서비스에 모의 반영하거나 취소하세요. 실제 전송은 없습니다.',
+    printReport: '현재 선택한 가상 학생의 성적일람표만 인쇄용 화면에 표시합니다.',
+    roomAttendance: '현재 과목과 강의실의 출결을 마감하거나 취소하세요. 다른 과목과 강의실도 각각 확인하세요.',
+    libAttendance: '선택 강의실의 교양 출결을 마감하세요. 교양 이수를 이미 저장했다면 이수 상태를 먼저 취소해야 출결을 되돌릴 수 있습니다.',
+    attLock: '모든 과목과 교양의 1·2반 출결을 마감한 뒤 학년 출결 전체마감을 하세요.',
+    attApprove: '출결 전체마감 후 모의 결재하거나 기결문서를 취소하세요.',
+    saveNote: steps.notes,
+    extExample: '현재 탭의 가상 원본 자료를 먼저 확인하세요. 정기시험은 화면의 배점으로 환산한 뒤 입력하세요.',
+    extSave: '현재 탭 자료를 저장하세요. 정기시험·수행평가는 점수와 결시명칭 중 하나만, 학기말은 점수와 학점을 입력하세요.',
+    extApproval: '저장한 전입 학기말 자료의 모의 결재를 완료하거나 기결문서를 취소하세요. 실제 반영은 없습니다.',
+    guidImport: guidSteps.target,
+    guidDelete: '해당 과목의 대상자와 예외·시수 등 진행 기록을 삭제합니다.',
+    guidExempt: guidSteps.exempt, guidTake: guidSteps.take, guidCredit: guidSteps.credit,
+    guidLock: '학점반영을 마친 뒤 이 과목의 보장지도를 마감하세요. 학년 마감 후에는 먼저 학년 마감을 취소해야 합니다.',
+    guidFinal: guidSteps.approval,
+    guidApprove: '학년 마감정보 저장 후 모의 결재하세요. 학년 마감을 취소하려면 기결문서취소가 먼저입니다.',
+    schoolReflect: steps.school,
+    schoolCancel: '현재 가상 학생의 저장된 학생부 모의 반영을 취소하세요.',
+    trainingGuide: '연수에서 사용하는 업무분장·권한·편성 및 주요 업무 메뉴의 이동 경로를 확인하세요.',
+    menuOutside: '이 업무는 연수 실습 범위에 포함되지 않습니다.',
+    manual: '연수 도움말에서 각 성적 처리 업무의 매뉴얼 쪽수를 확인하세요.',
+    resetPractice: '현재 탭의 작업을 모두 비운 뒤 처음부터 다시 연습합니다.',
+    resetConfirm: '현재 탭의 실습 입력값을 비우고 페이지를 새로 엽니다.'
+  };
+  const scoreLocked = '이 고사·영역이 마감된 상태라면 상위 성적·분할점수 마감과 평가 마감을 필요한 순서대로 취소한 뒤 수정하세요.';
+  const editLocked = '성적이 마감되어 수정할 수 없습니다. 결재 또는 서비스 반영을 먼저 취소하고 전체 마감과 과목 마감을 풀어 주세요.';
+  const guidLocked = '대상자를 먼저 가져오세요. 이미 마감했다면 결재 → 학년 마감 → 과목 마감 순으로 필요한 상태를 취소하세요.';
+  const liberalLocked = '학기말 기준 등록과 해당 강의실의 교양 출결마감 여부를 확인하세요. 학기말 성적 전체마감 후라면 먼저 전체마감을 취소하세요.';
+  const disabledButtons = {
+    confirmBasis: '전체 마감 또는 과목 마감이 남아 있습니다. 먼저 마감을 취소한 뒤 기준을 삭제하세요.',
+    saveAssessmentScores: scoreLocked,
+    assessmentStep: '모든 학생에게 원점수 또는 결시명칭을 입력하고 평가별 저장을 완료하세요. 마감취소가 막혀 있다면 이 평가를 사용한 상위 마감을 먼저 풀어 주세요.',
+    saveItems: editLocked,
+    importStudents: '현재 기준·과목의 반영비율을 먼저 저장하세요. 마감된 상태라면 마감을 취소해야 다시 가져올 수 있습니다.',
+    verifyStudents: '대상자가져오기를 먼저 실행해 검증할 명단을 만드세요.',
+    saveStudents: '대상자가져오기를 먼저 실행하세요. 이미 성적이 마감되었다면 마감을 취소해야 명단을 바꿀 수 있습니다.',
+    saveRules: editLocked, saveUnit: editLocked, fixedCut: editLocked, saveCuts: editLocked, saveTies: editLocked,
+    estimatedCut: '같은 학기말 기준과 과목의 추정분할점수를 산출·과목 마감하고 학기별 모의 결재를 완료하세요. 성적이 마감된 경우 먼저 풀어 주세요.',
+    estimate: '학기말 기준을 선택하고 반영비율을 저장하세요. 과목 또는 학기별 추정 마감이 남아 있으면 먼저 취소하세요.',
+    estimateLock: '해당 과목의 추정분할점수를 먼저 산출하세요. 학기별 마감 중이면 먼저 학기별 마감을 취소하세요.',
+    estimatePrint: '인쇄하려면 조회 범위의 추정분할점수를 먼저 산출하세요.',
+    estFinalLock: '학기별 마감을 변경하려면 먼저 추정분할점수의 기결문서를 취소하세요.',
+    estApproval: '산출된 각 과목을 마감하고 학기별마감을 완료한 뒤 모의 결재하세요.',
+    recognize: editLocked,
+    removePoints: '삭제할 인정점이 없습니다. 이미 산출했지만 마감된 경우 성적 마감부터 취소하세요.',
+    calculate: editLocked,
+    subjectLock: '먼저 성적산출을 하세요. 전체마감이 된 성적을 수정하려면 성적산출마감관리에서 전체마감을 먼저 취소하세요.',
+    groups: '성적산출을 먼저 실행하면 집계표를 볼 수 있습니다.',
+    allLiberal: liberalLocked, saveLiberal: liberalLocked,
+    clearLiberal: '이 강의실에 저장된 이수처리가 있어야 취소할 수 있습니다. 전체마감 중이면 먼저 전체마감을 풀어 주세요.',
+    finalLock: '모의 결재 또는 학생/학부모서비스 반영을 먼저 취소해야 전체마감을 풀 수 있습니다.',
+    approval: '학기말 성적산출전체마감을 먼저 완료하세요.',
+    publish: '정기시험의 성적산출전체마감을 먼저 완료하세요.',
+    printReport: '학기말 모의 결재 또는 정기시험 서비스 반영 후, 해당 기준의 산출대상 학생을 선택하세요.',
+    roomAttendance: '학년 전체 출결마감을 먼저 취소하세요. 보장지도 대상자가 남아 있으면 해당 자료도 먼저 정리하세요.',
+    libAttendance: '학년 전체 출결마감과 해당 강의실에 저장된 교양 이수처리를 먼저 취소하세요.',
+    attLock: '출결의 기결문서를 먼저 취소해야 학년 전체마감을 변경할 수 있습니다.',
+    attApprove: '학년 전체 출결마감을 먼저 완료하세요.',
+    extSave: '모의 결재된 전입 자료는 기결문서취소 후 수정할 수 있습니다. 위탁 자료는 학기말 산출기준을 먼저 등록하세요.',
+    extApproval: '학기말 점수와 학점을 먼저 저장하세요.',
+    guidImport: '학기말 성적 전체마감과 해당 과목의 두 강의실 출결마감을 확인하세요. 이미 보장지도를 마감했다면 먼저 취소하세요.',
+    guidDelete: guidLocked, guidExempt: guidLocked, guidTake: guidLocked, guidCredit: guidLocked,
+    guidLock: '과목 마감 전에 학점반영을 하세요. 이미 학년 마감되었다면 먼저 학년 마감을 취소하세요.',
+    guidFinal: '보장지도 기결문서를 먼저 취소해야 학년 마감정보를 변경할 수 있습니다.',
+    guidApprove: '모든 과목의 보장지도를 마감하고 학년 마감정보를 먼저 저장하세요.',
+    schoolReflect: '학기말 성적을 모의 결재한 뒤 해당 과목의 성적산출 대상 학생을 선택하세요.',
+    schoolCancel: '현재 학생의 모의 반영 기록이 없으면 취소할 수 없습니다.'
+  };
+  const navActions = new Set(['nav', 'menuNav', 'menuExact']);
+  const nativeDisabled = control => control.matches(':disabled');
+  const isDisabled = control => nativeDisabled(control) || control.getAttribute('aria-disabled') === 'true';
+  const lookup = (map, key) => Object.hasOwn(map, key) ? map[key] : '';
+  const currentStep = () => app.dataset.view || location.hash.slice(1);
+  const labelOf = control => {
+    const label = control.labels?.[0];
+    const labelText = label ? [...label.childNodes]
+      .filter(node => node.nodeType === Node.TEXT_NODE || (node.nodeType === Node.ELEMENT_NODE && !node.matches(`${controls}, .${proxyClass}`)))
+      .map(node => node.textContent).join(' ') : '';
+    const cell = control.closest('td');
+    const header = cell?.closest('table')?.tHead?.rows[0]?.cells[cell.cellIndex]?.textContent;
+    return norm(control.getAttribute('aria-label') || labelText || (control.matches('button') ? control.textContent : '') || control.title || header || '').slice(0, 55);
+  };
+
+  function messageFor(control) {
+    const id = control.id;
+    const action = control.dataset.do;
+    const mode = currentStep();
+    const value = control.dataset.value;
+    const label = labelOf(control);
+    const off = isDisabled(control);
+    const isScore = /^score-.+-\d+$/.test(id);
+    const isReason = /^reason-.+-\d+$/.test(id);
+    const isItem = /^(?:inc|wt|ref)-/.test(id);
+    const disabledStep = navActions.has(action) && lookup(steps, value);
+    const gradingFields = /^(ruleNormal|ruleAll|excused|sick|unexcused|deduction|unit|tie|cut[0-3])$/;
+    const range = (max, fallback) => max ? `0~${max}점` : fallback;
+
+    if (off) {
+      if (isScore || isReason) return scoreLocked;
+      if (isItem) {
+        const status = norm(control.closest('tr')?.cells?.[2]?.textContent || '');
+        if (status && !/결재\s*완결|승인\s*완료/.test(status)) return '해당 고사·영역의 점수 입력·저장, 교과 마감, 업무담당자 마감, 모의 결재를 먼저 완료하세요.';
+        if (id.startsWith('ref-')) return '기준고사는 학기말 기준에서만 편집합니다. 이미 성적이 마감되었다면 마감을 먼저 취소하세요.';
+        return '학기말 기준 또는 정기시험 기준에 지정된 고사만 편집할 수 있습니다. 성적이 마감되었다면 먼저 마감을 취소하세요.';
+      }
+      if (/^libx?-/.test(id)) return liberalLocked;
+      if (/^(ex|why|hrs)-/.test(id)) return guidLocked;
+      if (/^s-\d+$/.test(id)) return '정기시험 결시생은 이 기준의 대상에 포함할 수 없습니다. 명단 전체가 잠겨 있으면 과목 또는 전체 마감을 확인하세요.';
+      if (gradingFields.test(id)) return editLocked;
+      return lookup(disabledButtons, action) || (disabledStep ? `이 단계가 아직 열리지 않았습니다. ${disabledStep}` : '') ||
+        (mode === 'guidance' ? guidLocked : mode === 'assessment' ? scoreLocked : '') ||
+        (label ? `‘${label}’을(를) 지금 사용할 수 없습니다. 앞 단계의 입력·저장 및 마감 상태를 확인하세요.` : '먼저 조회 조건과 앞 단계의 저장·마감 상태를 확인하세요.');
+    }
+
+    if (isScore) return `가상 학생의 원점수(${range(control.max, '0점부터 고사 만점까지')})를 입력하세요. 결시라면 점수는 비우고 결시명칭을 선택하세요.`;
+    if (isReason) return '결시한 학생만 결시명칭을 선택하고 점수란을 비워 두세요. 응시했다면 원점수만 입력하세요.';
+    if (id.startsWith('inc-')) return '이 고사·영역을 산출에 포함할지 선택하세요. 결재완결된 고사만 포함할 수 있습니다.';
+    if (id.startsWith('wt-')) return '포함한 고사·영역의 반영비율(%)을 입력하세요. 예: 30. 포함 항목의 합계가 100%여야 합니다.';
+    if (id.startsWith('ref-')) return '결시 인정점에 참고할 다른 고사를 지정하세요. 학기말 1·2차 모두 포함하면 1차는 2차, 2차는 1차를 선택하세요.';
+    if (/^s-\d+$/.test(id)) return '이 학생을 산출 대상에 포함할지 선택하세요. 변경 후 저장하세요.';
+    if (/^cut[0-3]$/.test(id)) return `${'ABCD'[Number(id.at(-1))]} 성취수준의 하한을 0~100점으로 입력하세요. A>B>C>D>E 순서를 확인하고 저장하세요.`;
+    if (/^lib-/.test(id)) return '이수한 학생은 P로 선택하세요. 제외 학생은 오른쪽 이수처리제외를 선택하세요.';
+    if (/^libx-/.test(id)) return '이 학생을 교양 이수 대상에서 제외하려면 선택하세요. 제외 시 P를 입력할 필요가 없습니다.';
+    if (/^ex-/.test(id)) return guidSteps.exempt;
+    if (/^why-/.test(id)) return '예외 사유를 기타로 선택했을 때에만 구체적인 가상 사유를 입력하세요.';
+    if (/^hrs-/.test(id)) return '추가학습에 실제로 참여한 가상 시수(0~100)를 입력하고 저장하세요. 표의 기준시수와 비교해 이수 상태를 확인하세요.';
+    if (id === 'extScore') return control.readOnly ? '모의 결재된 자료는 읽기 전용입니다. 수정하려면 기결문서취소를 먼저 하세요.' : `현재 탭의 점수(${range(control.max, '화면 배점 범위')})를 입력하세요. 정기시험·수행평가 결시라면 점수는 비워 두세요.`;
+    if (action === 'assessmentStep') {
+      if (/마감\s*취소/.test(label)) return '평가 마감을 풀어 원점수를 수정하세요. 이 고사를 사용하는 성적이나 추정분할점수가 마감되었다면 먼저 해당 마감을 취소하세요.';
+      if (/승인|완결/.test(label)) return '업무담당자 마감 후 모의 결재를 완료하세요. 결재완결된 평가를 반영비율에 포함할 수 있습니다.';
+      if (/업무/.test(label)) return '교과 마감을 확인한 뒤 업무담당자 마감으로 진행하세요.';
+      return '이 고사·영역의 모든 점수 또는 결시명칭을 입력·저장한 뒤 교과 마감을 하세요.';
+    }
+    if (action === 'subjectLock') return /취소/.test(label) ? '이 과목의 마감을 취소하세요. 전체 마감이 남아 있으면 전체마감부터 취소해야 합니다.' : '산출한 성적을 검토하고 이 과목을 마감하세요.';
+    if (action === 'finalLock' && /취소/.test(label)) return '학기말은 보장지도 대상자 및 학생부 모의 반영을 먼저 정리한 뒤 전체마감을 취소하세요.';
+    if (action === 'guid') return lookup(guidSteps, value) || steps.guidance;
+    if (action === 'externalTab') return lookup(steps, mode) || steps.transfer;
+    if (navActions.has(action)) return lookup(steps, value) || '이 업무 화면을 엽니다.';
+    if (control.closest('#loginForm') && control.matches('button')) return '입력한 실습 번호로 새 실습을 시작하거나 저장한 실습을 엽니다.';
+    if (control.closest('#adminForm') && control.matches('button')) return '관리자 키를 사용해 등록된 실습 계정을 조회합니다.';
+    if (control.matches('button') && label === '닫기' && control.closest('dialog')) return '이 안내 창을 닫습니다.';
+    if (control.readOnly && /^ext/.test(id)) return '모의 결재된 자료는 읽기 전용입니다. 수정하려면 기결문서취소를 먼저 하세요.';
+    return lookup(fields, id) || lookup(buttons, action) || control.title ||
+      (control.matches('select') ? `${label || '이 항목'}: 목록에서 필요한 값을 선택하세요.` : '') ||
+      (control.matches('input[type="checkbox"], input[type="radio"]') ? `${label || '이 항목'}: 적용할 항목을 선택하세요.` : '') ||
+      (control.matches('input, textarea') ? `${label || '이 항목'}: ${control.readOnly ? '현재 조건에서 확인하는 값입니다.' : '화면의 안내에 맞게 입력하세요.'}` : '') ||
+      (label ? `‘${label}’ 기능을 실행합니다. 필요한 경우 현재 조회 조건을 먼저 확인하세요.` : lookup(steps, mode) || '현재 조회 조건을 확인한 뒤 실행하세요.');
+  }
+
+  const tip = document.createElement('div');
+  tip.id = 'lab-context-tooltip';
+  tip.className = 'lab-tooltip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.append(tip);
+
+  let hovered = null, focused = null, active = null, described = null, muted = null, timer = 0;
+  const proxies = new Map();
+  const originals = new WeakMap();
+  const scope = () => modal?.open ? modal : app;
+  const inScope = control => Boolean(control?.isConnected && scope().contains(control));
+  const tokens = el => (el?.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+
+  function clearDescription() {
+    if (!described) return;
+    const ids = tokens(described).filter(id => id !== tip.id);
+    if (ids.length) described.setAttribute('aria-describedby', ids.join(' '));
+    else described.removeAttribute('aria-describedby');
+    described = null;
+  }
+  function hide() {
+    clearTimeout(timer);
+    timer = 0;
+    clearDescription();
+    tip.hidden = true;
+    active = null;
+  }
+  function dismiss() {
+    muted = hovered || active || muted;
+    hovered = focused = null;
+    hide();
+  }
+  function reveal(control, owner) {
+    if (!inScope(control) || !control.getClientRects().length) return;
+    const rect = control.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+    if (rect.bottom <= 0 || rect.top >= height || rect.right <= 0 || rect.left >= width) return;
+    const host = control.closest('dialog[open]') || document.body;
+    if (tip.parentNode !== host) host.append(tip);
+    tip.textContent = messageFor(control);
+    tip.hidden = false;
+    Object.assign(tip.style, { left: '0px', top: '0px', visibility: 'hidden' });
+    const { width: tipWidth, height: tipHeight } = tip.getBoundingClientRect();
+    const pad = 8, gap = 7;
+    const left = Math.min(Math.max(rect.left, pad), Math.max(pad, width - tipWidth - pad));
+    const below = rect.bottom + gap, above = rect.top - tipHeight - gap;
+    const top = below + tipHeight + pad <= height ? below : Math.max(pad, above);
+    Object.assign(tip.style, { left: `${Math.round(left)}px`, top: `${Math.round(top)}px`, visibility: '' });
+    described = owner;
+    described.setAttribute('aria-describedby', [...new Set([...tokens(described), tip.id])].join(' '));
+    active = control;
+  }
+  function showPreferred() {
+    hide();
+    if (hovered && hovered !== focused?.control) {
+      const target = hovered;
+      timer = setTimeout(() => {
+        if (hovered === target) reveal(target, target);
+      }, 320);
+    } else if (focused) reveal(focused.control, focused.owner);
+  }
+  function setHover(control) {
+    if (muted && muted === control) return;
+    muted = null;
+    if (hovered === control) return;
+    hovered = control;
+    showPreferred();
+  }
+  const pointIn = (rect, x, y, pad = 0) => x >= rect.left - pad && x <= rect.right + pad && y >= rect.top - pad && y <= rect.bottom + pad;
+  const closestControl = node => {
+    if (!(node instanceof Element)) return null;
+    return node.closest(controls) || node.closest('label')?.control || null;
+  };
+  function pointer(event) {
+    if (event.pointerType === 'touch' || event.buttons) return;
+    const { clientX: x, clientY: y } = event;
+    if (event.type === 'pointerout' && !event.relatedTarget) { setHover(null); return; }
+    // Keep a hovered tip available while moving into it, without making it a hit target.
+    if (active && active === hovered && active !== focused?.control && pointIn(tip.getBoundingClientRect(), x, y, 8)) return;
+    const hit = document.elementFromPoint(x, y);
+    let control = closestControl(hit);
+    if (!control && hit) {
+      // Some disabled controls resolve to a table cell or toolbar in hit testing.
+      const region = hit.closest('label, td, .toolbar, .neis-stepper, fieldset');
+      if (region) control = [...region.querySelectorAll(disabledControls)].find(el => pointIn(el.getBoundingClientRect(), x, y));
+    }
+    if (!control) control = closestControl(event.type === 'pointerout' ? event.relatedTarget : event.target);
+    setHover(inScope(control) ? control : null);
+  }
+  for (const name of ['pointerover', 'pointermove', 'pointerout']) document.addEventListener(name, pointer, { capture: true, passive: true });
+  document.addEventListener('pointerdown', dismiss, { capture: true, passive: true });
+  document.addEventListener('pointercancel', dismiss, { capture: true, passive: true });
+  document.addEventListener('focusin', event => {
+    const owner = event.target;
+    const control = originals.get(owner) || closestControl(owner);
+    if (!inScope(control)) return;
+    muted = hovered = null;
+    focused = { control, owner };
+    showPreferred();
+  });
+  document.addEventListener('focusout', event => {
+    if (focused?.owner !== event.target) return;
+    focused = null;
+    showPreferred();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (active?.closest('dialog[open]')) event.preventDefault();
+    dismiss();
+  }, true);
+  document.addEventListener('scroll', dismiss, { capture: true, passive: true });
+  window.addEventListener('resize', dismiss, { passive: true });
+  window.addEventListener('blur', dismiss);
+  window.addEventListener('beforeprint', dismiss);
+  window.visualViewport?.addEventListener('scroll', dismiss, { passive: true });
+  window.visualViewport?.addEventListener('resize', dismiss, { passive: true });
+
+  // A native disabled control cannot receive Tab focus. Its adjacent proxy is in the
+  // tab order but cannot activate the control and does not change its layout or state.
+  function addProxy(control) {
+    if (proxies.has(control)) return;
+    const proxy = document.createElement('span');
+    proxy.className = proxyClass;
+    proxy.tabIndex = 0;
+    proxy.setAttribute('role', control.matches('button') ? 'button' : 'group');
+    proxy.setAttribute('aria-disabled', 'true');
+    proxy.setAttribute('aria-label', labelOf(control) || '사용할 수 없는 입력 항목');
+    Object.assign(proxy.style, { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clipPath: 'inset(50%)', pointerEvents: 'none' });
+    originals.set(proxy, control);
+    proxies.set(control, proxy);
+    control.after(proxy);
+  }
+  const roots = [app, modal].filter(Boolean);
+  function refresh(root = null) {
+    if (active && !inScope(active) || focused && !inScope(focused.control) || hovered && !inScope(hovered)) dismiss();
+    for (const [control, proxy] of proxies) {
+      if (!control.isConnected || !nativeDisabled(control)) {
+        if (focused?.owner === proxy) dismiss();
+        proxy.remove();
+        proxies.delete(control);
+      }
+    }
+    if (root instanceof Element) {
+      if (root.matches(disabledControls)) addProxy(root);
+      root.querySelectorAll(disabledControls).forEach(addProxy);
+    } else roots.forEach(el => el.querySelectorAll(disabledControls).forEach(addProxy));
+  }
+  // Focusing a proxy outlines the actual control; no change to its computed dimensions.
+  const style = document.createElement('style');
+  // Host styles can override the low-specificity visual defaults with .lab-tooltip.
+  style.textContent = `
+    :where(.lab-tooltip) {
+      z-index: 1000; box-sizing: border-box; max-width: min(300px, calc(100vw - 16px));
+      background: #24364b; color: #fff; border-radius: 6px; padding: 6px 8px;
+      box-shadow: 0 2px 9px #0003; font: 400 12px/1.45 system-ui, sans-serif;
+      white-space: normal; overflow-wrap: anywhere; text-align: start;
+    }
+    .lab-tooltip[role="tooltip"] { position: fixed; margin: 0; inset: auto; width: max-content; pointer-events: none; }
+    .lab-tooltip[hidden] { display: none !important; }
+    ${controls.split(', ').map(selector => `${selector}:has(+ .${proxyClass}:focus-visible)`).join(', ')} { outline: 3px solid var(--lab-tooltip-focus-ring, #f0ab37); outline-offset: 2px; }`;
+  document.head.append(style);
+  refresh();
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes') refresh(record.target);
+      else {
+        if (record.removedNodes.length) refresh(record.target);
+        for (const node of record.addedNodes) {
+          if (node instanceof Element && node !== tip && !node.classList.contains(proxyClass)) refresh(node);
+        }
+      }
+    }
+  });
+  roots.forEach(root => observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'open'] }));
+})();
+
+</script></body></html>
