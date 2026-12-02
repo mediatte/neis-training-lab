@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102c47"><title>교무업무 실습실</title><style>*{box-sizing:border-box} :root{font-family:-apple-system,BlinkMacSystemFont,"Arial","Malgun Gothic",sans-serif;color:#1c2f43;background:#f3f6fa;--ink:#142c43;--muted:#526981;--line:#dce5ef;--blue:#125db2;--blue-dark:#094a95;--nav:#102c47;--white:#fff;--mint:#99e6d1} body{margin:0;min-width:315px} button,input,select,textarea{font:inherit;color:inherit} a{color:#125db2} button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.5} button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0ab37;outline-offset:2px} h1,h2,h3,p{margin:0} [hidden]{display:none!important} .loading{padding:50px;color:var(--muted)} .top{height:67px;background:var(--nav);color:white;display:flex;align-items:center;padding:0 26px;gap:15px;position:relative;z-index:1} .brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-size:19px;font-weight:780;letter-spacing:-.045em;white-space:nowrap} .brand small{display:block;color:#aec8e0;font-size:9px;letter-spacing:.19em;margin-top:4px} .mark{height:37px;width:37px;display:inline-grid;place-items:center;background:#2c78c6;border-radius:10px;box-shadow:inset 0 1px 0 #76a9e0;color:white;flex-shrink:0} .mark svg{width:23px} .top .mode{font-size:11px;border:1px solid #466789;color:#d9e8fb;padding:5px 8px;border-radius:5px;white-space:nowrap} .top-actions{margin-left:auto;display:flex;gap:15px;align-items:center;font-size:13px} .top-actions a{color:#d3e4f5;white-space:nowrap} .top-actions .button{color:white;background:#244967;border-color:#426681} .top-actions .account{color:#d8e7f2;white-space:nowrap} .notice{padding:9px 26px;background:#e0f5ef;color:#145740;font-size:12px;border-bottom:1px solid #cbe9e0;letter-spacing:-.01em} .notice strong{margin-right:7px} .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 102px)} .sidebar{background:#fff;border-right:1px solid var(--line);padding:19px 14px 24px} .side-caption{padding:0 10px 9px;font-size:10px;letter-spacing:.16em;color:#536e88;font-weight:800} .side-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 10px;background:#eff5fc;border-radius:8px;font-size:15px;font-weight:750;color:#164e89}.side-brand span{color:var(--blue);font-size:18px} .sidebar nav>button,.sidebar details button{display:block;border:0;background:none;color:#344b62;text-align:left;width:100%;padding:8px 8px 8px 17px;border-radius:6px;font-size:12px;line-height:1.35} .sidebar nav>button{font-size:13px;font-weight:700;padding-left:10px} .sidebar button:hover{background:#eff5fc}.sidebar button.current{background:#e6f1ff;color:#104b91;font-weight:780;box-shadow:inset 3px 0 #2170c7} .sidebar details{border-top:1px solid #edf1f7;padding:3px 0 5px} .sidebar summary{cursor:pointer;font-weight:760;font-size:12px;padding:9px 8px 7px 10px;color:#172f48} .sidebar .support{font-size:11px;color:#607387;margin:19px 10px 0;line-height:1.6} .main{min-width:0} .worktabs{display:flex;align-items:end;gap:4px;min-height:43px;background:#e9eff6;padding:6px 22px 0;border-bottom:1px solid #d7e1ed;overflow:auto;white-space:nowrap} .worktabs button{padding:8px 12px;background:#dce7f2;border:1px solid #d4dfed;color:#385571;border-radius:6px 6px 0 0;font-size:12px} .worktabs button.current{background:white;color:#145598;font-weight:750;border-bottom-color:white} .content{padding:22px 26px 36px;max-width:1550px;margin:auto} .crumb{color:#576f88;font-size:11px;font-weight:650;margin-bottom:10px} .pagehead,.sectionhead,.toolbar,.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .pagehead{justify-content:space-between;align-items:start;margin-bottom:16px} .pagehead h1{font-size:26px;letter-spacing:-.055em;color:var(--ink);line-height:1.25} .pagehead p{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.5} .tag,.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:50px;padding:4px 8px;font-size:11px;background:#edf2f7;color:#49647e;letter-spacing:0;font-weight:700}.tag{border:1px solid #ceddef;background:#eaf3ff;color:#1b579c} .pill.ok{background:#e2f4e9;color:#126140}.pill.warn{background:#fff1d9;color:#754a09}.pill.blue{background:#e8f2ff;color:#154e8f} .card{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:15px;box-shadow:0 2px 4px #20395206;min-width:0}.pad{padding:17px 19px}.card h2{font-size:16px;letter-spacing:-.04em}.sectionhead{justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line)} .sectionhead h2{display:flex;gap:8px;align-items:center}.sectionhead small{color:var(--muted);font-size:11px} .filter{display:flex;align-items:end;gap:10px 14px;flex-wrap:wrap;padding:12px 15px;background:#fbfdff}.field{display:inline-flex;flex-direction:column;gap:5px;font-size:11px;font-weight:750;color:#415973}.field select,.field input,.field textarea{min-height:34px}.field input[readonly]{background:#eff3f7;color:#42617d}.field.grow{flex:1;min-width:145px} input:not([type=checkbox]),select,textarea{background:white;border:1px solid #b9cadc;border-radius:5px;padding:6px 8px;font-size:13px;max-width:100%} input[type=checkbox]{width:15px;height:15px;accent-color:#1464b9;vertical-align:middle} input[type=number]{max-width:103px}.year{width:77px}.button{font-size:12px;font-weight:720;padding:7px 11px;min-height:33px;background:#fff;color:#224463;border-radius:6px;border:1px solid #bccbdc;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.button:hover:not(:disabled){background:#eff5fc}.button.primary{background:var(--blue);border-color:var(--blue);color:white}.button.primary:hover:not(:disabled){background:var(--blue-dark)} .button.danger{color:#a22828;border-color:#e8b6b7;background:#fff8f8}.button.link{border:0;background:none;color:var(--blue);padding:2px 4px;min-height:22px}.toolbar{gap:6px}.hint{margin:0 0 15px;padding:10px 13px;background:#edf5ff;border:1px solid #d2e4f8;color:#245583;font-size:12px;line-height:1.6;border-radius:7px}.hint strong{margin-right:6px}.table-wrap{overflow:auto;max-height:530px}.table-wrap.roomy{max-height:none} table{border-collapse:collapse;width:100%;font-size:12px;min-width:500px} th,td{border-bottom:1px solid #e5edf5;border-right:1px solid #e8eef5;padding:8px 9px;text-align:center;white-space:nowrap} th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0} th{background:#edf4fb;color:#314e6a;font-weight:780;position:sticky;top:0;z-index:1} td.left,th.left{text-align:left} tbody tr:nth-child(even){background:#fafcfe} tbody tr:hover{background:#f0f7ff} td input,td select{max-height:30px} .empty{padding:34px 15px;color:#587189;text-align:center;font-size:13px} .smallprint{font-size:11px;color:#607892;line-height:1.65;margin-top:11px}.toolbar-footer{border-top:1px solid var(--line);padding:12px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap} .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.kpi{background:white;border:1px solid var(--line);border-radius:9px;padding:14px}.kpi span{font-size:11px;color:#526b84}.kpi strong{display:block;font-size:23px;color:#184e84;margin-top:6px} .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.step{padding:13px;text-align:left;border:1px solid #dbe7f3;border-radius:7px;background:#fbfdff;display:flex;align-items:center;gap:9px;color:#204262;font-weight:750;font-size:12px}.step:hover{border-color:#7caddd;background:#ecf5ff}.step i{border-radius:50%;background:#e7f1fc;color:#16538e;width:24px;height:24px;flex:0 0 24px;font-size:10px;display:grid;place-items:center;font-style:normal}.step.done i{background:#dbf2e7;color:#156647}.welcome-strip{padding:21px 22px;color:#fff;background:linear-gradient(110deg,#174c7f,#246db1 72%,#3885bc);border-radius:11px;margin-bottom:15px}.welcome-strip h2{letter-spacing:-.045em;font-size:22px;margin:5px 0 7px}.welcome-strip p{font-size:13px;line-height:1.65;color:#e0effd}.welcome-strip small{color:#aef1de;font-size:10px;letter-spacing:.12em;font-weight:800}.login-main{max-width:1060px;margin:54px auto;padding:0 22px;display:grid;grid-template-columns:1.18fr .82fr;gap:25px}.intro{padding:36px 34px;background:linear-gradient(130deg,#122f4e,#1b5791);color:white;border-radius:15px;min-height:370px;position:relative;overflow:hidden}.intro:after{content:"";position:absolute;width:250px;height:250px;right:-104px;top:-108px;border:35px solid #ffffff12;border-radius:50%;pointer-events:none}.intro .eyebrow{font-weight:800;font-size:11px;letter-spacing:.17em;color:#a7e9d8}.intro h1{font-size:37px;letter-spacing:-.065em;margin:12px 0 15px;line-height:1.19}.intro p{font-size:14px;color:#d7e9fa;line-height:1.7;max-width:400px}.intro ul{padding-left:18px;font-size:13px;display:grid;gap:10px;color:#e6f3ff;margin:25px 0 0}.signin{padding:29px;align-self:center;margin:0}.signin h2{font-size:23px;margin:9px 0}.signin p{font-size:13px;line-height:1.7;color:var(--muted)} .signin form{display:grid;gap:12px;margin:19px 0 12px}.signin input{width:100%;padding:9px}.signin button{min-height:39px}.admin-main{max-width:970px;margin:25px auto;padding:0 18px}.admin-main form{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.error{color:#9b2727!important;font-weight:650}.degree{display:inline-flex;gap:6px;align-items:center}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.safe-text{width:100%;min-height:60px;resize:vertical}.muted{color:var(--muted)} .statusline{font-size:12px;color:var(--muted);padding:9px 13px;line-height:1.55}.badge-line{display:flex;gap:5px;flex-wrap:wrap}.action-note{border-left:3px solid #1471cc;padding:8px 14px;margin:0 0 13px;background:#eef6ff;color:#2d5277;font-size:12px} #toast{position:fixed;bottom:19px;right:21px;z-index:20;max-width:min(460px,calc(100vw - 35px));box-shadow:0 6px 26px #102c4733;background:#164773;color:white;font-size:13px;padding:10px 14px;border-radius:7px;line-height:1.5} #toast:empty{display:none} #toast.bad{background:#8f282b} dialog{border:1px solid #b7cadf;border-radius:12px;padding:0;width:min(850px,calc(100vw - 30px));color:var(--ink);box-shadow:0 15px 60px #04172f55;max-height:85vh} dialog::backdrop{background:#0b233b77} #modal-content{padding:17px} #modal-content h2{margin-bottom:10px;font-size:18px} .modal-footer{padding:10px 17px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.icon-menu{display:none} @media(max-width:1050px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.content{padding-inline:15px}.shell{grid-template-columns:210px minmax(0,1fr)}} @media(max-width:750px){.shell{display:block}.sidebar{display:none;border-right:0}.shell.show-nav .sidebar{display:block}.icon-menu{display:inline-flex;padding:4px 7px;min-height:25px}.top{padding:0 12px;gap:8px;height:59px}.brand{font-size:16px}.brand small,.top .mode,.top-actions .account{display:none}.top-actions{gap:7px}.notice{padding-inline:12px}.worktabs{padding-left:10px}.login-main{grid-template-columns:1fr;margin:22px auto;gap:14px}.intro{min-height:0;padding:22px}.intro h1{font-size:31px}.signin{padding:20px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}} @media print{.top,.notice,.sidebar,.worktabs,.filter,.toolbar,.hint,.modal-footer,#toast,.smallprint{display:none!important}.shell{display:block}.content{padding:0} body:has(dialog[open]) #app{display:none} dialog[open]{position:static;box-shadow:none;border:none;margin:0;width:100%;max-height:none} .table-wrap{max-height:none;overflow:visible}}
+<!doctype html><html lang="ko"><head><meta name="neis-practice-version" content="rea-v3"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102c47"><title>교무업무 실습실</title><style>*{box-sizing:border-box} :root{font-family:-apple-system,BlinkMacSystemFont,"Arial","Malgun Gothic",sans-serif;color:#1c2f43;background:#f3f6fa;--ink:#142c43;--muted:#526981;--line:#dce5ef;--blue:#125db2;--blue-dark:#094a95;--nav:#102c47;--white:#fff;--mint:#99e6d1} body{margin:0;min-width:315px} button,input,select,textarea{font:inherit;color:inherit} a{color:#125db2} button{cursor:pointer} button:disabled{cursor:not-allowed;opacity:.5} button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f0ab37;outline-offset:2px} h1,h2,h3,p{margin:0} [hidden]{display:none!important} .loading{padding:50px;color:var(--muted)} .top{height:67px;background:var(--nav);color:white;display:flex;align-items:center;padding:0 26px;gap:15px;position:relative;z-index:1} .brand{display:flex;gap:12px;align-items:center;color:white;text-decoration:none;font-size:19px;font-weight:780;letter-spacing:-.045em;white-space:nowrap} .brand small{display:block;color:#aec8e0;font-size:9px;letter-spacing:.19em;margin-top:4px} .mark{height:37px;width:37px;display:inline-grid;place-items:center;background:#2c78c6;border-radius:10px;box-shadow:inset 0 1px 0 #76a9e0;color:white;flex-shrink:0} .mark svg{width:23px} .top .mode{font-size:11px;border:1px solid #466789;color:#d9e8fb;padding:5px 8px;border-radius:5px;white-space:nowrap} .top-actions{margin-left:auto;display:flex;gap:15px;align-items:center;font-size:13px} .top-actions a{color:#d3e4f5;white-space:nowrap} .top-actions .button{color:white;background:#244967;border-color:#426681} .top-actions .account{color:#d8e7f2;white-space:nowrap} .notice{padding:9px 26px;background:#e0f5ef;color:#145740;font-size:12px;border-bottom:1px solid #cbe9e0;letter-spacing:-.01em} .notice strong{margin-right:7px} .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 102px)} .sidebar{background:#fff;border-right:1px solid var(--line);padding:19px 14px 24px} .side-caption{padding:0 10px 9px;font-size:10px;letter-spacing:.16em;color:#536e88;font-weight:800} .side-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 10px;background:#eff5fc;border-radius:8px;font-size:15px;font-weight:750;color:#164e89}.side-brand span{color:var(--blue);font-size:18px} .sidebar nav>button,.sidebar details button{display:block;border:0;background:none;color:#344b62;text-align:left;width:100%;padding:8px 8px 8px 17px;border-radius:6px;font-size:12px;line-height:1.35} .sidebar nav>button{font-size:13px;font-weight:700;padding-left:10px} .sidebar button:hover{background:#eff5fc}.sidebar button.current{background:#e6f1ff;color:#104b91;font-weight:780;box-shadow:inset 3px 0 #2170c7} .sidebar details{border-top:1px solid #edf1f7;padding:3px 0 5px} .sidebar summary{cursor:pointer;font-weight:760;font-size:12px;padding:9px 8px 7px 10px;color:#172f48} .sidebar .support{font-size:11px;color:#607387;margin:19px 10px 0;line-height:1.6} .main{min-width:0} .worktabs{display:flex;align-items:end;gap:4px;min-height:43px;background:#e9eff6;padding:6px 22px 0;border-bottom:1px solid #d7e1ed;overflow:auto;white-space:nowrap} .worktabs button{padding:8px 12px;background:#dce7f2;border:1px solid #d4dfed;color:#385571;border-radius:6px 6px 0 0;font-size:12px} .worktabs button.current{background:white;color:#145598;font-weight:750;border-bottom-color:white} .content{padding:22px 26px 36px;max-width:1550px;margin:auto} .crumb{color:#576f88;font-size:11px;font-weight:650;margin-bottom:10px} .pagehead,.sectionhead,.toolbar,.row-flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap} .pagehead{justify-content:space-between;align-items:start;margin-bottom:16px} .pagehead h1{font-size:26px;letter-spacing:-.055em;color:var(--ink);line-height:1.25} .pagehead p{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.5} .tag,.pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:50px;padding:4px 8px;font-size:11px;background:#edf2f7;color:#49647e;letter-spacing:0;font-weight:700}.tag{border:1px solid #ceddef;background:#eaf3ff;color:#1b579c} .pill.ok{background:#e2f4e9;color:#126140}.pill.warn{background:#fff1d9;color:#754a09}.pill.blue{background:#e8f2ff;color:#154e8f} .card{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:15px;box-shadow:0 2px 4px #20395206;min-width:0}.pad{padding:17px 19px}.card h2{font-size:16px;letter-spacing:-.04em}.sectionhead{justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line)} .sectionhead h2{display:flex;gap:8px;align-items:center}.sectionhead small{color:var(--muted);font-size:11px} .filter{display:flex;align-items:end;gap:10px 14px;flex-wrap:wrap;padding:12px 15px;background:#fbfdff}.field{display:inline-flex;flex-direction:column;gap:5px;font-size:11px;font-weight:750;color:#415973}.field select,.field input,.field textarea{min-height:34px}.field input[readonly]{background:#eff3f7;color:#42617d}.field.grow{flex:1;min-width:145px} input:not([type=checkbox]),select,textarea{background:white;border:1px solid #b9cadc;border-radius:5px;padding:6px 8px;font-size:13px;max-width:100%} input[type=checkbox]{width:15px;height:15px;accent-color:#1464b9;vertical-align:middle} input[type=number]{max-width:103px}.year{width:77px}.button{font-size:12px;font-weight:720;padding:7px 11px;min-height:33px;background:#fff;color:#224463;border-radius:6px;border:1px solid #bccbdc;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.button:hover:not(:disabled){background:#eff5fc}.button.primary{background:var(--blue);border-color:var(--blue);color:white}.button.primary:hover:not(:disabled){background:var(--blue-dark)} .button.danger{color:#a22828;border-color:#e8b6b7;background:#fff8f8}.button.link{border:0;background:none;color:var(--blue);padding:2px 4px;min-height:22px}.toolbar{gap:6px}.hint{margin:0 0 15px;padding:10px 13px;background:#edf5ff;border:1px solid #d2e4f8;color:#245583;font-size:12px;line-height:1.6;border-radius:7px}.hint strong{margin-right:6px}.table-wrap{overflow:auto;max-height:530px}.table-wrap.roomy{max-height:none} table{border-collapse:collapse;width:100%;font-size:12px;min-width:500px} th,td{border-bottom:1px solid #e5edf5;border-right:1px solid #e8eef5;padding:8px 9px;text-align:center;white-space:nowrap} th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0} th{background:#edf4fb;color:#314e6a;font-weight:780;position:sticky;top:0;z-index:1} td.left,th.left{text-align:left} tbody tr:nth-child(even){background:#fafcfe} tbody tr:hover{background:#f0f7ff} td input,td select{max-height:30px} .empty{padding:34px 15px;color:#587189;text-align:center;font-size:13px} .smallprint{font-size:11px;color:#607892;line-height:1.65;margin-top:11px}.toolbar-footer{border-top:1px solid var(--line);padding:12px 15px;display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;flex-wrap:wrap} .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.kpi{background:white;border:1px solid var(--line);border-radius:9px;padding:14px}.kpi span{font-size:11px;color:#526b84}.kpi strong{display:block;font-size:23px;color:#184e84;margin-top:6px} .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.step{padding:13px;text-align:left;border:1px solid #dbe7f3;border-radius:7px;background:#fbfdff;display:flex;align-items:center;gap:9px;color:#204262;font-weight:750;font-size:12px}.step:hover{border-color:#7caddd;background:#ecf5ff}.step i{border-radius:50%;background:#e7f1fc;color:#16538e;width:24px;height:24px;flex:0 0 24px;font-size:10px;display:grid;place-items:center;font-style:normal}.step.done i{background:#dbf2e7;color:#156647}.welcome-strip{padding:21px 22px;color:#fff;background:linear-gradient(110deg,#174c7f,#246db1 72%,#3885bc);border-radius:11px;margin-bottom:15px}.welcome-strip h2{letter-spacing:-.045em;font-size:22px;margin:5px 0 7px}.welcome-strip p{font-size:13px;line-height:1.65;color:#e0effd}.welcome-strip small{color:#aef1de;font-size:10px;letter-spacing:.12em;font-weight:800}.login-main{max-width:1060px;margin:54px auto;padding:0 22px;display:grid;grid-template-columns:1.18fr .82fr;gap:25px}.intro{padding:36px 34px;background:linear-gradient(130deg,#122f4e,#1b5791);color:white;border-radius:15px;min-height:370px;position:relative;overflow:hidden}.intro:after{content:"";position:absolute;width:250px;height:250px;right:-104px;top:-108px;border:35px solid #ffffff12;border-radius:50%;pointer-events:none}.intro .eyebrow{font-weight:800;font-size:11px;letter-spacing:.17em;color:#a7e9d8}.intro h1{font-size:37px;letter-spacing:-.065em;margin:12px 0 15px;line-height:1.19}.intro p{font-size:14px;color:#d7e9fa;line-height:1.7;max-width:400px}.intro ul{padding-left:18px;font-size:13px;display:grid;gap:10px;color:#e6f3ff;margin:25px 0 0}.signin{padding:29px;align-self:center;margin:0}.signin h2{font-size:23px;margin:9px 0}.signin p{font-size:13px;line-height:1.7;color:var(--muted)} .signin form{display:grid;gap:12px;margin:19px 0 12px}.signin input{width:100%;padding:9px}.signin button{min-height:39px}.admin-main{max-width:970px;margin:25px auto;padding:0 18px}.admin-main form{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.error{color:#9b2727!important;font-weight:650}.degree{display:inline-flex;gap:6px;align-items:center}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.safe-text{width:100%;min-height:60px;resize:vertical}.muted{color:var(--muted)} .statusline{font-size:12px;color:var(--muted);padding:9px 13px;line-height:1.55}.badge-line{display:flex;gap:5px;flex-wrap:wrap}.action-note{border-left:3px solid #1471cc;padding:8px 14px;margin:0 0 13px;background:#eef6ff;color:#2d5277;font-size:12px} #toast{position:fixed;bottom:19px;right:21px;z-index:20;max-width:min(460px,calc(100vw - 35px));box-shadow:0 6px 26px #102c4733;background:#164773;color:white;font-size:13px;padding:10px 14px;border-radius:7px;line-height:1.5} #toast:empty{display:none} #toast.bad{background:#8f282b} dialog{border:1px solid #b7cadf;border-radius:12px;padding:0;width:min(850px,calc(100vw - 30px));color:var(--ink);box-shadow:0 15px 60px #04172f55;max-height:85vh} dialog::backdrop{background:#0b233b77} #modal-content{padding:17px} #modal-content h2{margin-bottom:10px;font-size:18px} .modal-footer{padding:10px 17px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}.icon-menu{display:none} @media(max-width:1050px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.content{padding-inline:15px}.shell{grid-template-columns:210px minmax(0,1fr)}} @media(max-width:750px){.shell{display:block}.sidebar{display:none;border-right:0}.shell.show-nav .sidebar{display:block}.icon-menu{display:inline-flex;padding:4px 7px;min-height:25px}.top{padding:0 12px;gap:8px;height:59px}.brand{font-size:16px}.brand small,.top .mode,.top-actions .account{display:none}.top-actions{gap:7px}.notice{padding-inline:12px}.worktabs{padding-left:10px}.login-main{grid-template-columns:1fr;margin:22px auto;gap:14px}.intro{min-height:0;padding:22px}.intro h1{font-size:31px}.signin{padding:20px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}} @media print{.top,.notice,.sidebar,.worktabs,.filter,.toolbar,.hint,.modal-footer,#toast,.smallprint{display:none!important}.shell{display:block}.content{padding:0} body:has(dialog[open]) #app{display:none} dialog[open]{position:static;box-shadow:none;border:none;margin:0;width:100%;max-height:none} .table-wrap{max-height:none;overflow:visible}}
 .pad .field.grow{display:flex;width:100%} section nav button[aria-current=page]{font-weight:780}
 
 /* NEIS practice workspace. Login and administration retain the base styles. */
@@ -919,6 +919,10 @@
 .neis-ui .neis-tree details summary .lab-menu-count{float:right;margin:0 2px;padding:0 5px;border-radius:4px;background:#e6edf6;color:#254573;font-size:11px;line-height:1.55}
 .neis-ui .neis-tree .tree-leaf.tree-pending{color:#5c6c80;background:#fff;font-weight:450}
 .neis-ui .tree-pending small{margin-left:4px;padding:1px 4px;border-radius:3px;background:#f0f3f8;font-size:10px}
+.neis-ui .neis-top-actions .lab-admin-entry{color:#103b74;border-color:#c1d6f4;background:#f0f6ff;font-weight:750;white-space:nowrap}
+.neis-ui .neis-top-actions .lab-admin-entry[aria-current=page]{background:#dceaff;border-color:#799bce}
+@media(max-width:1050px){.neis-ui .neis-top-actions .lab-admin-entry{order:-1}.neis-ui .neis-top-actions>.neis-practice:last-of-type{display:none}}
+@media(max-width:620px){.neis-ui .neis-school>span{display:none}.neis-ui .neis-top-actions .lab-admin-entry{padding-inline:6px}}
 </style></head><body><div id="app"><main class="loading">교무업무 실습실을 불러오는 중입니다…</main></div><div id="toast" aria-live="polite" aria-atomic="true"></div><dialog id="modal"><div id="modal-content"></div><form method="dialog" class="modal-footer"><button class="button">닫기</button></form></dialog><script>
 /* NEIS practice engine: fictional records and simplified educational rules.
  * Not an official NEIS scoring specification or a production grade calculator.
@@ -1308,7 +1312,7 @@ const extraScreens=new Map();
 function registerExtra(id,area,group,label,{training=false,subjectFree=false}={}){extraScreens.set(id,{area,group,subjectFree});const tree=navTrees[area]??=[];let branch=tree.find(([name])=>name===group);if(!branch){branch=[group];tree.push(branch);}if(!branch.some(([,key])=>key===id))branch.push([label,id]);paths[id]=area+' › '+group;if(training)trainingViews.add(id);}
 const viewArea=id=>extraScreens.get(id)?.area??(['attendance','transfer','delegate'].includes(id)?'학적':id==='school'?'학생부':'성적');
 const menuNavigate=(id,remember=false)=>go(remember?(tabViews[tabId(id)]??id):id);
-function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 실습 시스템</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span>가상고등학교(연수용)</span></div><div class="neis-top-actions">${trainingMode?'<span class="neis-training-mode">12/02 연수</span>':''}${trainingSwitch()}<span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">실습 전용 · 1학년 2학기</span><button data-do="resetPractice" title="현재 탭의 작업을 비우고 처음부터 시작합니다.">${ico('clock')} 처음부터</button><label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect"><option>가상고등학교</option>${['교과담임','학급담임',planningRole].map(n=>o(n,n,roleMenu)).join('')}</select></label><button data-do="manual">${ico('doc')} 튜토리얼</button><span class="neis-practice">저장 없이 실습</span></div></div>${neisRoleMenu()}</header>`;}
+function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 실습 시스템</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span>가상고등학교(연수용)</span></div><div class="neis-top-actions">${trainingMode?'<span class="neis-training-mode">12/02 연수</span>':''}${trainingSwitch()}<span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">실습 전용 · 1학년 2학기</span><button data-do="resetPractice" title="현재 탭의 작업을 비우고 처음부터 시작합니다.">${ico('clock')} 처음부터</button><label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect"><option>가상고등학교</option>${['교과담임','학급담임',planningRole].map(n=>o(n,n,roleMenu)).join('')}</select></label><button data-do="manual">${ico('doc')} 튜토리얼</button><span class="neis-practice">저장 없이 실습</span>${screens.labAdmin?`<button type="button" class="lab-admin-entry" data-do="nav" data-value="labAdmin" title="현재 탭의 가상 실습 자료만 관리합니다."${view==='labAdmin'?' aria-current="page"':''}>${ico('gear')} 관리자 실습</button>`:''}</div></div>${neisRoleMenu()}</header>`;}
 function neisTree(){const tree=navTrees[workArea]??[];return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴">${trainingMode?'<div class="neis-training-tree"><strong>12/02 연수 메뉴</strong><button type="button" data-do="trainingGuide">연수 경로 안내</button></div>':''}<nav>${tree.map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id))]).filter(([, ...items])=>!trainingMode||items.length).map(([title,...items])=>{const activeGroup=extraScreens.get(view)?.group??(preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null);const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));const ordered=!trainingMode&&globalThis.labReferenceTreeRows?globalThis.labReferenceTreeRows(workArea,title,items):items;return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}${title==='정기시험/수행평가선행작업'?'<span class="lab-menu-count">'+items.length+'</span>':''}</summary>${ordered.map(([label,id])=>id?`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`:`<button type="button" class="tree-leaf tree-pending" data-do="catalogUnavailable" data-value="${e(JSON.stringify([workArea,title,label]))}">${e(label)} <small>미구현</small></button>`).join('')||'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
 function neisRail(){return `<aside class="neis-rail" aria-label="바로 가기">${iconBtn('초기화면','nav','user','home')}${iconBtn('기본메뉴 및 승인사항','homeInbox','doc')}${iconBtn('화면 메뉴','treeToggle','list','','current')}${iconBtn('실습 업무 진행 현황','progress','bell')}${iconBtn('메뉴 검색','menuSearch','search')}${iconBtn('즐겨찾기','favorites','star')}${iconBtn('화면 설정','displayPrefs','gear')}${iconBtn('실습 도움말','manual','chat')}${iconBtn('맞춤','treeToggle','맞춤','','neis-fit')}</aside>`;}
 function neisTabs(){const curr=tabId(view);return `<footer class="neis-tabs"><div class="neis-worktabs" role="tablist" aria-label="열린 업무"><div class="neis-tab-home${curr==='home'?' current':''}"><button role="tab" aria-selected="${curr==='home'}" data-do="nav" data-value="home">초기화면</button></div>${visibleTabs().map(id=>`<div class="neis-tab${curr===id?' current':''}"><button role="tab" aria-selected="${curr===id}" data-do="menuNav" data-value="${id}">${ico('copy')}${pinned.has(id)?'▪ ':''}${tabName(id)}</button>${iconBtn('탭 닫기: '+tabName(id),'tabClose','×',id,'neis-close')}</div>`).join('')}</div><div class="neis-tab-tools">${iconBtn('이전 탭','tabSlide','‹','-1')}${iconBtn('다음 탭','tabSlide','›','1')}${iconBtn('탭 아이템 전체 닫기','tabsClear','A')}${iconBtn('활성 탭 이외 닫기','tabsKeep','1')}${iconBtn('탭 목록','tabList','list')}${iconBtn('전체화면','screenFit','↗')}</div></footer>`;}
@@ -5168,6 +5172,8 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
   const trStatus = row => row.state === 'verified' && row.room ? 'assigned' : row.state;
   const statusCell = (states,status) => pill(states[status],['applied','complete','recorded','reflected'].includes(status) ? 'ok' : '');
   const newId = db => `ao2-rec-${db.next++}`;
+  const linkedAttendance = (source,row) => !!Object.keys(T().partnerAttendanceV3?.[source]?.[row.id] ?? {}).length;
+  const requireNoAttendance = (source,row) => D(!linkedAttendance(source,row),'연계 출결 기록을 먼저 지운 뒤 참여 상태를 취소할 수 있습니다.');
   const fieldChoice = (key,label,values) => ({ key,label,values });
   const fieldDate = (key,label,optional=false) => ({ key,label,date:true,optional });
   const fieldInt = (key,label,min,max) => ({ key,label,int:true,min,max });
@@ -5233,7 +5239,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
       steps:{ start:{from:'draft',to:'active',label:'운영 시작',kind:'primary'},
         finish:{from:'active',to:'complete',label:'종료 확인',kind:'primary', outcome:r => [fieldInt('actual','실제 참여시간',0,r.hours),fieldChoice('outcome','이수 여부',outcomes)],
           validate:(r,_db,result) => D(result.outcome !== 'pass' || result.actual === r.hours,'이 실습에서 이수 처리하려면 계획시간을 모두 참여해야 합니다.')},
-        stop:{from:'active',to:'draft',label:'운영 시작 취소'},
+        stop:{from:'active',to:'draft',label:'운영 시작 취소',validate:r => requireNoAttendance('placements',r)},
         undo:{from:'complete',to:'active',label:'종료 확인 취소',after:r => { delete r.actual; delete r.outcome; }} }
     },
     [joint]:{
@@ -5249,7 +5255,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
       steps:{ approve:{from:'requested',to:'approved',label:'참여 확정',kind:'primary'},
         result:{from:'approved',to:'recorded',label:'이수 결과기록',kind:'primary', outcome:() => [fieldChoice('certificate','수강확인서 확인',docs),fieldChoice('outcome','이수 여부',outcomes)],
           validate:(_r,_db,result) => D(result.certificate === 'yes','가상 수강확인서를 확인 완료로 선택하세요.')},
-        undoApprove:{from:'approved',to:'requested',label:'참여 확정 취소'},
+        undoApprove:{from:'approved',to:'requested',label:'참여 확정 취소',validate:r => requireNoAttendance('joints',r)},
         undoResult:{from:'recorded',to:'approved',label:'이수 결과기록 취소',after:r => { delete r.certificate; delete r.outcome; }} }
     }
   };
@@ -5267,7 +5273,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
     const rows = data.filter(r => searchMatch(r.person,ui.query.person) && (!ui.query.status || ui.query.status === status(r)));
     const actionsFor = r => [r.state === conf.initial ? command(id,r,'edit','수정') + command(id,r,'delete','삭제','danger') : '',
       ...Object.entries(conf.steps).filter(([,step]) => step.from === r.state && !(id === intake && r.room)).map(([key,step]) => command(id,r,key,step.label,step.kind))].join('') || '—';
-    const tool = id === intake ? scoped(id,'ao2TransferExamples','가상 예시 접수','',Object.keys(transferPool).slice(0,3).every(person => data.some(r => r.person === person))) + link(batch,'일괄 반배정 화면 ›') : '';
+    const tool = id === intake ? scoped(id,'ao2TransferExamples','가상 예시 접수','',Object.keys(transferPool).slice(0,3).every(person => data.some(r => r.person === person))) + link(batch,'일괄 반배정 화면 ›') : id===placement && screens.labPlacementAttendance ? link('labPlacementAttendance','운영 출결관리 ›') : id===joint && screens.labJointAttendance ? link('labJointAttendance','참여 출결관리 ›') : '';
     return banner + mk(`${conf.item} ${selected ? '수정' : '등록'}`,line(conf.guide) + filters('기록 입력',conf.fields.map(f => renderField(id,f,selected,db)).join('') + scoped(id,'ao2SaveRecord',selected ? '수정 저장' : '등록 저장','primary') + (selected ? scoped(id,'ao2NewRecord','새로 입력') : '')),tool) +
       mk(`${conf.item} 목록 (${rows.length}건)`,registryQuery(id,conf.states) + table([...conf.headings,'처리 상태','작업'],rows.map(r => [...conf.cells(r),statusCell(conf.states,status(r)),`<div class="toolbar">${actionsFor(r)}</div>`]),'조회된 가상 기록이 없습니다. 위 입력란에서 연습 기록을 등록하세요.'));
   }
@@ -5677,6 +5683,1151 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
  if(oldPerf)screens.performanceMarks=()=>mk('수행평가 영역 실습',status('수행평가영역관리에서 저장한 영역별 점수를 50점 단일 수행평가로 합산 반영할 수 있습니다.'),nav('performanceAreaScores','영역별 점수입력'))+oldPerf();
 })();
 
+/* Fictional partner-course attendance, based on the in-tab placement/scheduling records. */
+(() => {
+  'use strict';
+  const modes={labPlacementAttendance:{group:'위탁·현장실습학생관리',source:'placements',free:'active',closed:'complete',parent:'ao2Placement'},labJointAttendance:{group:'공동교육과정관리',source:'joints',free:'approved',closed:'recorded',parent:'ao2JointCourse'}};
+  const marks={present:'출석',excused:'인정결석',sick:'질병결석',unexcused:'미인정결석',late:'지각',early:'조퇴',partial:'결과'};
+  const activeMode=()=>modes[view];
+  const people=()=>engine.students(grade,subs()[0].id);
+  const restore=(p)=>people().find(s=>s.id===p)?.name??({ 'ao2-in-a':'전입연습학생 A','ao2-in-b':'전입연습학생 B','ao2-in-c':'전입연습학생 C','ao2-in-d':'전입연습학생 D','ao2-in-e':'전입연습학생 E' })[p]??'가상 학생';
+  const note=x=>`<p class="statusline">${e(x)}</p>`;
+  const records=()=>T().academicOpsV2?.[activeMode().source]??[];
+  const bank=()=>T().partnerAttendanceV3?.[activeMode().source]??{};
+  const writable=t=>((t.partnerAttendanceV3??={})[activeMode().source]??={});
+  let filters={};
+  const inspect=()=>filters[view]??{};
+  const recordLabel=r=>`${restore(r.person)} (${r.id}) · ${r.start}~${r.end}`;
+  const recordFor=id=>records().find(r=>r.id===id);
+  const attendanceRows=(r)=>Object.values(bank()[r?.id]??{}).sort((a,b)=>a.day.localeCompare(b.day));
+  const phase=r=>r?.state===activeMode().free?'출결 입력 가능':r?.state===activeMode().closed?'처리 종료 · 조회만 가능':'참여가 확정되면 입력 가능';
+  const validDate=day=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(+new Date(day+'T00:00:00Z'))&&new Date(day+'T00:00:00Z').toISOString().slice(0,10)===day;
+  function dataTable(r,editable){return table(['일자','출결 상태','메모',...(editable?['작업']:[])],attendanceRows(r).map(x=>[e(x.day),e(marks[x.status]),e(x.memo),...(editable?[btn('수정','pa3Edit','link',false,x.day)+btn('삭제','pa3Delete','danger',false,x.day)]:[])]),'저장된 가상 출결 자료가 없습니다.');}
+  function renderMode(){const {group,free,parent}=activeMode(),f=inspect(),selected=recordFor(f.id),editable=selected?.state===free,row=attendanceRows(selected).find(x=>x.day===f.day);const finder=`<div class="filter">${field('가상 학생 및 운영기록',sel('pa3Case',o('','운영기록 선택',f.id)+records().map(r=>o(r.id,recordLabel(r),f.id)).join('')))}${btn('조회','pa3Query','primary')}${nav(parent,'운영·참여 기록 관리')}</div>`;const inputGrid=`<div class="filter">${field('출결일',input('pa3Date',row?.day??'',`type="date"${editable?` min="${e(selected.start)}" max="${e(selected.end)}"`:' disabled'}`))}${field('출결 구분',sel('pa3Status',o('','선택하세요',row?.status??'')+options(marks,row?.status??''),!editable))}${field('실습 메모(선택)',input('pa3Memo',row?.memo??'',`maxlength="100"${editable?'':' disabled'}`))}</div>`;return mk(group+' 출결 조건',finder+note('기간 내 가상 출결을 입력합니다. 운영을 시작하거나 참여를 확정해야 입력할 수 있으며, 참여를 취소하기 전에 연계 출결을 삭제해야 합니다.'))+(selected?mk('일자별 출결 입력',note(recordLabel(selected)+' · '+phase(selected))+inputGrid+dataTable(selected,editable),btn('행추가','pa3Add','',!editable)+btn('저장','pa3Save','primary',!editable)+btn('출력 미리보기','pa3Print','',!attendanceRows(selected).length)):`<div class="empty">${records().length?'운영기록을 선택한 뒤 조회를 누르세요.':'운영기록을 먼저 등록하세요.'}</div>`);}
+  function editAllowed(){const f=inspect(),r=recordFor(f.id);D(r&&val('pa3Case')===r.id,'운영기록을 조회한 뒤 작업하세요.');D(r.state===activeMode().free,'운영을 시작하거나 참여를 확정한 기록만 입력할 수 있습니다.');return r;}
+  Object.assign(actions,{
+    pa3Query:()=>{const id=val('pa3Case');D(recordFor(id),'먼저 가상 운영기록을 선택하세요.');filters[view]={id};render();},
+    pa3Add:()=>{const r=editAllowed();filters[view]={id:r.id};render();$('#pa3Date')?.focus();},
+    pa3Edit:day=>{const r=editAllowed();D(attendanceRows(r).some(x=>x.day===day),'출결 이력을 선택하세요.');filters[view]={id:r.id,day};render();},
+    pa3Save:()=>{const r=editAllowed(),f=inspect(),day=val('pa3Date'),status=val('pa3Status'),memo=val('pa3Memo').trim();D(validDate(day)&&r.start<=day&&day<=r.end,'운영 기간 안의 출결일을 선택하세요.');D(Object.hasOwn(marks,status)&&memo.length<=100,'출결 구분과 메모를 확인하세요.');D(!attendanceRows(r).some(x=>x.day===day&&day!==f.day),'이미 입력한 일자입니다. 기존 행을 수정하세요.');return save(t=>{const d=writable(t),items=d[r.id]??={};if(f.day&&f.day!==day)delete items[f.day];items[day]={day,status,memo,at:stamp()};filters[view]={id:r.id};},'가상 출결을 저장했습니다.');},
+    pa3Delete:day=>{const r=editAllowed();D(attendanceRows(r).some(x=>x.day===day),'삭제할 출결 행을 확인하세요.');popupConfirm('가상 출결 삭제',day+'의 현재 탭 기록 한 건만 삭제합니다.','pa3DeleteConfirm',day);},
+    pa3DeleteConfirm:day=>{const r=editAllowed();D(attendanceRows(r).some(x=>x.day===day),'삭제할 출결 행이 없습니다.');$('#modal').close();return save(t=>{delete writable(t)[r.id][day];filters[view]={id:r.id};},'가상 출결을 삭제했습니다.');},
+    pa3Print:()=>{const r=recordFor(inspect().id);D(r&&attendanceRows(r).length,'출력할 가상 출결 자료가 없습니다.');modal(activeMode().group+' 출결 · 실습용',note(recordLabel(r)+' · 공식 출력물이 아닙니다.')+dataTable(r,false),true);}
+  });
+  for(const [id,{group}] of Object.entries(modes)){names[id]=group+' 출결관리';help[id]=['안내','위탁·공동교육과정의 가상 운영기록과 기간을 확인한 뒤 출결 상태를 입력합니다.'];screens[id]=renderMode;registerExtra(id,'학적',group,'출결관리',{training:true,subjectFree:true});}
+})();
+
+/* Student record exercises. Only this explicitly loaded, fictional ledger is read or changed. */
+(() => {
+  'use strict';
+  const fixture = 'RS3-가상예시';
+  const phaseLabel = { draft: '임시저장', submitted: '모의 승인요청', approved: '모의 승인', applied: '모의 반영', undone: '반영 취소', cancelled: '등록 취소' };
+  const active = ['draft', 'submitted', 'approved', 'applied'];
+  const present = x => x !== null && x !== undefined;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const line = text => `<p class="statusline">${e(text)}</p>`;
+  const select = (id, items, value, empty = '선택하세요', off = false) => sel(id, o('', empty, value ?? '') + options(items, value ?? ''), off);
+  const filter = (key, label, values, optional = false) => ({ key, label, values, optional });
+  const year = n => filter('year', '학년도', { [n]: `${n}학년도` });
+  const level = n => filter('grade', '학년', { [n]: `${n}학년` });
+  const semester = (values = { 2: '2학기' }) => filter('term', '학기', values);
+  const roomFilter = filter('room', '반', { 1: '1반', 2: '2반' }, true);
+  const scope = (year, grade, term, room = '') => ({ year, grade, term, room });
+  const row = (id, target, group, period, base, extra = {}) => ({ id, target: `가상 ${target}`, group, period, base, source: fixture, ...extra });
+  const curriculumTypes = { common: '공통과목', general: '일반선택', career: '진로선택', integrated: '융합선택' };
+  const curricula = { eng: { name: '공통영어2', type: 'common' }, sci: { name: '통합과학2', type: 'common' } };
+  const unitGroups = { media: '디지털 실습', design: '도형 실습' };
+  const units = { a1: { group: 'media', label: '실습 A01 · 매체 분류', hours: 12 }, a2: { group: 'media', label: '실습 A02 · 매체 구성', hours: 16 }, b1: { group: 'design', label: '실습 B01 · 도형 정리', hours: 12 }, b2: { group: 'design', label: '실습 B02 · 도형 구성', hours: 18 } };
+  const gradeCourses = { eng: '가상영어', math: '가상수학', social: '가상사회', sci: '가상과학' };
+  const gradeValue = (raw, ach, credits) => ({ raw, ach, credits });
+  const casesFixtures = { d1: { label: '가상 조치 예시 A', allowed: true }, d2: { label: '가상 조치 예시 B', allowed: false } };
+  const catalog = {
+    rs3CurriculumBatch: {
+      title: '편제일괄정정', seedLabel: '가상 편제 예시 불러오기',
+      intro: '1학년 2학기 예제입니다. 동일한 편제로 고칠 가상 수강 기록을 선택해 정정 전·후를 비교합니다. 실제 교육과정이나 학생부는 바뀌지 않습니다.',
+      tip: '예제: 공통영어2의 가상 수강 기록을 여러 건 선택하고, 정정 후 편제를 「공통과목」으로 지정하세요. 이 예제의 과목 편제표에 맞는 값만 반영할 수 있습니다.',
+      filters: [year(2026), level(1), semester(), roomFilter, filter('group', '과목', Object.fromEntries(Object.entries(curricula).map(([k, x]) => [k, x.name])), true)],
+      sampleFilter: { ...scope('2026', '1', '2'), group: 'eng' },
+      source: () => [row('c1', '편제 A-01', 'eng', scope('2026', '1', '2', '1'), 'general'), row('c2', '편제 A-02', 'eng', scope('2026', '1', '2', '1'), 'career'), row('c3', '편제 A-03', 'sci', scope('2026', '1', '2', '2'), 'common'), row('c4', '편제 A-04', 'sci', scope('2026', '1', '2', '2'), 'general')],
+      extraHeaders: ['과목', '편제표 기준'], extraCells: r => [curricula[r.group].name, curriculumTypes[curricula[r.group].type]],
+      controls: [filter('type', '정정 후 편제', curriculumTypes)],
+      display: v => curriculumTypes[v],
+      plan: (r, f) => { D(Object.hasOwn(curriculumTypes, f.type), '정정 후 편제를 선택하세요.'); D(f.type === curricula[r.group].type, '이 가상 과목의 편제표 기준과 일치하지 않습니다.'); return f.type; }
+    },
+    rs3UnitBatch: {
+      title: '능력단위일괄정정', seedLabel: '가상 직업계 예시 불러오기',
+      intro: '별도 직업계 실습 예제입니다. 현재 1학년 2학기 일반고 과정이나 실제 NCS 기록과 연계되지 않습니다. 코드와 이수시간은 모두 예제를 위해 만든 값입니다.',
+      tip: '예제: 2학년 1학기 「디지털 실습」에서 두 건을 선택하고, 정정 후 능력단위 「실습 A02」와 이수시간 16시간을 지정하세요.',
+      filters: [year(2025), level(2), semester({ 1: '1학기' }), roomFilter, filter('group', '가상 전문교과', unitGroups, true)],
+      sampleFilter: { ...scope('2025', '2', '1'), group: 'media' },
+      source: () => [row('u1', '직업 B-01', 'media', scope('2025', '2', '1', '1'), { unit: 'a1', hours: 10 }), row('u2', '직업 B-02', 'media', scope('2025', '2', '1', '2'), { unit: 'a1', hours: 12 }), row('u3', '직업 B-03', 'design', scope('2025', '2', '1', '2'), { unit: 'b1', hours: 12 })],
+      extraHeaders: ['가상 전문교과'], extraCells: r => [unitGroups[r.group]],
+      controls: [filter('unit', '정정 후 능력단위', Object.fromEntries(Object.entries(units).map(([k, x]) => [k, `${x.label} (최대 ${x.hours}시간)`]))), { key: 'hours', label: '정정 후 이수시간', attrs: 'type="number" min="0" max="18" step="1" placeholder="시간"' }],
+      display: v => `${units[v.unit].label} / ${v.hours}시간`,
+      plan: (r, f) => { D(Object.hasOwn(units, f.unit), '정정 후 능력단위를 선택하세요.'); const u = units[f.unit]; D(u.group === r.group, '선택한 가상 전문교과에 속하는 능력단위만 사용할 수 있습니다.'); D(/^\d{1,2}$/.test(f.hours) && Number(f.hours) <= u.hours, `이수시간은 0~${u.hours} 사이의 정수여야 합니다.`); return { unit: f.unit, hours: Number(f.hours) }; }
+    },
+    rs3PriorGrades: {
+      title: '이전년도성적자료반영', seedLabel: '가상 보관 성적 불러오기',
+      intro: '별도 2025학년도 보관 성적 예제입니다. 보관본 값을 같은 학년·학기의 가상 대상에 모의 반영합니다. 현재 1학년 2학기 성적, 실제 이전년도 자료나 학교 간 이관과 무관합니다.',
+      tip: '예제: 2025학년도 2학기에서 미반영된 「가상영어」를 선택하고 「미반영 자료만 채우기」를 고르세요. 이미 값이 있는 가상수학과 확인되지 않은 가상사회도 비교해 볼 수 있습니다.',
+      filters: [year(2025), level(1), semester({ 1: '1학기', 2: '2학기' }), roomFilter, filter('group', '보관 과목', gradeCourses, true)],
+      sampleFilter: { ...scope('2025', '1', '2'), group: '' },
+      source: () => [row('p1', '보관 C-01', 'eng', scope('2025', '1', '2', '1'), null, { archived: gradeValue(84, 'B', 3), verified: true }), row('p2', '보관 C-01', 'math', scope('2025', '1', '2', '1'), gradeValue(71, 'C', 3), { archived: gradeValue(78, 'C', 3), verified: true }), row('p3', '보관 C-02', 'social', scope('2025', '1', '2', '2'), null, { archived: gradeValue(92, 'A', 3), verified: false }), row('p4', '보관 C-03', 'sci', scope('2025', '1', '1', '2'), null, { archived: gradeValue(88, 'B', 2), verified: true })],
+      extraHeaders: ['보관 과목', '가상 보관본 (원점수 / 성취도 / 학점)', '보관본 상태'],
+      extraCells: r => [gradeCourses[r.group], `${r.archived.raw}점 / ${r.archived.ach} / ${r.archived.credits}학점`, r.verified ? '확인 완료 (가상)' : '미확인 · 반영 불가'],
+      controls: [filter('policy', '기존 반영값 처리', { missing: '미반영 자료만 채우기', replace: '기존 가상 반영값 교체' })],
+      display: v => present(v) ? `${v.raw}점 / ${v.ach} / ${v.credits}학점` : '미반영',
+      plan: (r, f, before) => { D(['missing', 'replace'].includes(f.policy), '기존 반영값 처리 방법을 선택하세요.'); D(r.verified, '확인 완료된 가상 보관본만 반영할 수 있습니다.'); D(f.policy === 'replace' || !present(before), '이미 반영값이 있습니다. 교체하려면 「기존 가상 반영값 교체」를 명시적으로 선택하세요.'); const x = r.archived; D(x && Number.isFinite(x.raw) && x.raw >= 0 && x.raw <= 100 && /^[ABCDE]$/.test(x.ach) && Number.isInteger(x.credits) && x.credits >= 1 && x.credits <= 8, '가상 보관 성적의 점수·성취도·학점을 확인하세요.'); return x; }
+    },
+    rs3DisciplineRemoval: {
+      title: '학교폭력조치사항삭제', seedLabel: '가상 조치 예시 생성', single: true,
+      intro: '직접 생성한 고정 가상 예시만 현재 탭의 모의 표시에서 제외합니다. 실제 학생, 조치, 증빙 자료는 입력하거나 연결할 수 없고 삭제되지 않습니다. 이 화면은 법정 삭제 조건·시점·권한을 안내하거나 판정하지 않습니다.',
+      tip: '예제 A는 선택할 수 있고 예제 B는 차단을 확인하기 위한 항목입니다. 모의 반영 뒤에도 가상 원본, 정정 전·후, 처리 이력이 남으며 「모의 삭제 되돌리기」로 즉시 복원할 수 있습니다.',
+      filters: [year(2026), level(1), semester(), filter('group', '가상 사례', { d1: '예시 A', d2: '예시 B' }, true)],
+      sampleFilter: { year: '2026', grade: '1', term: '2', group: '' },
+      source: () => Object.entries(casesFixtures).map(([id, x]) => row(id, `조치 D-${id === 'd1' ? '01' : '02'}`, id, scope('2026', '1', '2'), x.label, { allowed: x.allowed })),
+      extraHeaders: ['자료 출처', '실습 처리 범위'], extraCells: r => ['직접 생성한 고정 가상 원본', r.allowed ? '모의 제외 허용' : '처리 차단 예시'],
+      controls: [filter('criterion', '모의 처리 사유', { exercise: '가상 예시로 기재 제외 연습', blocked: '가상 예시 검토 중 (반영 불가)' })],
+      display: v => present(v) ? v : '모의 기재 제외 · 가상 원본 보존',
+      isSelectable: r => r.id === 'd1' && r.group === 'd1' && r.source === fixture && r.allowed === true && r.base === casesFixtures.d1.label,
+      plan: (r, f, before) => { D(catalog.rs3DisciplineRemoval.isSelectable(r) && before === r.base, '이 실습에서 직접 생성한 가상 예시 A만 모의 표시에서 제외할 수 있습니다.'); D(f.criterion === 'exercise', '「가상 예시로 기재 제외 연습」 사유를 선택하세요.'); return null; }
+    }
+  };
+  const model = id => T().recordStepsV3?.[gk()]?.[id] ?? {};
+  const edit = (t, id) => (((t.recordStepsV3 ??= {})[gk()] ??= {})[id] ??= {});
+  const allCases = m => m.cases ?? [];
+  const hasFixture = m => m.seeded === fixture && Array.isArray(m.source);
+  const event = (m, x, what, note = '') => (m.audit ??= []).push({ at: stamp(), ref: x?.id ?? '', what, note });
+  const scopeText = r => `${r.period.year}학년도 ${r.period.grade}학년 ${r.period.term}학기${r.period.room ? ` ${r.period.room}반` : ''}`;
+  const belongs = (r, q) => Object.entries(q).every(([key, value]) => !value || (key === 'group' ? r.group : r.period[key]) === value);
+  const queried = (m, q = m.query) => hasFixture(m) && q ? m.source.filter(r => r.source === fixture && belongs(r, q)) : [];
+  const owned = (m, rowId, except) => allCases(m).find(x => x.id !== except && active.includes(x.phase) && x.changes.some(z => z.id === rowId));
+  const current = (m, r) => { const x = owned(m, r.id); return x?.phase === 'applied' ? x.changes.find(z => z.id === r.id).after : r.base; };
+  const eligible = (s, m, r) => !owned(m, r.id) && (!s.isSelectable || s.isSelectable(r));
+  const selectedLabel = (s, r) => `${r.target} ${s.extraCells(r)[0]} 선택`;
+  const labelOf = (s, r) => `${r.target}${s.single ? '' : ` · ${s.extraCells(r)[0]}`}`;
+  const cfg = () => { D(Object.hasOwn(catalog, view), '가상 정정 실습 메뉴를 먼저 선택하세요.'); return catalog[view]; };
+  const qid = key => `rs3-q-${key}`;
+  const cid = key => `rs3-v-${key}`;
+  const rid = id => `rs3-select-${id}`;
+  const code = id => `실습-${String(id).padStart(3, '0')}`;
+  function shownState(m, r) {
+    const x = owned(m, r.id);
+    return x ? pill(phaseLabel[x.phase], x.phase === 'applied' ? 'ok' : 'warn') : pill('미처리');
+  }
+  function queryGrid(s, m) {
+    const ids = m.work?.selected ?? [];
+    return table(['선택', '가상 학생', '기록 구분', ...s.extraHeaders, '가상 원본값', s.single ? '현재 모의 기재' : '현재 가상값', '상태'], queried(m).map(r => {
+      const off = !eligible(s, m, r), isChecked = ids.includes(r.id) && !off;
+      const pick = s.single ? `<input id="${rid(r.id)}" name="rs3-single" type="radio" aria-label="${e(selectedLabel(s, r))}"${isChecked ? ' checked' : ''}${off ? ' disabled' : ''}>` : ck(rid(r.id), isChecked, off, selectedLabel(s, r));
+      return [pick, e(r.target), e(scopeText(r)), ...s.extraCells(r).map(e), e(s.display(r.base)), e(s.display(current(m, r))), shownState(m, r)];
+    }), m.query ? '조건에 맞는 가상 예제가 없습니다. 조회 조건을 바꿔 보세요.' : '가상 예시를 불러오고 조회 조건을 선택하세요.');
+  }
+  function changeGrid(s, rows) {
+    return table(['대상', '기록 구분', s.single ? '모의 기재 제외 전' : '처리 전', s.single ? '모의 기재 제외 후' : '처리 후'], rows.map(z => [e(z.label), e(z.scope), e(s.display(z.before)), e(s.display(z.after))]), '대조할 유효한 대상이 없습니다.');
+  }
+  const toolbar = b => `<div class="toolbar">${b}</div>`;
+  function caseTable(s, m) {
+    const nav = {
+      draft: id => btn('승인요청', 'rs3Advance', 'primary', false, id) + btn('등록 취소', 'rs3Back', '', false, id),
+      submitted: id => btn('모의 승인', 'rs3Advance', 'primary', false, id) + btn('요청 취소', 'rs3Back', '', false, id),
+      approved: id => btn(s.single ? '모의 삭제 반영' : '모의 반영', 'rs3OpenApply', s.single ? 'danger' : 'primary', false, id) + btn('승인 취소', 'rs3Back', '', false, id),
+      applied: id => btn(s.single ? '모의 삭제 되돌리기' : '모의 반영 취소', 'rs3Back', '', false, id)
+    };
+    return table(['실습 번호', '대상', '사유', '상태', '내용 및 처리'], [...allCases(m)].reverse().map(x => [e(code(x.id)), e(`${x.changes.length}건`), e(reasonText(s, x.fields)), pill(phaseLabel[x.phase], x.phase === 'applied' || x.phase === 'undone' ? 'ok' : ''), toolbar(btn('정정 전·후 상세', 'rs3Details', '', false, x.id) + (nav[x.phase]?.(x.id) ?? ''))]), '임시저장 또는 모의 처리된 정정 건이 없습니다.');
+  }
+  function screen(id) {
+    const s = catalog[id], m = model(id), q = m.filters ?? {}, f = m.work?.fields ?? {}, p = m.preview;
+    const loaded = hasFixture(m), hasResults = queried(m).length > 0;
+    const lookup = `<div class="filter">${s.filters.map(k => field(k.label, select(qid(k.key), k.values, q[k.key], k.optional ? '전체' : '선택하세요'), k.optional ? '' : 'required')).join('')}${btn('조회', 'rs3Query', 'primary')}${btn('조건 초기화', 'rs3Reset', '', !loaded)}</div>`;
+    const form = `<div class="filter">${s.controls.map(k => field(k.label, k.values ? select(cid(k.key), k.values, f[k.key], '선택하세요', !hasResults) : input(cid(k.key), f[k.key], `${k.attrs}${hasResults ? '' : ' disabled'}`), 'required')).join('')}${s.single ? '' : field('가상 정정 사유', input(cid('reason'), f.reason, `maxlength="120" placeholder="예: 가상 자료 입력 오류 수정"${hasResults ? '' : ' disabled'}`), 'required grow')}${btn('검증 및 미리보기', 'rs3Preview', 'primary', !hasResults)}</div>`;
+    const errors = p?.errors.length ? `<ul class="statusline">${p.errors.map(msg => `<li>${e(msg)}</li>`).join('')}</ul>` : '';
+    const preview = p ? line(p.errors.length ? '검증 실패: 오류를 수정한 뒤 다시 확인하세요. 선택 건의 일부만 반영하지 않습니다.' : `검증 완료: ${p.changes.length}건. 확인 후 임시저장하세요.`) + errors + changeGrid(s, p.changes) : line('대상과 정정값을 지정한 뒤 먼저 검증하세요.');
+    return mk(s.title, line(s.intro) + line('가상 자료만 · 외부 연결 없음 · 조회 → 선택 → 검증 → 임시저장 → 모의 승인 → 모의 반영 → 되돌리기') + lookup, btn(s.seedLabel, 'rs3Seed', 'primary', loaded))
+      + mk('대상 조회 결과 · 가상 자료', (m.query ? line(`조회 ${queried(m).length}건 · 처리 중인 대상은 기존 건을 취소하거나 되돌린 뒤 다시 선택할 수 있습니다.`) : '') + queryGrid(s, m), (s.single ? '' : btn('선택 가능한 조회 행 전체 선택', 'rs3SelectAll', '', !hasResults)) + btn('선택 해제', 'rs3Unselect', '', !hasResults))
+      + mk('정정 설정 · 검증 및 미리보기', line(s.tip) + (s.single ? '' : line('정정 사유에도 실제 이름, 식별정보, 실제 기록 내용을 입력하지 마세요.')) + form + preview, '', btn('정정 건 임시저장', 'rs3Draft', 'primary', !p || Boolean(p.errors.length)))
+      + mk('정정 건 승인·반영 · 모의', caseTable(s, m))
+      + mk('처리 이력 · 현재 탭', line('이 실습에서 만든 원본과 변경 이력은 이 탭에만 남습니다. 새로고침하거나 초기화하면 실습 내용이 비워집니다.') + table(['처리 시각', '실습 번호', '처리', '비고'], [...(m.audit ?? [])].reverse().map(a => [e(datestr(a.at)), e(a.ref ? code(a.ref) : '가상 자료'), e(a.what), e(a.note)]), '아직 처리 이력이 없습니다.'), '', nav('recordCorrection', '기본 정정대장작성') + nav('correctionHistory', '기본 정정대장이력조회'));
+  }
+
+  function readFilter(s) { return Object.fromEntries(s.filters.map(k => [k.key, val(qid(k.key))])); }
+  function reasonText(s, fields) { return s.single ? (Object.hasOwn(s.controls[0].values, fields.criterion) ? s.controls[0].values[fields.criterion] : '') : fields.reason; }
+  function reasonOK(s, f) { return s.single ? Boolean(reasonText(s, f)) : typeof f.reason === 'string' && f.reason.length >= 1 && f.reason.length <= 120; }
+  function queryMatches(s, m) {
+    D(hasFixture(m) && m.query && same(m.query, readFilter(s)), '조건이 바뀌었거나 자료를 조회하지 않았습니다. 가상 자료를 먼저 다시 조회하세요.');
+  }
+  function readWork(s, m) {
+    queryMatches(s, m);
+    const fields = Object.fromEntries(s.controls.map(k => [k.key, val(cid(k.key)).trim()]));
+    if (!s.single) fields.reason = val(cid('reason')).trim();
+    return { fields, selected: queried(m).filter(r => check(rid(r.id))).map(r => r.id) };
+  }
+  function plan(s, m, work) {
+    const changes = [], errors = [], { fields, selected } = work, available = queried(m);
+    if (!selected.length || (s.single && selected.length !== 1)) errors.push(s.single ? '모의 기재 제외 대상인 가상 예시를 한 건 선택하세요.' : '정정할 가상 기록을 한 건 이상 선택하세요.');
+    if (!reasonOK(s, fields)) errors.push(s.single ? '모의 처리 사유를 선택하세요.' : '가상 정정 사유를 1~120자로 입력하세요.');
+    for (const id of selected) {
+      const r = available.find(r => r.id === id);
+      if (!r) { errors.push('현재 조회한 가상 기록만 정정할 수 있습니다.'); continue; }
+      try {
+        D(eligible(s, m, r), '이 대상은 처리 중이거나 선택할 수 없는 가상 예시입니다.');
+        const before = current(m, r), after = s.plan(r, fields, before);
+        D(!same(before, after), '처리 전과 후의 값이 같습니다.');
+        changes.push({ id, label: labelOf(s, r), scope: scopeText(r), before, after });
+      } catch (err) { errors.push(`${labelOf(s, r)}: ${err.message}`); }
+    }
+    return { work, changes, errors };
+  }
+  function caseFor(id) {
+    cfg();
+    const x = allCases(model(view)).find(x => String(x.id) === String(id));
+    D(x, '이 메뉴의 가상 정정 건을 찾을 수 없습니다.');
+    return x;
+  }
+  function verifyCase(s, m, x) {
+    D(hasFixture(m) && x.changes.length && (!s.single || x.changes.length === 1) && reasonOK(s, x.fields), '유효한 가상 예시와 승인 내역이 필요합니다.');
+    for (const z of x.changes) {
+      const r = m.source.find(r => r.id === z.id && r.source === fixture);
+      D(r && !owned(m, r.id, x.id) && same(r.base, z.before), '가상 원본이 달라졌거나 동일 대상의 다른 정정 건이 있습니다.');
+      D(same(s.plan(r, x.fields, r.base), z.after), '정정 전·후를 다시 검증하세요.');
+    }
+  }
+  function update(x, next, label, note = '') {
+    const id = view;
+    save(t => { const m = edit(t, id), target = allCases(m).find(r => r.id === x.id); target.phase = next; event(m, target, label, note); }, `${code(x.id)}: ${label}`);
+  }
+  for (const [id, s] of Object.entries(catalog)) {
+    names[id] = s.title;
+    help[id] = ['안내', s.intro];
+    screens[id] = () => screen(id);
+    registerExtra(id, '학생부', '정정대장관리', s.title, { training: true, subjectFree: true });
+  }
+  Object.assign(actions, {
+    rs3Seed: () => {
+      const s = cfg(), id = view;
+      D(!hasFixture(model(id)), '이 탭에 이미 가상 예제가 있습니다. 반영을 되돌리거나 새 실습을 시작하세요.');
+      save(t => { const m = edit(t, id); m.seeded = fixture; m.source = s.source(); m.filters = s.sampleFilter; event(m, null, '가상 원본 생성', `${m.source.length}건 · 다른 학생부 자료와 분리`); }, '가상 예시를 준비했습니다. 조회를 눌러 확인하세요.');
+    },
+    rs3Query: () => {
+      const s = cfg(), id = view, m = model(id), q = readFilter(s);
+      D(hasFixture(m), '먼저 이 화면의 가상 예시를 불러오세요.');
+      for (const k of s.filters) D((k.optional && !q[k.key]) || Object.hasOwn(k.values, q[k.key]), `${k.label} 조회 조건을 선택하세요.`);
+      save(t => { const x = edit(t, id); x.filters = q; x.query = q; x.work = null; x.preview = null; }, `조회 결과: 가상 기록 ${queried(m, q).length}건`);
+    },
+    rs3Reset: () => { cfg(); const id = view; save(t => { const m = edit(t, id); m.filters = {}; m.query = null; m.work = null; m.preview = null; }, '조회 조건만 초기화했습니다. 가상 원본과 저장된 정정 건은 유지됩니다.'); },
+    rs3SelectAll: () => { const s = cfg(), m = model(view); D(!s.single, '이 화면은 가상 예시 한 건씩 선택하세요.'); queryMatches(s, m); queried(m).filter(r => eligible(s, m, r)).forEach(r => { const n = $('#'+rid(r.id)); if (n && !n.disabled) n.checked = true; }); },
+    rs3Unselect: () => { cfg(); queried(model(view)).forEach(r => { const n = $('#'+rid(r.id)); if (n) n.checked = false; }); },
+    rs3Preview: () => {
+      const s = cfg(), id = view, m = model(id), work = readWork(s, m), p = plan(s, m, work);
+      save(t => { const x = edit(t, id); x.work = work; x.preview = p; }, p.errors.length ? '미리보기의 검증 오류를 확인하세요.' : `가상 대상 ${p.changes.length}건 검증 완료`);
+    },
+    rs3Draft: () => {
+      const s = cfg(), id = view, m = model(id), work = readWork(s, m), p = plan(s, m, work);
+      D(!p.errors.length && m.preview && !m.preview.errors.length && same(p, m.preview), '대상·정정값·사유가 미리보기와 다르거나 검증되지 않았습니다. 다시 검증하세요.');
+      save(t => { const a = edit(t, id), next = (a.next ?? 0) + 1; a.next = next; const x = { id: next, phase: 'draft', fields: p.work.fields, changes: p.changes }; (a.cases ??= []).push(x); a.preview = null; a.work = null; event(a, x, '임시저장', `${p.changes.length}건 · 정정 전·후 보존`); }, '가상 정정 건을 임시저장했습니다.');
+    },
+    rs3Details: id => {
+      const s = cfg(), x = caseFor(id);
+      modal(`${s.title} · ${code(x.id)} 상세`, line(`${phaseLabel[x.phase]} · 가상 사유: ${reasonText(s, x.fields)}`) + changeGrid(s, x.changes) + line('실제 학생부에 영향을 주지 않는 가상 기록입니다.'));
+    },
+    rs3Advance: id => {
+      const s = cfg(), m = model(view), x = caseFor(id), next = { draft: 'submitted', submitted: 'approved' }[x.phase];
+      D(next, '임시저장 또는 승인요청 이후에만 이 작업을 할 수 있습니다.');
+      verifyCase(s, m, x); update(x, next, phaseLabel[next]);
+    },
+    rs3OpenApply: id => {
+      const s = cfg(), m = model(view), x = caseFor(id);
+      D(x.phase === 'approved', '모의 승인이 완료된 건만 반영할 수 있습니다.');
+      verifyCase(s, m, x);
+      const confirm = s.single ? field('이 탭에서 만든 가상 예시만 모의 표시에서 제외되며, 원본·이력이 남는 것을 확인합니다.', ck(`rs3-confirm-${x.id}`, false, false, '가상 예시만 모의 기재 제외 확인')) : '';
+      modal(s.single ? '가상 기재 제외 확인 · 실제 삭제 없음' : '가상 정정 반영 확인', `<div id="rs3-apply-${view}-${x.id}">${line(s.intro)}${changeGrid(s, x.changes)}${confirm}${toolbar(btn(s.single ? '가상 예시만 모의 제외' : '모의 반영 확인', 'rs3Apply', s.single ? 'danger' : 'primary', false, x.id))}</div>`);
+    },
+    rs3Apply: id => {
+      const s = cfg(), m = model(view), x = caseFor(id);
+      D(x.phase === 'approved' && $('#modal')?.open && $(`#rs3-apply-${view}-${x.id}`), '승인된 건의 모의 반영 확인 창을 다시 여세요.');
+      D(!s.single || check(`rs3-confirm-${x.id}`), '가상 예시만 모의 기재에서 제외한다는 확인란을 선택하세요.');
+      verifyCase(s, m, x);
+      $('#modal').close();
+      update(x, 'applied', s.single ? '모의 기재 제외' : '모의 반영', '가상 원본 보존 · 이 탭에서 되돌리기 가능');
+    },
+    rs3Back: id => {
+      const s = cfg(), x = caseFor(id);
+      const flow = { draft: ['cancelled', '등록 취소'], submitted: ['draft', '요청 취소'], approved: ['submitted', '승인 취소'], applied: ['undone', s.single ? '모의 기재 복원' : '모의 반영 취소'] };
+      const next = flow[x.phase];
+      D(next, '현재 상태에서는 추가로 취소할 수 없습니다.');
+      update(x, ...next, x.phase === 'applied' ? '이전 가상값 복원 · 처리 이력 보존' : '삭제 없이 처리 이력 보존');
+    }
+  });
+})();
+
+/* Fictional 1학년 2학기 practice. Inject after the academic/course extensions and before menu-sync-v2. */
+(function schoolOpsV3() {
+  'use strict';
+  const id = {
+    admission:'so3AdmissionRegister', admissionData:'so3AdmissionData', codes:'so3QualificationCodes',
+    qualifications:'so3Qualifications', ncs:'so3NcsManage', query:'so3NcsQuery',
+    career:'so3CareerRequests', parent:'so3ParentApprovals'
+  };
+  const academicGroup = '기본학적관리', skillsGroup = '자격증취득및NCS이수상황';
+  const menu = [
+    [id.admission,'학적',academicGroup,'추가입학/입력누락자등록','공통 가상 명렬에서 학생과 등록 유형을 선택해 연습 건을 만듭니다.'],
+    [id.admissionData,'학적',academicGroup,'추가입학/입력누락자자료입력','앞 화면에서 등록한 건에 연습 배정 자료를 저장한 뒤 모의 반영합니다. 반영을 취소하면 다시 수정할 수 있습니다.'],
+    [id.codes,'학생생활',skillsGroup,'자격증코드관리','가상 코드 목록에서 코드를 추가하거나 사용을 중지합니다. 사용중 코드를 자격증등록 화면에서 선택할 수 있습니다.'],
+    [id.qualifications,'학생생활',skillsGroup,'자격증등록','사용중인 가상 코드와 학생·취득일을 저장합니다. 저장한 내역은 같은 메뉴와 이수상황조회에서 확인합니다.'],
+    [id.ncs,'학생생활',skillsGroup,'국가직무능력표준 이수상황관리','가상 능력단위의 참여시간과 평가 확인 상태를 기록하고 이수 또는 미이수로 모의 확정합니다.'],
+    [id.query,'학생생활',skillsGroup,'국가직무능력표준 이수상황조회','반·학생·이수 구분을 선택하고 확정된 이수 결과를 조회합니다. 같은 학생 범위의 가상 자격증은 별도로 표시됩니다.'],
+    [id.career,'학생생활','진로정보관리','진로정보요청관리','가상 기관의 요청을 등록해 모의 동의 확인·승인·반려·취소를 연습합니다. 실제 진로정보를 불러오거나 제공하지 않습니다.'],
+    [id.parent,'학생생활','학부모서비스승인관리','학부모서비스승인관리','가상 보호자의 신청을 등록해 모의 확인·승인·반려·취소를 연습합니다. 실제 계정이나 서비스 권한은 변경하지 않습니다.']
+  ];
+  const scope = '가상고등학교 · 2026학년도 1학년 2학기';
+  const notice = '공통 가상 명렬만 사용합니다. 이 탭의 연습 기록만 바뀌며 새로고침 또는 실습 초기화 시 지워집니다.';
+  const first = '2026-08-01', last = '2027-02-28';
+  const rosterById = Object.fromEntries(engine.students(1).map(({id,name,room}) => [id,{name,room:String(room)}]));
+  const rooms = {1:'1반',2:'2반'};
+  const studentChoices = Object.fromEntries(Object.entries(rosterById).map(([key,p]) => [key,`${p.name} · ${rooms[p.room]} (${key})`]));
+  const admissionKinds = {extra:'추가입학',missing:'입력누락'};
+  const tracks = {general:'일반과(가상)',integrated:'융합과(가상)'};
+  const catalog = {
+    'SIM-QUAL-01':'연습 문서작성', 'SIM-QUAL-02':'연습 시각디자인',
+    'SIM-QUAL-03':'연습 데이터정리', 'SIM-QUAL-04':'연습 기기활용'
+  };
+  const units = {
+    'SIM-NCS-01':{label:'가상 문서 작성',required:8,planned:10},
+    'SIM-NCS-02':{label:'가상 시각 자료 제작',required:10,planned:14},
+    'SIM-NCS-03':{label:'가상 데이터 정리',required:12,planned:16}
+  };
+  const unitChoices = Object.fromEntries(Object.entries(units).map(([k,u]) => [k,`${u.label} · 필수 ${u.required} / 계획 ${u.planned}시간`]));
+  const evaluations = {met:'성취 확인',notMet:'성취 미확인'};
+  const admissionStates = {registered:'등록 완료 · 입력 대기',draft:'자료 저장 · 반영 대기',applied:'반영 완료(모의)'};
+  const ncsStates = {draft:'작성중',complete:'이수',incomplete:'미이수'};
+  const results = {complete:ncsStates.complete,incomplete:ncsStates.incomplete};
+  const decisionStates = {pending:'검토 대기',reviewed:'확인 완료',approved:'승인(모의)',denied:'반려(모의)'};
+  const decision = {
+    [id.career]:{
+      bucket:'career', requester:'가상 요청기관', requestType:'요청 구분',
+      parties:{a:'가상 진로지원기관 A',b:'가상 진로상담실 B'},
+      types:{explore:'진로체험 검토',counsel:'진로상담 검토'},
+      check:'가상 동의·요청 범위를 확인했습니다.',
+      reasons:{scope:'모의 요청 범위 불일치',consent:'가상 동의 미확인'},
+      note:'가상 요청을 접수한 뒤 동의·요청 범위를 확인하세요. 승인·반려 후에는 같은 건을 검토 대기로 되돌릴 수 있습니다. 승인해도 어떤 정보도 제공되지 않습니다.'
+    },
+    [id.parent]:{
+      bucket:'parent', requester:'가상 신청인', requestType:'신청 구분',
+      parties:{a:'가상 보호자 A',b:'가상 보호자 B'},
+      types:{first:'최초 신청',again:'재신청 연습'},
+      check:'가상 보호자 관계를 확인했습니다.',
+      reasons:{relation:'가상 관계 미확인',scope:'모의 신청 구분 불일치'},
+      note:'가상 신청을 접수한 뒤 보호자 관계 확인을 연습하세요. 승인·반려 후에는 같은 건을 검토 대기로 되돌릴 수 있습니다. 승인은 실제 계정·열람 권한에 영향을 주지 않습니다.'
+    }
+  };
+
+  const empty = () => ({admissions:{},codes:{},qualifications:{},ncs:{},career:{},parent:{}});
+  const read = () => T().schoolOpsV3 ?? empty();
+  const write = (fn,message) => save(t => fn(t.schoolOpsV3 ??= empty()),message);
+  const owns = (obj,key) => Object.hasOwn(obj,key);
+  const get = (obj,key) => owns(obj,key) ? obj[key] : undefined;
+  const keyOf = (...parts) => parts.join(':');
+  const rows = obj => Object.entries(obj);
+  const inputId = (viewId,key) => `${viewId}-${key}`;
+  const raw = (viewId,key) => val(inputId(viewId,key));
+  const line = text => `<p class="statusline">${e(text)}</p>`;
+  const banner = text => `<p class="hint"><strong>${e(scope)}</strong><br>${e(notice)}<br>${e(text)}</p>`;
+  const filter = (label,content) => `<div class="filter" role="group" aria-label="${e(label)}">${content}</div>`;
+  const selection = (viewId,key,label,opts,value='',emptyLabel='선택하세요') => field(e(label),sel(inputId(viewId,key),blankOption(value,emptyLabel)+options(opts,value)));
+  const dateField = (viewId,key,label,value='') => field(e(label),input(inputId(viewId,key),value,`type="date" min="${first}" max="${last}"`));
+  const viewAction = (label,act,style='primary',off=false) => btn(label,act,style,off);
+  const stepButton = (rowKey,step,label,style='') => btn(label,'so3Step',style,false,JSON.stringify([rowKey,step]));
+  const editButton = (rowKey,label) => btn(label,'so3Edit','',false,rowKey);
+  const person = key => e(studentChoices[key]);
+  const codeName = key => `${key} · ${catalog[key]}`;
+  const phase = (labels,state) => pill(labels[state],['applied','complete','approved'].includes(state) ? 'ok' : ['incomplete','denied'].includes(state) ? 'warn' : '');
+  const currentRow = (map,key) => {
+    const row = get(map,key);
+    D(row,'목록에 있는 연습 건을 선택하세요.');
+    return row;
+  };
+  function selected(viewId,key,opts,label,optional=false) {
+    const value = raw(viewId,key);
+    D((optional && !value) || owns(opts,value),`${label} 항목을 목록에서 선택하세요.`);
+    return value;
+  }
+  const selectedStudent = viewId => selected(viewId,'student',studentChoices,'가상 학생');
+  function selectedDate(viewId,key,label) {
+    const value = raw(viewId,key);
+    D(/^\d{4}-\d{2}-\d{2}$/.test(value) && value >= first && value <= last,`${label}: ${first}~${last} 범위에서 선택하세요.`);
+    const date = new Date(`${value}T00:00:00Z`);
+    D(!Number.isNaN(+date) && date.toISOString().slice(0,10) === value,`${label}: 존재하는 날짜를 선택하세요.`);
+    return value;
+  }
+  // Transient view controls; the host reloads the page to reset the practice.
+  let editAdmission = '', editNcs = '', query = null;
+
+  function admissionScreen() {
+    const form = selection(id.admission,'student','가상 학생',studentChoices)
+      +selection(id.admission,'kind','등록 유형',admissionKinds)+dateField(id.admission,'date','기준일')
+      +viewAction('등록','so3Submit');
+    const data = rows(read().admissions).map(([key,r]) => [person(r.student),e(admissionKinds[r.kind]),e(r.date),phase(admissionStates,r.state),
+      r.state === 'registered' ? stepButton(key,'remove','등록 취소') : e('자료입력 화면에서 처리')]);
+    return mk(names[id.admission],banner('누락·추가입학 상황을 가정해 기존 가상 학생을 연습 대상에 올립니다. 새 학생이나 실제 학적을 만들지 않습니다.')
+      +filter('추가입학·누락 등록',form)+table(['가상 학생','등록 유형','기준일','상태','처리'],data,'등록한 연습 건이 없습니다.'),nav(id.admissionData,'자료입력으로 이동'));
+  }
+  function admissionDataScreen() {
+    const db = read(), record = get(db.admissions,editAdmission);
+    const editor = record && record.state !== 'applied' ? line(`${studentChoices[record.student]} · ${admissionKinds[record.kind]} · 기준일 ${record.date}`)
+      +filter('연습 배정 자료',selection(id.admissionData,'room','연습 배정 반',rooms,record.data?.room)
+        +selection(id.admissionData,'track','연습 배정 학과',tracks,record.data?.track)
+        +viewAction('자료 저장','so3Submit')+viewAction('입력 닫기','so3CloseEdit','')) : '';
+    const list = rows(db.admissions).map(([key,r]) => {
+      const steps = r.state === 'applied' ? stepButton(key,'undo','모의 반영 취소')
+        : editButton(key,r.state === 'registered' ? '자료 입력' : '자료 수정')+(r.state === 'draft'
+          ? stepButton(key,'apply','모의 반영','primary')+stepButton(key,'clear','저장 자료 지우기') : '');
+      return [person(r.student),e(admissionKinds[r.kind]),e(r.date),e(r.data ? `${rooms[r.data.room]} · ${tracks[r.data.track]}` : '미입력'),phase(admissionStates,r.state),steps];
+    });
+    return mk(names[id.admissionData],banner('등록 건 선택 → 반·학과 자료 저장 → 모의 반영 순서입니다. 모의 반영은 아래 표만 바꾸며 공통 명렬이나 타 메뉴에는 반영하지 않습니다.')
+      +editor+table(['가상 학생','등록 유형','기준일','연습 배정 자료','상태','처리'],list,'먼저 등록 화면에서 연습 건을 등록하세요.'),nav(id.admission,'등록으로 이동'));
+  }
+  function codeScreen() {
+    const db = read(), available = Object.fromEntries(Object.keys(catalog).filter(key => !owns(db.codes,key)).map(key => [key,codeName(key)]));
+    const form = selection(id.codes,'code','추가할 가상 코드',available)+viewAction('코드 추가','so3Submit','primary',!Object.keys(available).length);
+    const list = rows(db.codes).map(([key,r]) => {
+      const used = Object.values(db.qualifications).filter(q => q.code === key).length;
+      return [e(key),e(catalog[key]),pill(r.active ? '사용중' : '사용 중지',r.active ? 'ok' : ''),e(used),
+        stepButton(key,r.active ? 'disable' : 'enable',r.active ? '사용 중지' : '다시 사용')+(used ? '' : stepButton(key,'remove','코드 삭제'))];
+    });
+    return mk(names[id.codes],banner('이 목록의 SIM 코드는 모두 가상입니다. 사용 중지하면 신규 등록은 막히지만 이전 등록과 조회 결과는 남습니다.')
+      +filter('가상 코드 추가',form)+table(['가상 코드','가상 자격증명','상태','등록 건수','처리'],list,'추가한 가상 코드가 없습니다.'),nav(id.qualifications,'자격증등록으로 이동'));
+  }
+  function qualificationRows(db,match,editable) {
+    return rows(db.qualifications).filter(([,r]) => match(r)).map(([key,r]) => [person(r.student),e(codeName(r.code)),e(r.date),
+      pill(db.codes[r.code]?.active ? '사용중' : '사용 중지',db.codes[r.code]?.active ? 'ok' : ''),...(editable ? [stepButton(key,'remove','등록 취소')] : [])]);
+  }
+  const qualificationHeads = ['가상 학생','가상 자격증 코드·명칭','취득일','코드 상태'];
+  function qualificationScreen() {
+    const db = read(), active = Object.fromEntries(rows(db.codes).filter(([,c]) => c.active).map(([key]) => [key,codeName(key)]));
+    const hasActive = Object.keys(active).length > 0;
+    const form = selection(id.qualifications,'student','가상 학생',studentChoices)
+      +selection(id.qualifications,'code','사용중 가상 코드',active)+dateField(id.qualifications,'date','취득일')
+      +viewAction('자격증 등록','so3Submit','primary',!hasActive);
+    return mk(names[id.qualifications],banner('코드관리에서 추가한 사용중 코드만 등록할 수 있습니다. 증서번호나 개인 식별 정보는 입력하지 않습니다.')
+      +(!hasActive ? line('먼저 자격증코드관리에서 가상 코드를 추가하거나 다시 사용하세요.') : '')+filter('가상 자격증 등록',form)
+      +table([...qualificationHeads,'처리'],qualificationRows(db,() => true,true),'등록한 가상 자격증이 없습니다.'),nav(id.codes,'코드관리로 이동')+nav(id.query,'이수상황조회로 이동'));
+  }
+  const ncsHeads = ['가상 학생','가상 능력단위','필수 / 계획시간','참여시간','평가','상태','판정 근거'];
+  const resultFor = r => r.hours >= units[r.unit].required && r.evaluation === 'met' ? 'complete' : 'incomplete';
+  function resultReason(r) {
+    if (r.state === 'draft') return '확정 대기';
+    if (r.state === 'complete') return '필수시간 충족 · 성취 확인';
+    const missing = [];
+    if (r.hours < units[r.unit].required) missing.push('필수시간 미달');
+    if (r.evaluation !== 'met') missing.push('성취 미확인');
+    return missing.join(' · ');
+  }
+  function ncsCells(r) {
+    const unit = units[r.unit];
+    return [person(r.student),e(`${r.unit} · ${unit.label}`),e(`${unit.required} / ${unit.planned}시간`),e(`${r.hours}시간`),
+      e(evaluations[r.evaluation]),phase(ncsStates,r.state),e(resultReason(r))];
+  }
+  function ncsScreen() {
+    const db = read(), editing = get(db.ncs,editNcs), draft = editing?.state === 'draft' ? editing : null;
+    const target = draft ? line(`수정 중: ${studentChoices[draft.student]} · ${units[draft.unit].label}`) : '';
+    const form = (draft ? '' : selection(id.ncs,'student','가상 학생',studentChoices)+selection(id.ncs,'unit','가상 능력단위',unitChoices))
+      +field('참여시간',input(inputId(id.ncs,'hours'),draft?.hours ?? '',`type="number" min="0" max="${draft ? units[draft.unit].planned : Math.max(...Object.values(units).map(u => u.planned))}" step="1"`))
+      +selection(id.ncs,'evaluation','평가 결과',evaluations,draft?.evaluation)+viewAction(draft ? '수정 저장' : '이수 자료 저장','so3Submit')
+      +(draft ? viewAction('수정 닫기','so3CloseEdit','') : '');
+    const list = rows(db.ncs).map(([key,r]) => [...ncsCells(r),r.state === 'draft'
+      ? editButton(key,'수정')+stepButton(key,'confirm','이수상황 확정','primary')+stepButton(key,'remove','작성중 자료 삭제')
+      : stepButton(key,'undo','확정 취소')]);
+    return mk(names[id.ncs],banner('실습 판정은 참여시간이 가상 필수시간 이상이고 평가가 성취 확인이면 이수입니다. 실제 능력단위·이수 기준을 나타내지 않습니다.')
+      +target+filter('가상 이수 자료 입력',form)+table([...ncsHeads,'처리'],list,'저장한 연습 자료가 없습니다.'),nav(id.query,'이수상황조회로 이동'));
+  }
+  function queryScreen() {
+    const q = query, db = read();
+    const form = selection(id.query,'room','공통 명렬의 반',rooms,q?.room,'전체 반')
+      +selection(id.query,'student','가상 학생',studentChoices,q?.student,'전체 학생')
+      +selection(id.query,'result','이수 구분',results,q?.result,'이수·미이수 모두')+viewAction('조회','so3Query');
+    const match = r => q && (!q.room || rosterById[r.student].room === q.room) && (!q.student || r.student === q.student);
+    const ncsRows = Object.values(db.ncs).filter(r => match(r) && r.state !== 'draft' && (!q.result || r.state === q.result)).map(ncsCells);
+    const certRows = q ? qualificationRows(db,match,false) : [];
+    const content = q ? line(`확정 이수상황 ${ncsRows.length}건 · 가상 자격증 ${certRows.length}건`)
+      +table(ncsHeads,ncsRows,'확정된 이수상황이 없거나 조회 조건에 맞지 않습니다.')
+      +line('가상 자격증 · 반과 학생 조건만 적용합니다. 자격증 등록은 이수 판정과 별개입니다.')
+      +table(qualificationHeads,certRows,'해당 가상 학생 범위에 등록된 자격증이 없습니다.')
+      : table(ncsHeads,[],'조회 버튼을 누르면 현재 탭의 확정 결과를 조회합니다.');
+    return mk(names[id.query],banner('여기서는 확인만 합니다. 작성중이거나 확정을 취소한 능력단위는 표시하지 않습니다.')+filter('조회 조건',form)+content,
+      nav(id.ncs,'이수상황관리로 이동')+nav(id.qualifications,'자격증등록으로 이동'));
+  }
+
+  function requestScreen(viewId) {
+    const spec = decision[viewId];
+    const form = selection(viewId,'student','가상 학생',studentChoices)+selection(viewId,'party',spec.requester,spec.parties)
+      +selection(viewId,'type',spec.requestType,spec.types)+viewAction('모의 신청 등록','so3Submit');
+    const list = rows(read()[spec.bucket]).map(([key,r]) => {
+      const canDeny = r.state === 'pending' || r.state === 'reviewed';
+      const deny = canDeny ? `<div class="toolbar">${selection(viewId,`deny-${key}`,'모의 반려 사유',spec.reasons)}${stepButton(key,'deny','모의 반려')}</div>` : '';
+      const action = r.state === 'pending' ? `<div class="toolbar">${field(e(spec.check),ck(inputId(viewId,`check-${key}`),false,false,spec.check))}${stepButton(key,'review','확인 완료','primary')}</div>`
+        : r.state === 'reviewed' ? stepButton(key,'approve','모의 승인','primary')+stepButton(key,'unreview','확인 취소')
+        : stepButton(key,'reopen',r.state === 'approved' ? '승인 취소' : '반려 취소');
+      return [person(r.student),e(spec.parties[r.party]),e(spec.types[r.type]),phase(decisionStates,r.state),e(spec.reasons[r.reason] ?? '해당 없음'),
+        e(r.events.join(' → ')),action+deny];
+    });
+    return mk(names[viewId],banner(spec.note)+filter('모의 신청 접수',form)
+      +table(['가상 학생',e(spec.requester),e(spec.requestType),'현재 상태','반려 사유','최근 처리 이력','처리'],list,'직접 등록한 모의 신청이 없습니다.'));
+  }
+
+  function submitAdmission() {
+    const student = selectedStudent(id.admission), kind = selected(id.admission,'kind',admissionKinds,'등록 유형'), date = selectedDate(id.admission,'date','기준일');
+    write(db => {
+      D(!owns(db.admissions,student),'이 가상 학생의 추가입학·입력누락 연습 건이 이미 등록되어 있습니다.');
+      db.admissions[student] = {student,kind,date,state:'registered'};
+    },'연습 건을 등록했습니다. 자료입력에서 이어서 작업하세요.');
+  }
+  function submitAdmissionData() {
+    const key = editAdmission, prev = currentRow(read().admissions,key);
+    D(prev.state !== 'applied','모의 반영을 취소한 뒤 자료를 수정하세요.');
+    const room = selected(id.admissionData,'room',rooms,'연습 배정 반'), track = selected(id.admissionData,'track',tracks,'연습 배정 학과');
+    write(db => {
+      const row = currentRow(db.admissions,key);
+      row.data = {room,track}; row.state = 'draft'; editAdmission = '';
+    },'연습 배정 자료를 저장했습니다. 다음 단계에서 모의 반영할 수 있습니다.');
+  }
+  function submitCode() {
+    const key = selected(id.codes,'code',catalog,'가상 코드');
+    write(db => {
+      D(!owns(db.codes,key),'이미 추가된 코드입니다.');
+      db.codes[key] = {active:true};
+    },'가상 자격증 코드를 추가했습니다.');
+  }
+  function submitQualification() {
+    const student = selectedStudent(id.qualifications), code = selected(id.qualifications,'code',catalog,'가상 자격증 코드'), date = selectedDate(id.qualifications,'date','취득일');
+    const key = keyOf(student,code);
+    write(db => {
+      D(get(db.codes,code)?.active === true,'코드관리에서 사용중인 가상 코드만 등록할 수 있습니다.');
+      D(!owns(db.qualifications,key),'같은 학생과 코드의 자격증이 이미 등록되어 있습니다.');
+      db.qualifications[key] = {student,code,date};
+    },'가상 자격증을 등록했습니다.');
+  }
+  function submitNcs() {
+    const prev = get(read().ncs,editNcs);
+    D(!prev || prev.state === 'draft','확정을 취소한 뒤 이수 자료를 수정하세요.');
+    const student = prev?.student ?? selectedStudent(id.ncs), unit = prev?.unit ?? selected(id.ncs,'unit',units,'가상 능력단위');
+    const hours = raw(id.ncs,'hours'), max = units[unit].planned;
+    D(/^\d{1,2}$/.test(hours) && Number(hours) <= max,`참여시간은 0~${max} 사이의 정수로 입력하세요.`);
+    const evaluation = selected(id.ncs,'evaluation',evaluations,'평가 결과'), key = keyOf(student,unit);
+    write(db => {
+      D(prev ? get(db.ncs,key)?.state === 'draft' : !owns(db.ncs,key),prev ? '작성중인 자료만 수정할 수 있습니다.' : '같은 학생과 능력단위가 이미 등록되었습니다. 목록에서 수정하세요.');
+      db.ncs[key] = {student,unit,hours:Number(hours),evaluation,state:'draft'};
+      editNcs = '';
+    },'이수 자료를 작성중 상태로 저장했습니다. 목록에서 결과를 확정하세요.');
+  }
+  function submitRequest(viewId) {
+    const spec = decision[viewId], student = selectedStudent(viewId), party = selected(viewId,'party',spec.parties,spec.requester),
+      type = selected(viewId,'type',spec.types,spec.requestType);
+    const key = viewId === id.parent ? keyOf(student,party) : keyOf(student,party,type);
+    write(db => {
+      const map = db[spec.bucket];
+      D(!owns(map,key),'같은 모의 신청이 있습니다. 기존 신청의 검토 상태를 변경하세요.');
+      map[key] = {student,party,type,state:'pending',events:['모의 신청 등록']};
+    },'모의 신청을 검토 대기로 저장했습니다.');
+  }
+
+  function stepAdmission(key,step) {
+    const row = currentRow(read().admissions,key);
+    if (view === id.admission) {
+      D(step === 'remove' && row.state === 'registered','자료가 저장된 건은 자료입력에서 반영을 취소하고 저장 자료를 먼저 지우세요.');
+      return write(db => {
+        delete db.admissions[key];
+        if (editAdmission === key) editAdmission = '';
+      },'연습 등록을 취소했습니다.');
+    }
+    const expected = {apply:'draft',undo:'applied',clear:'draft'};
+    D(row.state === get(expected,step) && row.data,'먼저 연습 배정 자료를 저장하거나 모의 반영을 취소하세요.');
+    const state = {apply:'applied',undo:'draft',clear:'registered'}[step];
+    write(db => {
+      const saved = db.admissions[key];
+      saved.state = state;
+      if (step === 'clear') delete saved.data;
+      if (editAdmission === key) editAdmission = '';
+    },{apply:'이 연습 표에만 반영했습니다.',undo:'모의 반영을 취소했습니다. 저장 자료를 수정할 수 있습니다.',clear:'저장 자료를 지우고 입력 대기로 돌렸습니다.'}[step]);
+  }
+  function stepCode(key,step) {
+    const db = read(), record = currentRow(db.codes,key);
+    D((step === 'enable' && !record.active) || (step === 'disable' && record.active) || step === 'remove','현재 상태에서 사용할 수 없는 코드 처리입니다.');
+    if (step === 'remove') D(!Object.values(db.qualifications).some(q => q.code === key),'이 코드로 등록한 가상 자격증이 있어 삭제할 수 없습니다. 사용 중지는 가능합니다.');
+    write(draft => {
+      if (step === 'remove') delete draft.codes[key];
+      else draft.codes[key].active = step === 'enable';
+    },{remove:'가상 코드를 삭제했습니다.',enable:'가상 코드 사용을 재개했습니다.',disable:'가상 코드 사용을 중지했습니다. 기존 자격증 내역은 유지됩니다.'}[step]);
+  }
+  function stepNcs(key,step) {
+    const row = currentRow(read().ncs,key);
+    D((row.state === 'draft' && (step === 'confirm' || step === 'remove')) || (owns(results,row.state) && step === 'undo'),'현재 상태에서 사용할 수 없는 이수 처리입니다.');
+    const state = step === 'confirm' ? resultFor(row) : 'draft';
+    write(db => {
+      if (step === 'remove') delete db.ncs[key];
+      else db.ncs[key].state = state;
+      if (editNcs === key) editNcs = '';
+    },step === 'confirm' ? `${results[state]}로 모의 확정했습니다.` : step === 'undo' ? '확정을 취소했습니다. 다시 수정할 수 있습니다.' : '작성중인 이수 자료를 지웠습니다.');
+  }
+  function stepRequest(viewId,key,step) {
+    const spec = decision[viewId], row = currentRow(read()[spec.bucket],key);
+    let state, event, reason;
+    switch (step) {
+      case 'review':
+        D(row.state === 'pending','검토 대기 중인 신청만 확인할 수 있습니다.');
+        D(check(inputId(viewId,`check-${key}`)),'해당 신청의 가상 확인 항목을 체크하세요.');
+        state = 'reviewed'; event = '확인 완료'; break;
+      case 'unreview':
+        D(row.state === 'reviewed','확인 완료 상태에서만 확인을 취소할 수 있습니다.');
+        state = 'pending'; event = '확인 취소'; break;
+      case 'approve':
+        D(row.state === 'reviewed','가상 확인을 먼저 완료하세요.');
+        state = 'approved'; event = '모의 승인'; break;
+      case 'deny':
+        D(row.state === 'pending' || row.state === 'reviewed','검토 대기 또는 확인 완료 상태에서만 반려할 수 있습니다.');
+        reason = selected(viewId,`deny-${key}`,spec.reasons,'모의 반려 사유');
+        state = 'denied'; event = '모의 반려'; break;
+      case 'reopen':
+        D(row.state === 'approved' || row.state === 'denied','승인 또는 반려 상태만 검토 대기로 되돌릴 수 있습니다.');
+        state = 'pending'; event = row.state === 'approved' ? '승인 취소' : '반려 취소'; break;
+      default: D(false,'현재 화면에 있는 모의 처리만 실행할 수 있습니다.');
+    }
+    write(db => {
+      const saved = db[spec.bucket][key];
+      saved.state = state;
+      if (reason) saved.reason = reason;
+      else delete saved.reason;
+      saved.events = [...saved.events,event].slice(-6);
+    },`${event} 상태를 기록했습니다. 이 탭의 연습 건만 변경됩니다.`);
+  }
+
+  const submit = {
+    [id.admission]:submitAdmission, [id.admissionData]:submitAdmissionData,
+    [id.codes]:submitCode,[id.qualifications]:submitQualification,[id.ncs]:submitNcs,
+    [id.career]:() => submitRequest(id.career),[id.parent]:() => submitRequest(id.parent)
+  };
+  Object.assign(actions,{
+    so3Submit:() => {
+      const handler = get(submit,view);
+      D(handler,'이 화면은 입력을 저장하지 않습니다.'); handler();
+    },
+    so3Edit:key => {
+      const db = read();
+      if (view === id.admissionData) {
+        D(currentRow(db.admissions,key).state !== 'applied','모의 반영을 취소하고 수정하세요.');
+        editAdmission = key;
+      } else {
+        D(view === id.ncs && currentRow(db.ncs,key).state === 'draft','확정을 취소하고 수정하세요.');
+        editNcs = key;
+      }
+      render();
+    },
+    so3CloseEdit:() => {
+      if (view === id.admissionData) editAdmission = '';
+      else if (view === id.ncs) editNcs = '';
+      render();
+    },
+    so3Step:payload => {
+      const pair = JSON.parse(payload || 'null');
+      D(Array.isArray(pair) && pair.length === 2 && pair.every(v => typeof v === 'string'),'처리할 연습 건을 선택하세요.');
+      const [key,step] = pair;
+      switch (view) {
+        case id.admission: case id.admissionData: return stepAdmission(key,step);
+        case id.codes: return stepCode(key,step);
+        case id.qualifications:
+          D(step === 'remove','지원하지 않는 자격증 처리입니다.'); currentRow(read().qualifications,key);
+          return write(db => { delete db.qualifications[key]; },'가상 자격증 등록을 취소했습니다.');
+        case id.ncs: return stepNcs(key,step);
+        case id.career: case id.parent: return stepRequest(view,key,step);
+        default: D(false,'현재 화면에는 처리할 연습 건이 없습니다.');
+      }
+    },
+    so3Query:() => {
+      D(view === id.query,'이수상황조회 화면에서 조회하세요.');
+      const room = selected(id.query,'room',rooms,'반',true), student = selected(id.query,'student',studentChoices,'가상 학생',true),
+        result = selected(id.query,'result',results,'이수 구분',true);
+      D(!room || !student || rosterById[student].room === room,'선택한 가상 학생은 해당 반에 속하지 않습니다.');
+      query = {room,student,result}; render();
+    }
+  });
+  const screen = {
+    [id.admission]:admissionScreen,[id.admissionData]:admissionDataScreen,[id.codes]:codeScreen,[id.qualifications]:qualificationScreen,
+    [id.ncs]:ncsScreen,[id.query]:queryScreen,[id.career]:() => requestScreen(id.career),[id.parent]:() => requestScreen(id.parent)
+  };
+  for (const [viewId,area,group,label,description] of menu) {
+    names[viewId] = label;
+    help[viewId] = ['가상 실습',description];
+    screens[viewId] = screen[viewId];
+    registerExtra(viewId,area,group,label,{training:true,subjectFree:true});
+  }
+})();
+
+/* Guest-course practice: fixed fictional choices; unsaved until an explicit action. */
+(() => {
+  'use strict';
+  const modes = {
+    trust: {
+      group: '타교수강생관리(위탁)',
+      classes: 'gc3TrustClasses', enrollments: 'gc3TrustEnrollments', attendance: 'gc3TrustAttendance',
+      templates: { stars: '[가상] 별빛 공방반', paper: '[가상] 종이로봇 실습반', cloud: '[가상] 구름 관찰반' },
+      demo: ['2026-12-02','2026-12-04']
+    },
+    joint: {
+      group: '타교수강생관리(공동교육과정)',
+      classes: 'gc3JointClasses', enrollments: 'gc3JointEnrollments',
+      templates: { moon: '[가상] 달기지 탐구반', sound: '[가상] 소리 실험반', map: '[가상] 상상지도 제작반' },
+      demo: ['2026-12-07','2026-12-11']
+    }
+  };
+  const learners = {
+    a: '[가상] 타교 수강생 A (예시학교 1)', b: '[가상] 타교 수강생 B (예시학교 1)',
+    c: '[가상] 타교 수강생 C (예시학교 2)', d: '[가상] 타교 수강생 D (예시학교 2)'
+  };
+  const statuses = { present:'출석', excused:'인정결석', sick:'질병결석', unexcused:'미인정결석', late:'지각', early:'조퇴', partial:'결과' };
+  const stages = [
+    ['classes','타교 수강생 반 정보 관리','가상 과정과 운영 기간으로 반을 등록하거나 수정합니다. 수강생이나 출결이 있는 반은 삭제할 수 없습니다.'],
+    ['enrollments',null,'등록된 가상 반을 조회해 예시 수강생을 배정합니다. 출결이 있는 수강생은 먼저 출결을 삭제해야 배정을 해제할 수 있습니다.'],
+    ['attendance','출결관리','배정된 가상 수강생만 반의 운영 기간 안에서 일자별 출결을 입력할 수 있습니다.']
+  ];
+  const screenInfo = new Map(), ui = Object.fromEntries(Object.keys(modes).map(kind => [kind,{ classId:'', editingClass:'', editingMark:'' }]));
+  const empty = () => ({ next:1, classes:[] });
+  const read = kind => T().guestCoursesV3?.[kind] ?? empty();
+  const write = (kind,fn,message) => save(t => fn((t.guestCoursesV3 ??= {})[kind] ??= empty()),message);
+  const findClass = (list,key) => list.find(row => row.id === key);
+  const className = (kind,row) => modes[kind].templates[row.template];
+  const classRange = row => `${row.start} ~ ${row.end}`;
+  const classLabel = (kind,row) => `${className(kind,row)} · ${classRange(row)}`;
+  const note = text => `<p class="statusline">${e(text)}</p>`;
+  const warning = note('가상 반과 예시 수강생만 사용하는 연수 화면입니다. 실제 개인정보를 사용하지 마세요. 기록은 현재 탭에서만 유지되며 실제 나이스에 반영되지 않습니다.');
+  const validDate = day => {
+    if (!/^(?!0000)\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+    const d = new Date(day+'T00:00:00Z');
+    return Number.isFinite(+d) && d.toISOString().slice(0,10) === day;
+  };
+  const active = stage => {
+    const info = screenInfo.get(view);
+    D(info?.stage === stage,'해당 타교 수강생 관리 화면에서 작업하세요.');
+    return info.kind;
+  };
+  const needClass = (kind,key) => {
+    const row = findClass(read(kind).classes,key);
+    D(row,'등록된 가상 반을 선택하세요.');
+    return row;
+  };
+  const selectedClass = kind => {
+    const c = needClass(kind,ui[kind].classId);
+    D(val('gc3ClassChoice') === c.id,'반 선택을 바꾼 경우 다시 조회하세요.');
+    return c;
+  };
+  const checkedToken = (c,payload) => {
+    const parts = String(payload ?? '').split('|');
+    D(parts.length === 2 && parts[0] === c.id,'현재 조회한 반의 작업인지 확인하세요.');
+    return parts[1];
+  };
+  const setSelected = (kind,key) => {
+    ui[kind].classId = key;
+    ui[kind].editingMark = '';
+  };
+  const links = (kind,stage) => stages.filter(([id])=>id!==stage && modes[kind][id]).map(([id])=>nav(modes[kind][id],{classes:'반 정보 관리',enrollments:'가상 수강생 배정',attendance:'일자별 출결 관리'}[id])).join('');
+
+  function classScreen(kind) {
+    const mode = modes[kind], {classes} = read(kind), edit = findClass(classes,ui[kind].editingClass);
+    const form = `<div class="filter">
+      ${field('가상 과정',sel('gc3Template',o('','연습 과정 선택',edit?.template)+options(mode.templates,edit?.template)))}
+      ${field('운영 시작일',input('gc3Start',edit?.start??'','type="date"'))}
+      ${field('운영 종료일',input('gc3End',edit?.end??'','type="date"'))}
+    </div>`;
+    const formButtons = edit ? btn('수정 저장','gc3SaveClass','primary')+btn('수정 취소','gc3NewClass') :
+      btn('가상 반 등록','gc3SaveClass','primary')+btn('예시 과정·기간 채우기','gc3FillDemo');
+    const rows = classes.map(c => {
+      const dependency = c.learners.length || c.marks.length;
+      const work = btn('수정','gc3EditClass','link',false,c.id)+
+        btn('수강생 배정','gc3OpenEnroll','link',false,c.id)+
+        (mode.attendance?btn('출결 관리','gc3OpenAttendance','link',false,c.id):'')+
+        (dependency?pill('삭제 제한'):btn('삭제','gc3DeleteClass','danger',false,c.id));
+      return [e(className(kind,c)),e(classRange(c)),e(c.learners.length),...(mode.attendance?[e(c.marks.length)]:[]),work];
+    });
+    return mk(modes[kind].group,warning,links(kind,'classes'))+
+      mk(edit?'가상 반 수정':'가상 반 등록',form+note(edit?'이미 저장된 출결일을 제외하는 운영 기간으로 수정할 수 없습니다.':'예시를 채우거나 가상 과정과 운영 기간을 선택한 뒤 등록하세요. 예시 선택만으로는 자료가 저장되지 않습니다.'),'',formButtons)+
+      mk('등록한 가상 반',note('배정이나 출결이 남아 있는 반은 삭제할 수 없습니다. 필요한 경우 출결 삭제, 배정 해제 순으로 정리하세요.')+
+        table(['가상 과정','운영 기간','배정 인원',...(mode.attendance?['출결 건수']:[]),'작업'],rows,'등록된 가상 반이 없습니다. 먼저 위에서 가상 반을 등록하세요.'));
+  }
+
+  function classPicker(kind,stage) {
+    const list = read(kind).classes, key = ui[kind].classId;
+    return mk(modes[kind].group,warning+`<div class="filter">
+      ${field('가상 반',sel('gc3ClassChoice',o('','가상 반 선택',key)+list.map(c=>o(c.id,classLabel(kind,c),key)).join(''),!list.length))}
+      ${btn('조회','gc3QueryClass','primary',!list.length)}
+    </div>`,links(kind,stage));
+  }
+  const chooseFirst = () => mk('조회 조건 선택',note('등록된 가상 반을 선택하고 조회하세요. 반이 없으면 반 정보 관리에서 먼저 등록하세요.'));
+
+  function enrollmentsScreen(kind) {
+    const c = findClass(read(kind).classes,ui[kind].classId), head = classPicker(kind,'enrollments');
+    if (!c) return head+chooseFirst();
+    const hasAttendance = Boolean(modes[kind].attendance), free = Object.entries(learners).filter(([id])=>!c.learners.includes(id));
+    const form = `<div class="filter">
+      ${field('배정할 예시 수강생',sel('gc3LearnerChoice',o('','예시 수강생 선택','')+free.map(([id,label])=>o(id,label)).join(''),!free.length))}
+      ${btn('가상 수강생 배정','gc3Assign','primary',!free.length)}
+    </div>`;
+    const rows = c.learners.map(id=>{
+      const count = c.marks.filter(mark=>mark.learner===id).length;
+      return [e(learners[id]),...(hasAttendance?[e(count)]:[]),count?pill('해제 제한'):btn('배정 해제','gc3Remove','danger',false,id)];
+    });
+    return head+mk('가상 수강생 배정',note(classLabel(kind,c))+form+
+      note(!free.length?'이 반에는 모든 예시 수강생이 배정되어 있습니다.':hasAttendance?'출결이 있는 수강생은 해당 출결을 먼저 삭제해야 배정을 해제할 수 있습니다.':'예시 수강생만 배정할 수 있으며 동일 반의 중복 배정은 허용되지 않습니다.')+
+      table(['예시 수강생',...(hasAttendance?['출결 건수']:[]),'작업'],rows,'배정된 예시 수강생이 없습니다.'));
+  }
+
+  const markKey = mark => `${mark.learner}@${mark.day}`;
+  const findMark = (c,key) => c.marks.find(mark=>markKey(mark)===key);
+  function attendanceScreen(kind) {
+    const c = findClass(read(kind).classes,ui[kind].classId), head = classPicker(kind,'attendance');
+    if (!c) return head+chooseFirst();
+    if (!c.learners.length) return head+mk('일자별 출결 관리',note(classLabel(kind,c))+note('배정된 예시 수강생이 없습니다. 가상 수강생 배정에서 먼저 배정하세요.'));
+    const editing = findMark(c,ui[kind].editingMark);
+    const selectedLearner = editing?.learner??'';
+    const dateOpts = `type="date" min="${e(c.start)}" max="${e(c.end)}"${editing?' disabled':''}`;
+    const form = `<div class="filter">
+      ${field('출결일',input('gc3Day',editing?.day??'',dateOpts))}
+      ${field('배정된 수강생',sel('gc3MarkLearner',o('','예시 수강생 선택',selectedLearner)+c.learners.map(id=>o(id,learners[id],selectedLearner)).join(''),Boolean(editing)))}
+      ${field('출결 구분',sel('gc3Status',o('','출결 구분 선택',editing?.status)+options(statuses,editing?.status)))}
+    </div>`;
+    const buttons = btn(editing?'수정 저장':'출결 저장','gc3SaveMark','primary')+(editing?btn('수정 취소','gc3CancelMark'):'');
+    const rows = c.marks.slice().sort((a,b)=>a.day.localeCompare(b.day)||a.learner.localeCompare(b.learner)).map(mark=>[
+      e(mark.day),e(learners[mark.learner]),e(statuses[mark.status]),
+      btn('수정','gc3EditMark','link',false,markKey(mark))+btn('삭제','gc3DeleteMark','danger',false,markKey(mark))
+    ]);
+    return head+mk(editing?'출결 구분 수정':'일자별 출결 입력',note(classLabel(kind,c))+
+      note(editing?'기존 행에서는 출결 구분만 수정할 수 있습니다. 일자나 수강생을 바꾸려면 기존 행을 삭제하고 새로 입력하세요.':'운영 기간 내에 배정된 수강생의 출결만 입력할 수 있습니다. 수강생별로 같은 일자는 한 건만 등록됩니다.')+form,'',buttons)+
+      mk('저장한 가상 출결',table(['출결일','예시 수강생','출결 구분','작업'],rows,'저장된 가상 출결이 없습니다.'));
+  }
+
+  function deletableClass(kind,key) {
+    const c = needClass(kind,key);
+    D(!c.learners.length && !c.marks.length,'배정된 수강생이나 출결이 남아 있습니다. 출결을 삭제하고 배정을 해제한 뒤 반을 삭제하세요.');
+    return c;
+  }
+  function removableLearner(c,id) {
+    D(Object.hasOwn(learners,id) && c.learners.includes(id),'현재 반에 배정된 예시 수강생을 선택하세요.');
+    D(!c.marks.some(mark=>mark.learner===id),'이 수강생의 출결을 먼저 삭제한 뒤 배정을 해제하세요.');
+  }
+  function openClassStep(key,stage) {
+    const kind = active('classes');
+    needClass(kind,key);
+    D(modes[kind][stage],'이 반에는 해당 실습 화면이 없습니다.');
+    setSelected(kind,key);
+    go(modes[kind][stage]);
+  }
+  Object.assign(actions, {
+    gc3FillDemo: () => {
+      const kind = active('classes'), {templates,demo} = modes[kind];
+      D(!findClass(read(kind).classes,ui[kind].editingClass),'예시는 신규 반 등록 때 사용할 수 있습니다.');
+      $('#gc3Template').value = val('gc3Template') || Object.keys(templates)[0];
+      $('#gc3Start').value = demo[0];
+      $('#gc3End').value = demo[1];
+    },
+    gc3NewClass: () => { const kind = active('classes'); ui[kind].editingClass = ''; render(); },
+    gc3EditClass: key => { const kind = active('classes'); ui[kind].editingClass = needClass(kind,key).id; render(); $('#gc3Template')?.focus(); },
+    gc3SaveClass: () => {
+      const kind = active('classes'), {classes} = read(kind), current = findClass(classes,ui[kind].editingClass);
+      const key = current?.id ?? '';
+      const template = val('gc3Template'), start = val('gc3Start'), end = val('gc3End');
+      D(Object.hasOwn(modes[kind].templates,template),'예시 목록에서 가상 과정을 선택하세요.');
+      D(validDate(start) && validDate(end) && start<=end,'시작일과 종료일을 확인하세요. 시작일은 종료일과 같거나 빨라야 합니다.');
+      D(!classes.some(c=>c.id!==key && c.template===template && c.start===start && c.end===end),'같은 과정과 운영 기간의 반이 이미 등록되어 있습니다.');
+      if (current) D(current.marks.every(mark=>start<=mark.day && mark.day<=end),'저장된 출결일을 모두 포함하는 기간만 지정할 수 있습니다.');
+      return write(kind, db=>{
+        if (key) Object.assign(findClass(db.classes,key),{template,start,end});
+        else {
+          const id = `${kind}-${db.next++}`;
+          db.classes.push({id,template,start,end,learners:[],marks:[]});
+          setSelected(kind,id);
+        }
+        ui[kind].editingClass = '';
+      },key?'가상 반을 수정했습니다.':'가상 반을 등록했습니다.');
+    },
+    gc3DeleteClass: key => {
+      const kind = active('classes'), c = deletableClass(kind,key);
+      popupConfirm('가상 반 삭제',`${classLabel(kind,c)} 반을 현재 탭에서 삭제합니다. 배정과 출결이 없는 반만 삭제할 수 있습니다.`,'gc3ConfirmDeleteClass',key);
+    },
+    gc3ConfirmDeleteClass: key => {
+      const kind = active('classes'); deletableClass(kind,key);
+      $('#modal').close();
+      return write(kind,db=>{
+        db.classes = db.classes.filter(c=>c.id!==key);
+        if (ui[kind].editingClass===key) ui[kind].editingClass = '';
+        if (ui[kind].classId===key) setSelected(kind,'');
+      },'가상 반을 삭제했습니다.');
+    },
+    gc3OpenEnroll: key => openClassStep(key,'enrollments'),
+    gc3OpenAttendance: key => openClassStep(key,'attendance'),
+    gc3QueryClass: () => {
+      const stage = screenInfo.get(view)?.stage;
+      D(stage==='enrollments' || stage==='attendance','가상 반 조회 화면에서 작업하세요.');
+      const kind = active(stage), c = needClass(kind,val('gc3ClassChoice'));
+      setSelected(kind,c.id); render();
+    },
+    gc3Assign: () => {
+      const kind = active('enrollments'), c = selectedClass(kind), id = val('gc3LearnerChoice');
+      D(Object.hasOwn(learners,id),'목록에 있는 예시 수강생을 선택하세요.');
+      D(!c.learners.includes(id),'이미 이 반에 배정된 수강생입니다.');
+      return write(kind,db=>{ findClass(db.classes,c.id).learners.push(id); },'가상 수강생을 배정했습니다.');
+    },
+    gc3Remove: id => {
+      const kind = active('enrollments'), c = selectedClass(kind); removableLearner(c,id);
+      popupConfirm('가상 수강생 배정 해제',`${className(kind,c)}에서 ${learners[id]}의 배정을 해제합니다.`,'gc3ConfirmRemove',`${c.id}|${id}`);
+    },
+    gc3ConfirmRemove: payload => {
+      const kind = active('enrollments'), c = selectedClass(kind), id = checkedToken(c,payload);
+      removableLearner(c,id);
+      $('#modal').close();
+      return write(kind,db=>{ const draft = findClass(db.classes,c.id); draft.learners = draft.learners.filter(x=>x!==id); },'가상 수강생 배정을 해제했습니다.');
+    },
+    gc3EditMark: key => {
+      const kind = active('attendance'), c = selectedClass(kind);
+      D(findMark(c,key),'수정할 출결 행을 선택하세요.');
+      ui[kind].editingMark = key; render(); $('#gc3Status')?.focus();
+    },
+    gc3CancelMark: () => { const kind = active('attendance'); ui[kind].editingMark = ''; render(); },
+    gc3SaveMark: () => {
+      const kind = active('attendance'), c = selectedClass(kind), original = findMark(c,ui[kind].editingMark);
+      const key = original ? markKey(original) : '';
+      const learner = original?.learner??val('gc3MarkLearner'), day = original?.day??val('gc3Day'), status = val('gc3Status');
+      D(Object.hasOwn(learners,learner) && c.learners.includes(learner),'현재 반에 배정된 예시 수강생만 출결을 입력할 수 있습니다.');
+      D(validDate(day) && c.start<=day && day<=c.end,'가상 반 운영 기간 안의 출결일을 선택하세요.');
+      D(Object.hasOwn(statuses,status),'출결 구분을 선택하세요.');
+      D(key || !findMark(c,markKey({learner,day})),'이 수강생의 해당 일자 출결이 이미 있습니다. 기존 행을 수정하세요.');
+      return write(kind,db=>{
+        const draft = findClass(db.classes,c.id);
+        if (key) findMark(draft,key).status = status;
+        else draft.marks.push({learner,day,status});
+        ui[kind].editingMark = '';
+      },'가상 출결을 저장했습니다.');
+    },
+    gc3DeleteMark: key => {
+      const kind = active('attendance'), c = selectedClass(kind), mark = findMark(c,key);
+      D(mark,'삭제할 출결 행을 선택하세요.');
+      popupConfirm('가상 출결 삭제',`${mark.day} ${learners[mark.learner]} 출결 한 건을 현재 탭에서 삭제합니다.`,'gc3ConfirmDeleteMark',`${c.id}|${key}`);
+    },
+    gc3ConfirmDeleteMark: payload => {
+      const kind = active('attendance'), c = selectedClass(kind), key = checkedToken(c,payload);
+      D(findMark(c,key),'삭제할 출결 행이 없습니다.');
+      $('#modal').close();
+      return write(kind,db=>{
+        const draft = findClass(db.classes,c.id);
+        draft.marks = draft.marks.filter(mark=>markKey(mark)!==key);
+        if (ui[kind].editingMark===key) ui[kind].editingMark = '';
+      },'가상 출결을 삭제했습니다.');
+    }
+  });
+
+  const renderStage = {classes:classScreen,enrollments:enrollmentsScreen,attendance:attendanceScreen};
+  for (const [kind,mode] of Object.entries(modes)) {
+    for (const [stage,leaf,description] of stages) {
+      const id = mode[stage];
+      if (!id) continue;
+      const label = leaf ?? mode.group;
+      screenInfo.set(id,{kind,stage});
+      names[id] = label;
+      help[id] = ['가상 실습',description];
+      screens[id] = () => renderStage[stage](kind);
+      registerExtra(id,'학적',mode.group,label,{training:true,subjectFree:true});
+    }
+  }
+})();
+
+/* Standalone graduation exercise. The site's active 1학년 2학기 roster is not used. */
+(() => {
+  'use strict';
+  const completion = 'gp3Completion', candidates = 'gp3Candidates', numbers = 'gp3Numbers',
+    reflection = 'gp3Reflection', certificate = 'gp3Certificate', ledger = 'gp3Ledger';
+  const sampleLabel = '가상 2099학년도 3학년 2학기 종료 예제';
+  const scopeText = '현재 사이트의 1학년 2학기 명렬과 분리된 독립 가상 자료입니다. 실제 학적이나 학교 시스템에 반영하지 않으며 이 브라우저 탭에서만 유지됩니다.';
+  const fixture = [
+    { id: 'DEMO-GP3-G01', name: '가상졸업-하늘', kind: 'grad', evidence: '가상 졸업 심사 통과' },
+    { id: 'DEMO-GP3-G02', name: '가상졸업-물결', kind: 'grad', evidence: '가상 졸업 심사 통과' },
+    { id: 'DEMO-GP3-C01', name: '가상수료-별빛', kind: 'completion', evidence: '가상 회신: 수료 처리 가능', outcome: 'completion' },
+    { id: 'DEMO-GP3-C02', name: '가상수료-모래', kind: 'completion', evidence: '가상 회신: 추가 자료 대기', outcome: 'hold' }
+  ];
+  const kinds = { grad: '졸업', completion: '수료' }, reviews = { completion: '수료 대상으로 검토 완료', hold: '보류 (대상에서 제외)' };
+  const maxNumber = 9999;
+  const data = () => T().graduationPracticeV3 ?? null;
+  const note = text => `<p class="statusline">${e(text)}</p>`;
+  const numberLabel = n => '연습-' + String(n).padStart(4, '0');
+  const count = n => `${n}명`;
+  const reviewRows = m => m.sample.filter(r => r.kind === 'completion');
+  const reviewsDone = m => !!m && reviewRows(m).every(r => m.reviews[r.id] === r.outcome);
+  const eligible = (m, r) => r.kind === 'grad' || m.reviews[r.id] === 'completion';
+  const selected = m => m.sample.filter(r => m.confirmed?.includes(r.id));
+  const scoped = id => D(view === id, '해당 졸업/수료 실습 메뉴에서 작업하세요.');
+  function loaded(id) {
+    scoped(id);
+    const m = data();
+    D(m, '먼저 독립 가상 예제를 불러오세요.');
+    return m;
+  }
+  const change = (edit, msg) => save(t => edit(t.graduationPracticeV3), msg);
+  const plainRow = r => [e(r.id), e(r.name), e(kinds[r.kind])];
+  const blocked = (title, text, prior) => mk(title, note(text), prior ? nav(prior) : '');
+  function progress(m) {
+    const steps = [
+      [completion, '1. 수료 검토', reviewsDone(m)],
+      [candidates, '2. 대상 확정', !!m?.confirmed],
+      [numbers, '3. 번호 부여', !!m?.numbers],
+      [reflection, '4. 가상 반영', !!m?.reflected]
+    ];
+    return mk(sampleLabel,
+      `<div class="notice"><strong>독립 가상 자료</strong>${e(scopeText)}</div>` +
+      note(m ? `불러온 가상 예제 ${count(m.sample.length)} · 수료 검토부터 진행하세요.` : '등록된 1학년 학생을 조회하지 않습니다. 고정된 가상 사례 4명을 먼저 불러오세요.') +
+      `<div class="filter" aria-label="졸업/수료 실습 단계">${steps.map(([id, label, done]) => `<div class="badge-line">${nav(id, label)}${pill(done ? '완료' : '미완료', done ? 'ok' : '')}</div>`).join('')}</div>`,
+      m ? '' : btn('독립 가상 예제 불러오기', 'gp3Load', 'primary'));
+  }
+  function completionView(m) {
+    if (!m) return blocked('수료 검토', '예제를 불러오면 수료 검토에 사용할 가상 회신을 볼 수 있습니다.');
+    const locked = !!m.confirmed;
+    return mk('수료 사례 검토',
+      note(locked ? '대상자가 확정되어 수료 검토는 읽기 전용입니다. 변경하려면 후속 단계를 먼저 취소하세요.' : '두 사례의 가상 회신을 읽고 수료 또는 보류로 분류하세요. 실제 수료 기준을 판정하는 화면이 아닙니다.') +
+      table(['가상 ID', '가상 이름', '가상 심사 회신', '검토 결과'], reviewRows(m).map(r => [e(r.id), e(r.name), e(r.evidence),
+        field(e(r.name) + ' 검토 결과', sel('gp3-review-' + r.id, o('', '검토 결과 선택', m.reviews[r.id]) + options(reviews, m.reviews[r.id]), locked))])),
+      btn('수료 검토 저장', 'gp3SaveReviews', 'primary', locked) + nav(candidates));
+  }
+  function candidatesView(m) {
+    if (!m) return blocked('졸업/수료 대상 목록', '예제를 불러오면 독립 가상 명단을 볼 수 있습니다.');
+    const ready = reviewsDone(m), locked = !!m.confirmed;
+    const rows = m.sample.map(r => {
+      const mayPick = ready && eligible(m, r);
+      return [...plainRow(r), e(r.evidence),
+        r.kind === 'grad' ? pill('대상 가능', 'blue') : pill(reviews[m.reviews[r.id]] ?? '수료 검토 전', m.reviews[r.id] === 'completion' ? 'blue' : 'warn'),
+        locked ? pill(m.confirmed.includes(r.id) ? '확정' : '제외', m.confirmed.includes(r.id) ? 'ok' : '') : ck('gp3-pick-' + r.id, mayPick, !mayPick, r.name + ' 대상 선택')];
+    });
+    return mk('졸업/수료 대상 목록',
+      note(locked ? `확정 ${count(m.confirmed.length)}. 변경하려면 번호 부여와 가상 반영부터 취소하세요.` : ready ? '이번 실습에 포함할 대상을 선택하고 확정하세요. 보류 사례는 확정할 수 없습니다.' : '수료자 관리에서 가상 회신 검토를 저장한 뒤 대상을 확정할 수 있습니다.') +
+      table(['가상 ID', '가상 이름', '유형', '가상 심사 자료', '검토', locked ? '확정 결과' : '대상 선택'], rows),
+      (locked ? btn('대상 확정 취소', 'gp3UndoCandidates', 'danger', !!m.numbers) : btn('선택 대상 확정', 'gp3ConfirmCandidates', 'primary', !ready)) + nav(locked ? numbers : completion));
+  }
+  function numbersView(m) {
+    if (!m?.confirmed) return blocked('대장 번호', '대상자가 확정된 뒤에만 번호를 부여할 수 있습니다.', candidates);
+    const issued = !!m.numbers;
+    return mk('가상 대장 번호',
+      note(`졸업·수료 합산 번호는 1~${maxNumber} 사이의 중복 없는 정수입니다. 표시되는 연습 번호는 공식 번호가 아닙니다.`) +
+      table(['가상 ID', '가상 이름', '유형', '대장 번호'], selected(m).map((r, i) => [...plainRow(r),
+        issued ? e(numberLabel(m.numbers[r.id])) : field(e(r.name) + ' 번호', input('gp3-num-' + r.id, i + 1, `type="number" min="1" max="${maxNumber}" step="1" inputmode="numeric"`))])),
+      (issued ? btn('번호 부여 취소', 'gp3UndoNumbers', 'danger', !!m.reflected) + nav(reflection) : btn('연습 번호 부여', 'gp3AssignNumbers', 'primary') + nav(candidates)),
+      m.reflected ? note('번호 변경이 필요하면 가상 학적반영을 먼저 취소하세요.') : '');
+  }
+  function reflectionView(m) {
+    if (!m?.numbers) return blocked('가상 학적반영', '확정된 대상 모두에게 대장 번호를 부여한 뒤에만 가상 학적에 반영할 수 있습니다.', numbers);
+    const done = !!m.reflected;
+    return mk('독립 가상 명단의 학적반영',
+      note(done ? '독립 가상 예제에만 반영했습니다. 반영을 취소하면 두 출력 미리보기가 다시 잠깁니다.' : '반영 전후를 비교하세요. 현재 1학년 명렬, 성적, 학생부는 변경되지 않습니다.') +
+      table(['가상 ID', '가상 이름', '유형', '연습 번호', '반영 전', done ? '가상 반영 결과' : '가상 반영 예정'], selected(m).map(r => [...plainRow(r), e(numberLabel(m.numbers[r.id])), '미반영', pill(done ? m.reflected[r.id].status : `가상 ${kinds[r.kind]}`, done ? 'ok' : 'blue')])),
+      (done ? btn('가상 반영 취소', 'gp3UndoReflection', 'danger') + nav(certificate) + nav(ledger) : btn('가상 학적에 반영', 'gp3Apply', 'primary') + nav(numbers)));
+  }
+  const results = (m, kind = 'all') => selected(m).filter(r => kind === 'all' || r.kind === kind).sort((a, b) => m.reflected[a.id].number - m.reflected[b.id].number);
+  function outputView(m, id) {
+    const individual = id === certificate;
+    if (!m?.reflected) return blocked('실습 미리보기 잠김', '가상 학적반영을 완료하면 미리보기를 열 수 있습니다. 공식 증명서 발급·인쇄는 제공하지 않습니다.', reflection);
+    const rows = results(m);
+    const picker = individual
+      ? field('가상 대상', sel('gp3CardId', rows.map(r => o(r.id, `${r.name} (${r.id}) · ${kinds[r.kind]}`, rows[0].id)).join('')))
+      : field('대장 유형', sel('gp3LedgerKind', options({ all: '전체', ...Object.fromEntries(Object.entries(kinds).filter(([kind]) => rows.some(r => r.kind === kind))) }, 'all')));
+    return mk(individual ? '개인 결과 카드' : '가상 대장 목록',
+      note(`반영된 가상 대상 ${count(rows.length)} · 화면 미리보기만 제공하며 공식 문서, 관인, 발급·인쇄 기능은 없습니다.`) +
+      `<div class="filter">${picker}${btn(individual ? '가상 결과 카드 미리보기' : '가상 대장 미리보기', individual ? 'gp3PreviewCard' : 'gp3PreviewLedger', 'primary')}</div>`,
+      nav(individual ? ledger : certificate));
+  }
+  function preview(title, content) {
+    modal(title, `<style>@media print{.gp3-preview-body{display:none!important}.gp3-preview-print-guard{display:block!important}}</style>
+      <div class="gp3-preview-body" style="position:relative;isolation:isolate;overflow:hidden;border:2px dashed #99352b;padding:12px">
+        <div aria-hidden="true" style="position:absolute;inset:30% 0 auto;text-align:center;transform:rotate(-14deg);font-size:clamp(20px,5vw,42px);font-weight:800;color:#99352b;opacity:.19;pointer-events:none">실습용 · 효력 없음</div>
+        <p style="margin:0 0 8px;font-weight:800;color:#8b261b">실습용 워터마크 · 공식 증명서가 아닙니다</p>${note(sampleLabel)}${content}${note('가상 자료 · 증명 효력 없음 · 발급·인쇄 기능 없음')}
+      </div><p class="gp3-preview-print-guard" style="display:none">실습 미리보기는 인쇄할 수 없습니다.</p>`, false);
+  }
+  const presentations = [
+    [completion, '수료자 관리', '가상 회신을 읽고 수료 대상과 보류 사례를 분류합니다.', completionView],
+    [candidates, '졸업/수료대상자 관리', '독립 가상 사례의 검토 결과를 확인하고 이번 실습의 대상을 확정합니다.', candidatesView],
+    [numbers, '졸업/수료대장 번호 부여', '확정 대상에게 1~9999 범위의 중복 없는 가상 대장 번호를 부여합니다.', numbersView],
+    [reflection, '졸업/수료생 학적반영', '번호를 부여한 대상의 결과를 독립 가상 학적에만 반영하거나 취소합니다.', reflectionView],
+    [certificate, '졸업/수료장 출력', '반영된 가상 대상의 결과를 문서 효력이 없는 개인 카드로 미리 봅니다.', outputView],
+    [ledger, '졸업/수료대장 출력', '반영된 가상 대장을 번호순으로 미리 봅니다. 공식 문서 인쇄는 지원하지 않습니다.', outputView]
+  ];
+  for (const [id, label, info, display] of presentations) {
+    names[id] = label;
+    help[id] = ['안내', info];
+    screens[id] = () => { const m = data(); return progress(m) + display(m, id); };
+    registerExtra(id, '학적', '졸업/수료관리', label, { training: true, subjectFree: true });
+  }
+  Object.assign(actions, {
+    gp3Load: () => {
+      D(presentations.some(([id]) => id === view) && !data(), '이 탭에 이미 독립 가상 예제가 있습니다.');
+      save(t => { t.graduationPracticeV3 = { sample: fixture.map(r => ({ ...r })), reviews: {}, confirmed: null, numbers: null, reflected: null }; }, '독립 가상 예제 4명을 불러왔습니다.');
+    },
+    gp3SaveReviews: () => {
+      const m = loaded(completion);
+      D(!m.confirmed, '대상 확정을 먼저 취소하세요.');
+      const decisions = reviewRows(m).map(r => [r, val('gp3-review-' + r.id)]);
+      D(decisions.every(([, decision]) => Object.hasOwn(reviews, decision)), '두 가상 사례의 검토 결과를 모두 선택하세요.');
+      D(decisions.every(([r, decision]) => decision === r.outcome), '가상 회신과 검토 결과를 다시 대조하세요. 추가 자료 대기 건은 보류합니다.');
+      change(draft => { draft.reviews = Object.fromEntries(decisions.map(([r, decision]) => [r.id, decision])); }, '가상 수료 검토를 저장했습니다.');
+    },
+    gp3ConfirmCandidates: () => {
+      const m = loaded(candidates);
+      D(reviewsDone(m) && !m.confirmed, '수료 검토를 먼저 완료하고 확정 상태를 확인하세요.');
+      const picked = m.sample.filter(r => check('gp3-pick-' + r.id));
+      D(picked.length && picked.every(r => eligible(m, r)), '확정 가능한 가상 대상을 한 명 이상 선택하세요. 보류 건은 선택할 수 없습니다.');
+      change(draft => { draft.confirmed = picked.map(r => r.id); }, `가상 대상 ${count(picked.length)}을 확정했습니다.`);
+    },
+    gp3UndoCandidates: () => {
+      const m = loaded(candidates);
+      D(m.confirmed && !m.numbers, '번호 부여를 먼저 취소하세요.');
+      change(draft => { draft.confirmed = null; }, '대상 확정을 취소했습니다. 수료 검토는 그대로 남습니다.');
+    },
+    gp3AssignNumbers: () => {
+      const m = loaded(numbers);
+      D(m.confirmed && !m.numbers, '대상을 먼저 확정하세요. 이미 부여된 번호는 취소 후 변경할 수 있습니다.');
+      const entries = selected(m).map(r => [r.id, val('gp3-num-' + r.id)]);
+      D(entries.length && entries.every(([, value]) => /^[0-9]{1,4}$/.test(value) && Number(value) >= 1 && Number(value) <= maxNumber), `번호는 1~${maxNumber} 사이의 정수로 입력하세요.`);
+      const assigned = entries.map(([id, value]) => [id, Number(value)]);
+      D(new Set(assigned.map(([, number]) => number)).size === assigned.length, '졸업·수료 대상 전체에서 같은 대장 번호를 두 번 부여할 수 없습니다.');
+      change(draft => { draft.numbers = Object.fromEntries(assigned); }, '전체 대상에 가상 대장 번호를 부여했습니다.');
+    },
+    gp3UndoNumbers: () => {
+      const m = loaded(numbers);
+      D(m.numbers && !m.reflected, '가상 학적반영을 먼저 취소하세요.');
+      change(draft => { draft.numbers = null; }, '번호 부여를 취소했습니다. 대상 확정은 그대로 남습니다.');
+    },
+    gp3Apply: () => {
+      const m = loaded(reflection);
+      D(m.numbers && !m.reflected, '대장 번호 부여를 먼저 완료하세요. 이미 반영된 자료는 다시 반영할 수 없습니다.');
+      const entries = selected(m).map(r => [r.id, { status: `가상 ${kinds[r.kind]}`, number: m.numbers[r.id] }]);
+      D(entries.length && entries.every(([, item]) => Number.isInteger(item.number) && item.number >= 1 && item.number <= maxNumber) && new Set(entries.map(([, item]) => item.number)).size === entries.length, '빠진 번호나 중복 번호를 먼저 수정하세요.');
+      change(draft => { draft.reflected = Object.fromEntries(entries); }, '이 탭의 독립 가상 명단에만 학적을 반영했습니다.');
+    },
+    gp3UndoReflection: () => {
+      const m = loaded(reflection);
+      D(m.reflected, '취소할 가상 반영 결과가 없습니다.');
+      change(draft => { draft.reflected = null; }, '가상 반영을 취소했습니다. 번호는 그대로 남고 미리보기는 잠깁니다.');
+    },
+    gp3PreviewCard: () => {
+      const m = loaded(certificate);
+      D(m.reflected, '가상 학적반영을 먼저 완료하세요.');
+      const r = results(m).find(row => row.id === val('gp3CardId'));
+      D(r, '반영된 가상 대상을 선택하세요.');
+      const item = m.reflected[r.id];
+      preview('가상 개인 결과 카드 · 실습용', table(['가상 ID', '가상 이름', '반영 결과', '연습 번호'], [[e(r.id), e(r.name), e(item.status), e(numberLabel(item.number))]]));
+    },
+    gp3PreviewLedger: () => {
+      const m = loaded(ledger);
+      D(m.reflected, '가상 학적반영을 먼저 완료하세요.');
+      const kind = val('gp3LedgerKind');
+      D(kind === 'all' || Object.hasOwn(kinds, kind), '대장 유형을 선택하세요.');
+      const rows = results(m, kind);
+      D(rows.length, '선택한 유형의 가상 반영 결과가 없습니다.');
+      preview('가상 졸업/수료대장 · 실습용', table(['연습 번호', '가상 ID', '가상 이름', '반영 결과'], rows.map(r => [e(numberLabel(m.reflected[r.id].number)), e(r.id), e(r.name), e(m.reflected[r.id].status)])));
+    }
+  });
+})();
+
 /* Verified menu labels and order. No records or account identifiers. */
 const labMenuReference = {
   "성적": [
@@ -6082,11 +7233,11 @@ const labMenuReference = {
     '학적':{
       '출결관리':[['교과시간별출석부출력','courseAttendancePrint'],['출석부출력(담임용)','homeroomAttendancePrint'],['과목별출결관리','periodAttend'],['출결관리','attendance']],
       '전입관리':[['전입관리','ao2TransferIntake'],['전입자료관리','transfer'],['일괄전입생반배정및학적반영','ao2TransferBatch']],
-      '위탁·현장실습학생관리':[['위탁·현장실습학생관리','ao2Placement'],['자료관리','delegate']]
+      '위탁·현장실습학생관리':[['위탁·현장실습학생관리','ao2Placement'],['출결관리','labPlacementAttendance'],['자료관리','delegate']]
     },
     '학생부':{
       '학교생활기록부':[['학교생활기록부','recordBundle'],['학생부반영','school'],['학교생활기록부조회및출력','recordPrint'],['학생부 자료검증·마감','recordVerify']],
-      '정정대장관리':[['정정대장작성','recordCorrection'],['정정대장조회','correctionList'],['정정대장이력조회','correctionHistory'],['정정대장공개여부관리','correctionVisibility']]
+      '정정대장관리':[['정정대장작성','recordCorrection'],['정정대장조회','correctionList'],['편제일괄정정','rs3CurriculumBatch'],['능력단위일괄정정','rs3UnitBatch'],['이전년도성적자료반영','rs3PriorGrades'],['학교폭력조치사항삭제','rs3DisciplineRemoval'],['정정대장이력조회','correctionHistory'],['정정대장공개여부관리','correctionVisibility']]
     }
   };
   for(const id of ['estimated','estimatedClose','guidance'])trainingViews.add(id);
@@ -6116,6 +7267,428 @@ const labMenuReference = {
     catalogFilter:id=>{if(!['all','done','remaining'].includes(id))return;catalogFilter=id;showCatalog();},
     catalogOpen:id=>{if(!screens[id])return;if(!viewVisible(id))trainingMode=false;$('#modal')?.close();go(id);},
     catalogUnavailable:value=>{const [area,g,n]=JSON.parse(value);modal('아직 실습이 구현되지 않은 메뉴',`<p class="statusline">${e(area)} › ${e(g)} › ${e(n)}</p><p class="statusline">실제 나이스에서 메뉴 이름과 위치를 대조했습니다. 이 항목은 아직 가상 입력·승인 동작을 제공하지 않습니다.</p>${btn('대조표 열기','openReferenceCatalog')}`);}
+  });
+})();
+
+/* Public fictional data workspace. Bundle after the extensions, before initialView(). */
+(() => {
+  'use strict';
+  const id = 'labAdmin', label = '관리자 실습';
+  const domains = {
+    criteria: ['산출기준·평가 설정', '산출기준과 산출 결과, 분할점수, 교양 이수, 보장지도, 연결된 학생부 반영·정정 및 성적 결재 표시를 지웁니다. 평가 선행 설정과 영역별 입력 초안도 지웁니다. 이미 입력된 원점수·결시, 파일 등록, 출결, 세특 원문은 유지합니다.'],
+    grades: ['평가·성적', '시험·수행 원점수, 학생답·채점, 영역별 점수 및 마감 상태를 지웁니다. 연결된 산출대상·학생, 인정점·산출 결과·추정분할점수, 성적 결재, 보장지도 및 학생부 반영·정정을 초기화합니다. 기준명, 독립 설정, 교양 이수 및 출결은 유지합니다. 등록된 파일은 유지되며 다시 반영할 수 있습니다.'],
+    files: ['성적파일', '파일 등록과 OMR 출력 설정만 지웁니다. 성적에 이미 반영한 점수와 원본 파일에는 영향이 없습니다.'],
+    attendance: ['출결·교양 이수', '저장된 교시·위탁·공동·타교 수강 출결, 미인정결석 확인 기록과 학기 출결마감·결재 상태를 지웁니다. 연결된 교양 이수·학기말 성적 마감·결재, 보장지도와 학생부 반영·정정도 초기화합니다. 수강 배정, 과목 원점수·산출 결과, 세특 원문은 유지합니다.'],
+    curriculum: ['교육과정', '이 탭에 저장한 교육과정·시간표·일지, 수요조사·수강신청, 수강 편성 기록을 지웁니다. 메뉴에 기본 제공되는 연습 예시는 다시 나타날 수 있습니다. 성적·출결과 업무분장은 유지합니다.'],
+    life: ['학적·학생생활', '가상 학적·학생생활 활동, 전출입·진급·졸업·위탁, 타교 수강 편성 및 연결 출결, 자격증·NCS·가상 서비스 신청, 반 변경, 교과 독서와 관찰을 지웁니다. 기본 명렬표, 성적·학생부 반영, 전입·위탁 성적 자료는 유지합니다.'],
+    records: ['학생부·세특', '세특과 학생부 모의 반영, 정정대장·공개 표시, 학생부 검증·마감 및 별도 일괄정정 예제를 지웁니다. 현재 학기 성적산출·출결·학생생활은 유지합니다.'],
+    external: ['전입·위탁 성적', '전입생·위탁기관의 별도 실습 성적·세특과 모의 승인만 지웁니다. 학적 절차, 현재 학교의 성적산출 및 학생부는 유지합니다.'],
+    duties: ['업무분장·권한', '가상 업무분장과 모의 교무자료권한 변경을 지웁니다. 수강 편성은 유지합니다. 예시 권한은 기본 상태로 되돌아갑니다.'],
+    approvals: ['모의 결재', '아래 상태는 원 자료의 요약입니다. 변경하려면 관련 업무 화면을 열거나 해당 분야의 자료 지우기를 사용하세요.']
+  };
+  const assessments = Object.fromEntries(evals.map(a => [a.id, a.name]));
+  const courses = Object.fromEntries(subs().map(s => [s.id, s.name]));
+  const people = new Map(engine.students(grade).map(s => [s.id, `${s.room}반 ${s.name}`]));
+  const answerStates = { '-1': '입력 중', 0: '점수 입력', 1: '교과 마감', 2: '업무 마감 · 결재대기', 3: '모의 결재완료' };
+  const lifeStates = { draft: '임시저장', verified: '검증 완료', requested: '모의 승인요청', approved: '모의 승인', completed: '모의 전출처리 완료', submitted: '모의 승인요청', applied: '모의 반영' };
+  const surveyStates = { draft: '준비', surveyOpen: '수요조사 중', surveyClosed: '수요조사 마감', applyOpen: '수강신청 중', applyClosed: '수강신청 마감' };
+  const opsStates = { received: '접수', verified: '확인 완료', reflected: '모의 반영', draft: '임시저장', pending: '확인 대기', applied: '모의 반영', active: '진행 중', running: '진행 중', recorded: '결과 기록', complete: '완료', confirmed: '모의 확정', ended: '종료' };
+  const attendanceKinds = { present: '출석', excused: '인정결석', sick: '질병결석', unexcused: '미인정결석', other: '기타결석', late: '지각', early: '조퇴', partial: '결과' };
+  const basisKinds = { sem: '학기말', mid: '1차 정기시험', fin: '2차 정기시험' };
+  const correctionKinds = { note: '세부능력 및 특기사항', achievement: '성취도', raw: '원점수' };
+  const guestModes = { trust: ['타교 위탁 수강', 'gc3TrustClasses', 'gc3TrustAttendance'], joint: ['타교 공동교육과정', 'gc3JointClasses', 'gc3JointAttendance'] };
+  const guestTitles = { stars:'별빛 공방반', paper:'종이로봇 실습반', cloud:'구름 관찰반', moon:'달기지 탐구반', sound:'소리 실험반', map:'상상지도 제작반' };
+  const teacher = x => /^teacher[A-D]$/.test(x ?? '') ? `연습교원 ${x.at(-1)}` : x;
+  const list = x => Array.isArray(x) ? x : [];
+  const entries = x => Object.entries(x ?? {});
+  const values = x => Object.values(x ?? {});
+  const count = x => Object.keys(x ?? {}).length;
+  const itemCount = x => count(x).toLocaleString('ko');
+  const asText = x => (typeof x === 'number' || typeof x === 'string') ? String(x) : '';
+  const rowDate = x => /^\d{4}-\d{2}-\d{2}/.test(x ?? '') ? x.slice(0, 10) : '';
+  const course = x => courses[x] ?? courses[String(x).replace(/^g\d+-/, '')] ?? x ?? '';
+  const learner = x => people.get(x) ?? String(x ?? '가상 학생').replace(/^ao2-in-([a-e])$/, (_, k) => `전입연습학생 ${k.toUpperCase()}`);
+  const assessment = x => assessments[x] ?? x ?? '';
+  const stateOf = x => x?.published ? '모의 서비스 반영' : x?.approval ? '모의 결재완료' : x?.lock ? '마감 · 결재대기' : '';
+  const detailText = (x, len = 130) => {
+    const s = asText(x).trim().replace(/\s+/g, ' ');
+    return s.length > len ? s.slice(0, len - 1) + '…' : s;
+  };
+  const text = x => e(asText(x) || '미기록');
+  const line = x => `<p class="statusline">${e(x)}</p>`;
+  const pageSize = 25;
+  let domain = 'all', phase = '', query = '', page = 0, visible = [], pending = null, sequence = 0;
+
+  function collect(t) {
+    const data = Object.fromEntries(Object.keys(domains).map(key => [key, []]));
+    const add = (key, kind, title, scope, status, detail, date = '', target = '', facts = [], grid = null) => {
+      data[key].push({ key, kind, title, scope, status, detail, date: rowDate(date), target, facts, grid });
+    };
+    const approval = (kind, title, scope, status, date, target) => {
+      if (status) add('approvals', kind, title, scope, status, '', date, target);
+    };
+    for (const b of list(t.bases)) {
+      const group = basisKinds[b.kind] ?? '산출기준';
+      const used = entries(b.subjects).filter(([, v]) => count(v) > 0);
+      add('criteria', group, b.name, '', '등록', `설정 과목 ${used.length}개 · 소인수 처리 ${b.dot ? '석차등급 미산출' : '석차등급 산출'}`, '', 'basis', [],
+        ['과목별 설정', ['과목', '대상 평가', '산출 대상', '처리 단위', '분할점수'], used.map(([c, q]) => [course(c), list(q.items).map(a => assessment(a.id)).join(' · '), q.students ? `${q.students.length}명` : '', units[q.unit], list(q.thresholds).join(' / ')])]);
+      for (const [c, q] of used) if (q.result || q.points || q.lock) {
+        const status = q.lock ? '과목 마감' : q.result ? '산출 완료' : '인정점 산출';
+        add('grades', '과목 성적산출', b.name, course(c), status, `산출 ${itemCount(q.result?.rows)}명 · 인정점 ${itemCount(q.points)}건`, '', 'calc', [],
+          q.result ? ['산출 내역', ['가상 학생', '원점수', '성취도', '석차', '석차등급'], list(q.result.rows).map(r => [learner(r.id), r.raw, r.achievement, r.rank, r.grade])] : null);
+      }
+      for (const f of values(b.final)) approval('성적산출', b.name, group, stateOf(f), f.approval || f.published, 'close');
+    }
+    for (const c of new Set([...Object.keys(t.entries ?? {}), ...Object.keys(t.assess ?? {}), ...Object.keys(t.assessmentV2 ?? {})])) {
+      for (const a of new Set([...Object.keys(t.entries?.[c] ?? {}), ...Object.keys(t.assess?.[c] ?? {}), ...Object.keys(t.assessmentV2?.[c] ?? {})])) {
+        const inputs = t.entries?.[c]?.[a], setup = t.assessmentV2?.[c]?.[a], check = t.assess?.[c]?.[a];
+        const info = [`점수·결시 ${itemCount(inputs)}명`, `정답·배점 ${itemCount(setup?.items)}건`, `학생답 ${itemCount(setup?.responses)}명`, `채점 ${itemCount(setup?.preview)}명`];
+        add('grades', '고사·영역', assessment(a), course(c), answerStates[check] ?? '자료 저장', info.join(' · '), '', 'assessment', [],
+          ['저장 점수·결시', ['가상 학생', '점수', '결시명칭'], entries(inputs).map(([s, x]) => [learner(s), x?.score, x?.reason])]);
+        if (check >= 1) approval('고사·영역', assessment(a), course(c), answerStates[check], '', 'assessment');
+      }
+    }
+    for (const [c, rounds] of entries(t.answerSim)) for (const [a, x] of entries(rounds)) {
+      if (count(x)) add('grades', '시험 학생답·채점', assessment(a), course(c), x.marked ? '채점 완료' : '저장', `학생답 ${itemCount(x.responses ?? x.answers)}명 · 채점 ${itemCount(x.marked)}명`, '', 'examMarking');
+    }
+    for (const [c, x] of entries(t.areaEntrySim)) if (count(x)) add('grades', '수행평가 영역별 점수', course(c), '', '저장', `점수 저장 학생 ${itemCount(x.rows)}명`, '', 'performanceAreaScores');
+    for (const [c, x] of entries(t.estimate)) if (count(x)) add('grades', '추정분할점수', course(c), '', x.lock ? '과목 마감' : '산출 완료', list(x.points).join(' / '), '', 'estimated');
+    for (const x of values(t.estimateClose)) approval('추정분할점수', '학기별 마감', '', stateOf(x), x.approval, 'estimatedClose');
+    for (const [c, config] of entries(t.evalSim)) {
+      if (config.config) add('criteria', '반영비율·만점', course(c), '', '저장', list(config.config.items).map(a => `${assessment(a.id)} ${a.weight}%`).join(' · '), config.config.savedAt, 'evalConfig');
+      for (const r of list(config.observations)) add('life', '평가 관찰', r.activity, `${course(c)} · ${learner(r.studentId)}`, '저장', r.text, r.date, 'observation');
+    }
+    for (const [c, x] of entries(t.prepSim)) {
+      for (const r of list(x.standards)) add('criteria', '성취기준', r.code, course(c), '등록', r.text ?? r.description ?? r.content ?? '', '', 'achievementStandards');
+      for (const r of list(x.areas)) add('criteria', '수행평가영역', r.name, course(c), '등록', `만점 ${r.max}점`, '', 'performanceAreas');
+    }
+    for (const [k, x] of entries(t.scoreFilesSim)) {
+      const name = x.id ?? k, status = x.reflectedAt ? '성적 반영' : '미반영';
+      add('files', '성적파일 등록', name, `${course(x.course)} · ${assessment(x.assessmentId)}`, status, `${itemCount(x.rows)}명 · ${x.format ?? '형식 미기록'}`, x.registeredAt, 'gradeFiles', [['반영일', rowDate(x.reflectedAt)]],
+        ['등록된 자료', ['가상 학생', '점수', '결시명칭'], entries(x.rows).map(([s, v]) => [learner(s), v?.score, v?.reason])]);
+    }
+    if (t.omrReaderSim) add('files', 'OMR 출력 설정', course(t.omrReaderSim.course), assessment(t.omrReaderSim.assessmentId), '저장', '', t.omrReaderSim.savedAt, 'omrReader');
+    for (const g of values(t.recordsSim)) {
+      for (const s of values(g.sessions)) {
+        const savedRows = entries(s.values), present = savedRows.filter(([, k]) => k === 'present').length;
+        add('attendance', '교시 출결', course(s.cid), `${s.room}반 · ${s.period}교시`, '저장', `출석 ${present}명 · 기타 상태 ${savedRows.length - present}명`, s.date, 'periodAttend', [],
+          ['저장한 학생별 출결', ['가상 학생', '상태'], savedRows.map(([sid, k]) => [learner(sid), attendanceKinds[k] ?? k])]);
+      }
+      for (const r of values(g.corrections)) {
+        const title = correctionKinds[r.item] ?? '정정 항목', scope = `${learner(r.sid)} · ${course(r.cid)}`;
+        add('records', '학생부 정정', title, scope, lifeStates[r.phase] ?? '저장', `연습-${r.id}${t.academicRecordOps?.corrVisible?.[r.id] ? ' · 모의 공개' : ''}`, r.updated, 'recordCorrection', [['정정 전', r.before], ['정정 후', r.after], ['사유', r.reason]]);
+        if (['submitted', 'approved', 'applied'].includes(r.phase)) approval('학생부 정정', title, scope, lifeStates[r.phase], r.updated, 'recordCorrection');
+      }
+    }
+    for (const [g, x] of entries(t.attendance)) {
+      for (const [key, on] of entries(x.rooms)) if (on) {
+        const [, crs, roomCode] = /^g\d+-(.+)-r(\d+)$/.exec(key) ?? [];
+        add('attendance', '학기 출결', course(crs ?? key), roomCode ? `${roomCode}반` : '', '강의실 마감', '', '', 'attendance');
+      }
+      for (const [r, on] of entries(x.libRooms)) if (on) add('attendance', '학기 출결', '진로와 직업', `${r}반`, '강의실 마감', '', '', 'attendance');
+      if (stateOf(x)) add('attendance', '학기 출결', '학년 전체 출결', `${g.slice(1)}학년`, stateOf(x), '', x.approval, 'attendance');
+      approval('출결', '학년 전체 출결', `${g.slice(1)}학년`, stateOf(x), x.approval, 'attendance');
+    }
+    for (const [s, x] of entries(t.academicRecordOps?.follow)) add('attendance', '미인정결석 확인', learner(s), '', '저장', x, '', 'missingAttendance');
+    for (const [key, [kind, target]] of entries({ placements: ['위탁·현장실습 출결', 'labPlacementAttendance'], joints: ['공동교육과정 출결', 'labJointAttendance'] })) {
+      for (const [rid, byDate] of entries(t.partnerAttendanceV3?.[key])) {
+        const r = list(t.academicOpsV2?.[key]).find(x => x.id === rid);
+        for (const x of values(byDate)) add('attendance', kind, r ? learner(r.person) : rid, '', attendanceKinds[x.status] ?? '저장', x.memo, x.day, target);
+      }
+    }
+    for (const [g, byRoom] of entries(t.liberal)) for (const [r, x] of entries(byRoom)) if (count(x)) {
+      add('attendance', '교양 이수', '진로와 직업', `${g.slice(1)}학년 ${r}반`, '저장', `이수·제외 ${itemCount(x)}명`, '', 'liberal');
+    }
+    for (const [g, x] of entries(t.guidance)) {
+      for (const [k, v] of entries(x)) if (v && typeof v === 'object' && v.ids) add('grades', '최소성취수준 보장지도', course(k), '', v.lock ? '과목 마감' : v.credited ? '학점 모의 반영' : '대상 저장', `대상 ${itemCount(v.ids)}명 · 추가학습 ${v.hours ?? 0}시간`, v.credited, 'guidance');
+      approval('보장지도', '학년 전체 마감', `${g.slice(1)}학년`, stateOf(x), x.approval, 'guidance');
+    }
+    const curricular = {
+      plans: '편제·학점', openings: '과목 개설', classTeachers: '교과 담당', homerooms: '학급 담임', events: '학사일정',
+      weeks: '기초시간표', changes: '시간표 변경', exams: '시험 시간표', moves: '시간표 이동', history: '시간표 변경 이력', diaries: '학교일지'
+    };
+    for (const [k, kind] of entries(curricular)) for (const x of list(t.curriculumV2?.[k])) {
+      const scope = [x.course && course(x.course), x.room && `${x.room}반`, x.teacher && teacher(x.teacher), x.period && `${x.period}교시`].filter(Boolean).join(' · ');
+      add('curriculum', kind, x.title ?? (x.course && course(x.course)) ?? kind, scope, '저장', x.memo ?? x.body ?? (x.credits != null ? `${x.credits}학점 · ${x.hours}시수` : ''), x.date ?? x.start);
+    }
+    if (t.curriculumV2?.published) add('curriculum', '전체시간표', '전체시간표 반영본', '', '모의 반영', `시간표 ${itemCount(t.curriculumV2.published)}교시`);
+    for (const [c, credit] of entries(t.curriculumIntake?.plans)) add('curriculum', '입학생 교육과정', course(c), '', t.curriculumIntake.verified ? '검증 완료' : '등록', `${credit}학점`, '', 'curIntakeRegister');
+    for (const x of list(t.curriculumIntake?.surveys)) add('curriculum', '수요조사·수강신청', x.title, list(x.courses).map(course).join(' · '), surveyStates[x.phase] ?? '저장', `교원 응답 ${itemCount(x.teacher)}건 · 학생 신청 ${itemCount(x.application)}건`, '', 'curDemandSurvey');
+    for (const [c, x] of entries(t.adminSim?.enrollment?.bySubject)) if (x.saved || x.checked || list(x.draft).length) add('curriculum', '수강 편성', course(c), '', x.checked ? '검증 완료' : x.saved ? '편성 저장' : '작업 중', `저장 ${itemCount(x.saved)}명 · 작업 ${itemCount(x.draft)}명`, '', 'enrollment');
+    const flows = { basic: ['기본 학적', 'studentBasics'], out: ['전출 자료', 'transferOut'], creative: ['창의적 체험활동', 'creativeActivity'], award: ['수상경력', 'studentAwards'], reading: ['독서활동', 'studentReading'], behavior: ['행동특성', 'studentBehavior'] };
+    for (const g of values(t.studentLifeV2)) for (const [f, rows] of entries(g.records)) for (const x of list(rows)) {
+      const [kind, defaultView] = flows[f] ?? ['학생생활', ''];
+      const v = x.values ?? {}, title = v.activity ?? v.award ?? v.book ?? v.context ?? kind;
+      const target = f === 'creative' ? ({ club: 'creativeClub', volunteer: 'creativeVolunteer', career: 'creativeCareer' }[v.kind] ?? defaultView) : defaultView;
+      add('life', kind, title || kind, learner(x.sid), lifeStates[x.phase] ?? '저장', v.hours != null ? `${v.hours}시간` : (v.basis ?? v.author ?? ''), v.day, target);
+      if (['requested', 'approved', 'completed'].includes(x.phase)) approval(kind, title || kind, learner(x.sid), lifeStates[x.phase], x.updated, target);
+    }
+    const ops = { transfers: ['전입 접수·배정', 'ao2TransferIntake'], interruptions: ['학업중단', 'ao2Interruption'], placements: ['위탁·현장실습', 'ao2Placement'], joints: ['공동교육과정', 'ao2JointCourse'] };
+    for (const [k, [kind, target]] of entries(ops)) for (const x of list(t.academicOpsV2?.[k])) add('life', kind, learner(x.person), x.room ? `${x.room}반` : '', opsStates[x.state] ?? '저장', '', x.effective ?? x.start, target);
+    const promotion = t.academicOpsV2?.promotion;
+    if (promotion?.ids) add('life', '진급 편성', '차기 학급 편성안', '', promotion.confirmed ? '모의 확정' : promotion.checked ? '검증 완료' : '작업 중', `대상 ${itemCount(promotion.ids)}명 · 배정 ${itemCount(promotion.rooms)}명`, '', 'ao2PromotionManage');
+    for (const x of list(t.rosterLabV2?.history)) add('life', '반 변경', learner(x.sid), '', x.canceled ? '취소' : '모의 반영', '', x.day);
+    for (const [c, rows] of entries(t.courseReading)) for (const x of list(rows)) add('life', '교과 독서', x.title, `${course(c)} · ${learner(x.student)}`, '등록', x.author, x.day ?? x.date, 'courseReading');
+    for (const [key, [kind, classView, attView]] of entries(guestModes)) for (const x of list(t.guestCoursesV3?.[key]?.classes)) {
+      const title = guestTitles[x.template] ?? '가상 수강반';
+      add('life', kind, title, '타교 가상 수강반', '등록', `운영 종료 ${rowDate(x.end)} · 수강 배정 ${itemCount(x.learners)}명`, x.start, classView);
+      for (const r of list(x.marks)) add('attendance', `${kind} 출결`, title, `가상 수강생 ${String(r.learner ?? '').toUpperCase()}`, attendanceKinds[r.status] ?? '저장', '', r.day, attView);
+    }
+    const graduation = t.graduationPracticeV3;
+    if (graduation) {
+      const status = graduation.reflected ? '모의 학적반영' : graduation.numbers ? '번호 등록' : graduation.confirmed ? '대상 확정' : count(graduation.reviews) ? '수료 검토' : '예시 준비';
+      add('life', '졸업·수료', '독립 가상 졸업·수료 예제', '2099학년도 3학년 2학기', status, `예제 ${itemCount(graduation.sample)}명 · 대상 확정 ${itemCount(graduation.confirmed)}명`, '', 'gp3Completion');
+    }
+    const schoolOps = {
+      admissions: ['추가입학·입력누락', 'so3AdmissionData'], codes: ['자격증 코드', 'so3QualificationCodes'], qualifications: ['자격증 등록', 'so3Qualifications'],
+      ncs: ['국가직무능력표준', 'so3NcsManage'], career: ['진로정보 요청', 'so3CareerRequests'], parent: ['학부모서비스 신청', 'so3ParentApprovals']
+    };
+    for (const [key, [kind, target]] of entries(schoolOps)) for (const [rid, x] of entries(t.schoolOpsV3?.[key])) {
+      const title = key === 'codes' ? rid : learner(x.student);
+      const status = ({ registered:'등록 · 입력 대기', draft:'자료 작성', applied:'모의 반영', complete:'이수', incomplete:'미이수', pending:'검토 대기', reviewed:'확인 완료', approved:'모의 승인', denied:'모의 반려' })[x.state] ?? (key === 'codes' ? x.active ? '사용 중' : '사용 중지' : '등록');
+      const detail = x.code ?? (x.hours != null ? `${x.hours}시간` : '');
+      add('life', kind, title, '', status, detail, x.date, target);
+      if (key === 'career' || key === 'parent') approval(kind, title, '', status, '', target);
+    }
+    for (const group of values(t.recordStepsV3)) for (const [target, x] of entries(group)) {
+      const kind = names[target] ?? '별도 학생부 정정';
+      if (!list(x.cases).length && list(x.source).length) add('records', kind, '불러온 가상 원본', '', '예시 준비', `${itemCount(x.source)}건`, '', target);
+      for (const r of list(x.cases)) {
+        const status = lifeStates[r.phase] ?? (r.phase === 'cancelled' || r.phase === 'canceled' ? '모의 취소' : '저장');
+        add('records', kind, `연습-${r.id}`, '', status, `대상 ${itemCount(r.changes)}건`, r.at, target);
+        if (['submitted', 'approved', 'applied'].includes(r.phase)) approval(kind, `연습-${r.id}`, '', status, r.at, target);
+      }
+    }
+    for (const [c, group] of entries(t.notes)) for (const [s, x] of entries(group)) if (x) add('records', '세특', learner(s), course(c), '저장', x, '', 'notes');
+    for (const [c, group] of entries(t.school)) for (const [s, x] of entries(group)) add('records', '교과학습발달상황', learner(s), course(c), '모의 반영', `원점수 ${x.raw ?? '미기록'} · 성취도 ${x.achievement ?? '미기록'} · 보장지도 ${x.guidance ?? '미기록'}`, x.at, 'school');
+    const recordPhase = t.academicRecordOps?.recordPhase;
+    if (recordPhase) add('records', '학생부 자료검증·마감', '학년 학생부', '', recordPhase, '', '', 'recordVerify');
+    approval('학생부', '자료검증·마감', '', recordPhase, '', 'recordVerify');
+    for (const [key, kind, target] of [['transfer', '전입생 성적', 'transfer'], ['delegate', '위탁·현장실습학생 자료', 'delegate']]) {
+      for (const [c, group] of entries(t[key])) for (const [k, x] of entries(group)) {
+        add('external', kind, k === 'note' ? '세특' : basisKinds[k] ?? assessment(k), course(c), x.approved ? '모의 승인' : '저장', x.note ?? (x.absent || (x.score != null ? `${x.score}점${x.credit ? ` · ${x.credit}학점` : ''}` : '')), x.approved, target);
+        if (x.approved) approval(kind, '학기말', course(c), '모의 승인', x.approved, target);
+      }
+    }
+    for (const x of list(t.adminSim?.duty?.rows)) {
+      const role = ({ division: '업무분장', home: '학급담임', course: '교과담임', planning: '교무기획' })[x.role] ?? '가상 분장';
+      const status = ({ draft:'임시저장', pending:'모의 승인대기', approved:'모의 승인' })[x.status] ?? '저장';
+      add('duties', '업무분장', role, teacher(x.person), status, x.note, '', 'duty');
+      if (x.status !== 'draft') approval('교무자료권한', role, teacher(x.person), status, '', 'dataApproval');
+    }
+    for (const [sample, k] of entries(t.adminSim?.approval?.overrides)) {
+      const status = k === 'approved' ? '모의 승인' : '승인대기';
+      add('duties', '권한 예시 변경', sample, '', status, '', '', 'dataApproval');
+      approval('교무자료권한', sample, '가상 권한 예시', status, '', 'dataApproval');
+    }
+    return data;
+  }
+
+  const resetBuckets = (t, ...keys) => {
+    const blank = blankTerm();
+    for (const k of keys) {
+      if (Object.hasOwn(blank, k)) t[k] = blank[k];
+      else delete t[k];
+    }
+  };
+  function resetInbox(t, keys) {
+    for (const key of keys) if (t.inboxSim?.read) delete t.inboxSim.read[key];
+  }
+  function resetSchoolProjection(t, gradeKeys = null) {
+    const affected = g => !gradeKeys || gradeKeys.has(g);
+    if (!gradeKeys) resetBuckets(t, 'school');
+    else for (const k of Object.keys(t.school ?? {})) if (affected(k.split('-')[0])) delete t.school[k];
+    for (const [g, bucket] of entries(t.recordsSim)) {
+      if (!affected(g) || !bucket.corrections) continue;
+      for (const x of values(bucket.corrections)) if (x.from === 'reflected' && t.academicRecordOps?.corrVisible) delete t.academicRecordOps.corrVisible[x.id];
+      bucket.corrections = values(bucket.corrections).filter(x => x.from !== 'reflected');
+    }
+    if (affected(`g${grade}`) && t.academicRecordOps) delete t.academicRecordOps.recordPhase;
+  }
+  function removeEvalRows(t, key) {
+    for (const [scope, x] of entries(t.evalSim)) {
+      delete x[key];
+      if (!count(x)) delete t.evalSim[scope];
+    }
+  }
+  const cleaners = {
+    criteria: t => {
+      resetInbox(t, list(t.bases).map(b => `basis-${b.id}`));
+      resetSchoolProjection(t);
+      resetBuckets(t, 'bases', 'estimate', 'estimateClose', 'liberal', 'guidance', 'prepSim', 'areaEntrySim');
+      removeEvalRows(t, 'config');
+    },
+    grades: t => {
+      resetInbox(t, list(t.bases).map(b => `basis-${b.id}`));
+      resetSchoolProjection(t);
+      resetBuckets(t, 'entries', 'assess', 'assessmentV2', 'answerSim', 'areaEntrySim', 'estimate', 'estimateClose', 'guidance');
+      for (const b of list(t.bases)) {
+        b.final = {};
+        for (const q of values(b.subjects)) {
+          for (const k of ['items', 'students', 'points', 'result', 'lock']) delete q[k];
+          if (q.cutSource === 'estimated') { delete q.thresholds; delete q.cutSource; }
+        }
+      }
+      for (const file of values(t.scoreFilesSim)) if (file.reflectedAt) file.reflectedAt = '';
+    },
+    files: t => resetBuckets(t, 'scoreFilesSim', 'omrReaderSim'),
+    attendance: t => {
+      const active = new Set([...Object.keys(t.liberal ?? {}), ...entries(t.attendance).filter(([, x]) => stateOf(x) || values(x.rooms).some(Boolean) || values(x.libRooms).some(Boolean)).map(([k]) => k)]);
+      const clearedBasis = new Set();
+      for (const g of active) if (t.guidance) delete t.guidance[g];
+      const affectedSchool = new Set();
+      for (const b of list(t.bases).filter(b => b.kind === 'sem')) for (const [g, f] of entries(b.final)) {
+        if (!active.has(g) || !stateOf(f)) continue;
+        if (f.lock) for (const [k, q] of entries(b.subjects)) if (k.startsWith(`${g}-`)) delete q.lock;
+        delete b.final[g];
+        clearedBasis.add(b);
+        affectedSchool.add(g);
+      }
+      if (affectedSchool.size) resetSchoolProjection(t, affectedSchool);
+      resetInbox(t, ['attendance', ...[...clearedBasis].filter(b => !values(b.final).some(stateOf)).map(b => `basis-${b.id}`)]);
+      resetBuckets(t, 'attendance', 'liberal', 'partnerAttendanceV3');
+      for (const group of values(t.guestCoursesV3)) for (const x of list(group.classes)) x.marks = [];
+      for (const x of values(t.recordsSim)) for (const k of ['sessions', 'statsFilter']) delete x[k];
+      if (t.academicRecordOps) delete t.academicRecordOps.follow;
+    },
+    curriculum: t => {
+      resetBuckets(t, 'curriculumV2', 'curriculumIntake');
+      if (t.adminSim) delete t.adminSim.enrollment;
+    },
+    life: t => {
+      resetBuckets(t, 'studentLifeV2', 'academicOpsV2', 'partnerAttendanceV3', 'rosterLabV2', 'courseReading', 'courseReadSequence', 'schoolOpsV3', 'guestCoursesV3', 'graduationPracticeV3');
+      removeEvalRows(t, 'observations');
+    },
+    records: t => {
+      resetBuckets(t, 'notes', 'school', 'recordStepsV3');
+      for (const x of values(t.recordsSim)) for (const k of ['corrections', 'correctionFilter', 'correctionContext']) delete x[k];
+      if (t.academicRecordOps) for (const k of ['recordPhase', 'corrVisible']) delete t.academicRecordOps[k];
+    },
+    external: t => resetBuckets(t, 'transfer', 'delegate'),
+    duties: t => { if (t.adminSim) { delete t.adminSim.duty; delete t.adminSim.approval; } }
+  };
+
+  const domainName = key => key === 'all' ? '전체 자료' : domains[key][0];
+  const domainRows = (data, key) => key === 'all' ? Object.entries(data).filter(([k]) => k !== 'approvals').flatMap(([, rows]) => rows) : data[key];
+  const phasesOf = rows => [...new Set(rows.map(x => x.status).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const normalize = s => asText(s).normalize('NFKC').replace(/\s/g, '').toLocaleLowerCase('ko');
+  const matches = (rows, key, q) => rows.filter(x => (!key || x.status === key) && (!q || [domainName(x.key), x.kind, x.title, x.scope, x.status, x.detail, x.date].some(s => normalize(s).includes(q))));
+  const gotoSource = x => x.target && Object.hasOwn(screens, x.target) && viewVisible(x.target) ? btn('관련 업무 열기', 'menuExact', '', false, x.target) : '';
+  const statusPill = s => pill(s || '미기록', /모의 (승인|결재완료|반영)|검증 완료/.test(s) && !/대기|요청/.test(s) ? 'ok' : /대기|요청/.test(s) ? 'warn' : '');
+  const scopeButton = (key, n) => btn(`${domainName(key)} ${n.toLocaleString('ko')}건`, 'labAdminDomain', key === domain ? 'primary' : '', false, key)
+    .replace('type="button"', `type="button" aria-pressed="${key === domain}"`);
+  const checkedView = () => D(view === id, '관리자 실습 화면에서 다시 실행하세요.');
+
+  function adminScreen() {
+    const data = collect(T()), all = domainRows(data, 'all'), rows = domainRows(data, domain), phases = phasesOf(rows);
+    if (phase && !phases.includes(phase)) phase = '';
+    const found = matches(rows, phase, normalize(query)).sort((a, b) => b.date.localeCompare(a.date));
+    const maxPage = Math.max(0, Math.ceil(found.length / pageSize) - 1);
+    page = Math.max(0, Math.min(page, maxPage));
+    visible = found.slice(page * pageSize, (page + 1) * pageSize);
+    const scope = '<p class="hint"><strong>공개 가상 실습 · 로그인이나 관리자 권한 확인 없음</strong><br>이 페이지의 자료는 지금 열린 탭에만 있습니다. 새로고침하거나 탭을 닫으면 입력이 초기화됩니다. 실제 학생·교원 정보를 입력하지 마세요.</p>';
+    const summary = mk('현재 탭의 실습 자료', line(`${grade}학년 ${term}학기 · 각 버튼의 숫자는 분야별 목록 행 수입니다. 모의 결재는 같은 자료에서 가져온 별도 집계이므로 전체 자료 수에 포함하지 않습니다.`)
+      + `<div class="filter" role="group" aria-label="자료 분야">${scopeButton('all', all.length)}${Object.keys(domains).map(k => scopeButton(k, data[k].length)).join('')}</div>`
+      + line('아직 저장하지 않았거나 화면에만 표시된 기본 예시는 집계하지 않습니다. 교육과정의 저장본에 기본 항목이 포함된 경우 함께 표시합니다.'));
+    const filters = `<div class="filter" role="group" aria-label="자료 검색 조건">${field('처리 상태', sel('lab-admin-phase', o('', '전체 상태', phase) + phases.map(s => o(s, s, phase)).join('')))}${field('검색어', input('lab-admin-query', query, 'type="search" maxlength="80" autocomplete="off" placeholder="자료명, 대상, 과목 등"'), 'grow')}${btn('조회', 'labAdminFilter', 'primary')}${btn('검색 조건 초기화', 'labAdminFilterReset')}</div>`;
+    const shown = `<p class="statusline" role="status">${e(domainName(domain))}: 전체 ${rows.length.toLocaleString('ko')}건 · 조회 ${found.length.toLocaleString('ko')}건${found.length ? ` · ${page + 1}/${maxPage + 1}쪽` : ''}</p>`;
+    const listing = table(['분야·구분', '자료명 · 대상', '상태', '요약', '일자', '보기'], visible.map((x, i) => [
+      `${e(domain === 'all' ? `${domainName(x.key)} · ` : '')}${e(x.kind)}`, `<strong>${text(detailText(x.title, 80))}</strong>${x.scope ? `<br>${e(detailText(x.scope, 75))}` : ''}`,
+      statusPill(x.status), e(detailText(x.detail)), x.date ? e(x.date) : '', btn('상세', 'labAdminDetail', 'link', false, i)
+    ]), rows.length ? '검색 조건과 일치하는 자료가 없습니다.' : '이 분야에 저장된 실습 자료가 없습니다.');
+    const paging = maxPage ? `<div class="filter" aria-label="자료 목록 페이지">${btn('이전 쪽', 'labAdminPage', '', page === 0, '-1')}${btn('다음 쪽', 'labAdminPage', '', page === maxPage, '1')}</div>` : '';
+    const clearing = Object.hasOwn(cleaners, domain) ? line('지우기는 조회 결과만이 아니라 이 분야 전체에 적용됩니다. 연결 자료의 범위는 확인창에서 확인할 수 있습니다.') + `<div class="filter" aria-label="자료 지우기">${btn(`${domainName(domain)} 자료 지우기`, 'labAdminClearPrompt', 'danger', !rows.length, domain)}</div>`
+      : domain === 'approvals' ? line(domains.approvals[1]) : line('특정 자료를 지우려면 위에서 분야를 선택하세요.');
+    const menuCount = Object.keys(screens).filter(k => k !== 'home' && Object.hasOwn(names, k)).length;
+    const tools = mk('실습 메뉴 및 전체 초기화', line(`구현된 실습 화면 ${menuCount.toLocaleString('ko')}개 · 위의 가상 자료 수와 별도입니다.`)
+      + line('전체 초기화는 현재 탭의 모든 입력과 작업 상태를 되돌립니다. 다른 탭에는 영향을 주지 않습니다.'),
+      btn('실습 메뉴 목록', 'practiceCoverage') + btn('현재 탭 전체 초기화', 'labAdminResetPrompt', 'danger'));
+    return scope + summary + mk('자료 목록', filters + shown + listing + paging + clearing) + tools;
+  }
+
+  function openConfirm(kind, key, title, body) {
+    const value = String(++sequence);
+    const action = kind === 'reset' ? 'labAdminResetConfirm' : 'labAdminClearConfirm';
+    pending = { kind, key, value, snapshot: kind === 'clear' ? T() : null };
+    modal(title, body + `<div class="toolbar">${btn(kind === 'reset' ? '전체 초기화 확인' : '자료 지우기 확인', action, 'danger', false, value)}</div>`);
+    $('#modal .modal-footer button:not([data-do])')?.focus({ preventScroll: true });
+  }
+  function takeConfirm(kind, value) {
+    checkedView();
+    const action = kind === 'reset' ? 'labAdminResetConfirm' : 'labAdminClearConfirm';
+    const d = $('#modal'), request = pending;
+    D(d?.open && request?.kind === kind && request.value === value && d.querySelector(`[data-do="${action}"]`)?.dataset.value === value, '확인창을 열어 삭제 범위를 다시 확인하세요.');
+    if (kind === 'clear') D(request.snapshot === T() && request.key === domain, '자료가 바뀌었습니다. 삭제 범위를 다시 확인하세요.');
+    pending = null;
+    d.close();
+    return request.key;
+  }
+  const redraw = focus => { render(); if (focus) $(focus)?.focus?.({ preventScroll: true }); };
+
+  names[id] = label;
+  help[id] = ['안내', '공개 가상 실습의 현재 탭 자료를 분야별로 조회하고, 삭제 범위를 확인한 후 지울 수 있습니다. 실제 관리자 권한과는 관계없습니다.'];
+  screens[id] = adminScreen;
+  registerExtra('labAdmin', '실습관리', '관리자 실습', '관리자 실습', { training: true, subjectFree: true });
+  Object.assign(actions, {
+    labAdminDomain: key => {
+      checkedView();
+      D(key === 'all' || Object.hasOwn(domains, key), '조회 분야를 다시 선택하세요.');
+      domain = key; phase = ''; query = ''; page = 0; pending = null;
+      redraw(`[data-do="labAdminDomain"][data-value="${key}"]`);
+    },
+    labAdminFilter: () => {
+      checkedView();
+      const next = val('lab-admin-phase');
+      D(!next || phasesOf(domainRows(collect(T()), domain)).includes(next), '처리 상태를 다시 선택하세요.');
+      phase = next; query = val('lab-admin-query').trim().slice(0, 80); page = 0;
+      redraw('#lab-admin-query');
+    },
+    labAdminFilterReset: () => {
+      checkedView();
+      phase = ''; query = ''; page = 0; redraw('#lab-admin-query');
+    },
+    labAdminPage: step => {
+      checkedView();
+      D(step === '1' || step === '-1', '이동할 쪽을 다시 선택하세요.');
+      page += Number(step); redraw('[data-do="labAdminDetail"]');
+    },
+    labAdminDetail: key => {
+      checkedView();
+      const x = /^\d+$/.test(key ?? '') ? visible[Number(key)] : null;
+      D(x, '조회 목록에서 상세를 다시 선택하세요.');
+      pending = null;
+      const facts = [['분야', domainName(x.key)], ['자료 구분', x.kind], ['자료명', x.title], ['대상', x.scope], ['처리 상태', x.status], ['일자', x.date], ['내용', x.detail], ...x.facts].filter(([, v]) => asText(v));
+      const extra = x.grid?.[2]?.length ? `<h3>${e(x.grid[0])}</h3>` + table(x.grid[1].map(e), x.grid[2].map(r => r.map(text))) : '';
+      modal('가상 자료 상세', table(['항목', '내용'], facts.map(([k, v]) => [e(k), `<span style="white-space:pre-wrap;overflow-wrap:anywhere">${text(v)}</span>`])) + extra + `<div class="toolbar-footer">${gotoSource(x)}</div>`);
+    },
+    labAdminClearPrompt: key => {
+      checkedView();
+      D(key === domain && Object.hasOwn(cleaners, key), '지울 자료 분야를 다시 선택하세요.');
+      const n = collect(T())[key].length;
+      D(n, '이 분야에 지울 실습 자료가 없습니다.');
+      openConfirm('clear', key, `${domainName(key)} 자료를 지울까요?`,
+        line(`현재 탭의 해당 분야 ${n.toLocaleString('ko')}건 전체에 적용됩니다. 검색 조건은 삭제 범위에 영향을 주지 않습니다.`) + line(domains[key][1]) + line('지운 자료는 되돌릴 수 없습니다. 유지하려면 닫기를 누르세요.'));
+    },
+    labAdminClearConfirm: value => {
+      const key = takeConfirm('clear', value);
+      D(Object.hasOwn(cleaners, key), '지울 자료 분야를 다시 선택하세요.');
+      phase = ''; query = ''; page = 0;
+      return save(cleaners[key], `${domainName(key)} 실습 자료를 현재 탭에서 지웠습니다.`);
+    },
+    labAdminResetPrompt: () => {
+      checkedView();
+      openConfirm('reset', 'all', '이 탭의 실습을 처음부터 시작할까요?',
+        line('현재 탭의 실습 자료와 작성 중인 입력, 화면 선택을 모두 지우고 초기 화면을 다시 엽니다. 다른 탭의 실습은 그대로입니다.') + line('이 작업은 되돌릴 수 없습니다.'));
+    },
+    labAdminResetConfirm: value => {
+      takeConfirm('reset', value);
+      actions.resetConfirm();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (view !== id || event.target?.id !== 'lab-admin-query' || event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    actions.labAdminFilter();
   });
 })();
 
