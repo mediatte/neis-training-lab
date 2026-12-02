@@ -1301,18 +1301,20 @@ let roleMenu='',workArea='성적', treeOpen=new Set(), treeHidden=false, railHid
 const tabId=id=>preSteps.includes(id)?'basis':calcSteps.includes(id)?'absence':id;
 const tabName=id=>id==='home'?'초기화면':id==='basis'?'성적산출선행작업관리':id==='absence'?'성적산출관리':names[id];
 let tabViews={};
-const viewArea=id=>['attendance','transfer','delegate'].includes(id)?'학적':id==='school'?'학생부':'성적';
+const extraScreens=new Map();
+function registerExtra(id,area,group,label,{training=false,subjectFree=false}={}){extraScreens.set(id,{area,group,subjectFree});const tree=navTrees[area]??=[];let branch=tree.find(([name])=>name===group);if(!branch){branch=[group];tree.push(branch);}if(!branch.some(([,key])=>key===id))branch.push([label,id]);paths[id]=area+' › '+group;if(training)trainingViews.add(id);}
+const viewArea=id=>extraScreens.get(id)?.area??(['attendance','transfer','delegate'].includes(id)?'학적':id==='school'?'학생부':'성적');
 const menuNavigate=(id,remember=false)=>go(remember?(tabViews[tabId(id)]??id):id);
 function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 실습 시스템</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span>가상고등학교(연수용)</span></div><div class="neis-top-actions">${trainingMode?'<span class="neis-training-mode">12/02 연수</span>':''}${trainingSwitch()}<span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">실습 전용 · 1학년 2학기</span><button data-do="resetPractice" title="현재 탭의 작업을 비우고 처음부터 시작합니다.">${ico('clock')} 처음부터</button><label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect"><option>가상고등학교</option>${['교과담임','학급담임',planningRole].map(n=>o(n,n,roleMenu)).join('')}</select></label><button data-do="manual">${ico('doc')} 튜토리얼</button><span class="neis-practice">저장 없이 실습</span></div></div>${neisRoleMenu()}</header>`;}
 function neisTree(){return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴">${trainingMode?'<div class="neis-training-tree"><strong>12/02 연수 메뉴</strong><button type="button" data-do="trainingGuide">연수 경로 안내</button></div>':''}<nav>${navTrees[workArea].map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id))]).filter(([title,...items])=>!trainingMode||items.length>0&&title!=='분할점수').map(([title,...items])=>{const activeGroup=preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null;const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}</summary>${items.length?items.map(([label,id])=>`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`).join(''):'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
-function neisRail(){return `<aside class="neis-rail" aria-label="바로 가기">${iconBtn('초기화면','nav','user','home')}${iconBtn('화면 메뉴','treeToggle','list','','current')}${iconBtn('실습 업무 진행 현황','progress','bell')}${iconBtn('메뉴 검색','menuSearch','search')}${iconBtn('즐겨찾기','favorites','star')}${iconBtn('화면 설정','displayPrefs','gear')}${iconBtn('실습 도움말','manual','chat')}${iconBtn('맞춤','treeToggle','맞춤','','neis-fit')}</aside>`;}
+function neisRail(){return `<aside class="neis-rail" aria-label="바로 가기">${iconBtn('초기화면','nav','user','home')}${iconBtn('기본메뉴 및 승인사항','homeInbox','doc')}${iconBtn('화면 메뉴','treeToggle','list','','current')}${iconBtn('실습 업무 진행 현황','progress','bell')}${iconBtn('메뉴 검색','menuSearch','search')}${iconBtn('즐겨찾기','favorites','star')}${iconBtn('화면 설정','displayPrefs','gear')}${iconBtn('실습 도움말','manual','chat')}${iconBtn('맞춤','treeToggle','맞춤','','neis-fit')}</aside>`;}
 function neisTabs(){const curr=tabId(view);return `<footer class="neis-tabs"><div class="neis-worktabs" role="tablist" aria-label="열린 업무"><div class="neis-tab-home${curr==='home'?' current':''}"><button role="tab" aria-selected="${curr==='home'}" data-do="nav" data-value="home">초기화면</button></div>${visibleTabs().map(id=>`<div class="neis-tab${curr===id?' current':''}"><button role="tab" aria-selected="${curr===id}" data-do="menuNav" data-value="${id}">${ico('copy')}${pinned.has(id)?'▪ ':''}${tabName(id)}</button>${iconBtn('탭 닫기: '+tabName(id),'tabClose','×',id,'neis-close')}</div>`).join('')}</div><div class="neis-tab-tools">${iconBtn('이전 탭','tabSlide','‹','-1')}${iconBtn('다음 탭','tabSlide','›','1')}${iconBtn('탭 아이템 전체 닫기','tabsClear','A')}${iconBtn('활성 탭 이외 닫기','tabsKeep','1')}${iconBtn('탭 목록','tabList','list')}${iconBtn('전체화면','screenFit','↗')}</div></footer>`;}
 function neisSteps(){const list=preSteps.includes(view)?preSteps:calcSteps.includes(view)?calcSteps:[];if(!list.length)return '';return `<div class="neis-stepper ${list.length===2?'two':''}" aria-label="업무 절차">${list.map((id,i)=>`${i?'<span class="step-arrow" aria-hidden="true">▸</span>':''}<button type="button" class="${id===view?'current':''}" data-do="nav" data-value="${id}"${id===view?' aria-current="step"':''}>${ico(id==='cuts'?'copy':'doc','step-icon')}<span>${e(stepNames[id]).replaceAll('\n','<br>')}</span></button>`).join('')}</div>`;}
-function neisFilter(){const required=(label,html)=>field('<span>'+e(label)+'</span>',html,'required');const subjectField=required('과목',sel('subject',blankOption(subject,'과목 선택')+subs().map(s=>o(s.id,s.name,subject)).join('')));const basisField=required('산출기준',sel('basis',T().bases.length?T().bases.map(b=>o(b.id,b.name,basisId)).join(''):o('','등록된 기준 없음','')));const showBasisSetup=!T().bases.length;const roomField=required('강의실',sel('room',choice({1:'1반',2:'2반'},room||'')));let opts=({basis:[],assessment:[subjectField],estimated:[basisField,subjectField],estimatedClose:[],attendance:[subjectField,roomField],liberal:[required('교양 과목',input('liberalSubject','진로와 직업','readonly')),roomField],guidance:[subjectField],notes:[subjectField],transfer:[subjectField],delegate:[subjectField],school:[subjectField],close:[basisField]})[view]??[basisField,subjectField];if(view==='students')opts=[...opts,field('<span>포함여부</span>',sel('includeFilter',options({'':'전체',in:'포함',out:'포함안함'},includeFilter)))];const vals=[required('학년도',sel('year',o('2026','2026','2026'))),required('학기',sel('term',o(term,`${term}학기`,term))),...(view==='basis'?[required('과정',sel('program',options({'일반계':'일반계','특수목적':'특수목적'},program)))]:[]),required('계열/학년/학과',sel('grade',o(grade,`${grade}학년`,grade))),...opts];return `<div class="neis-filter filter" aria-label="조회 조건"><div class="neis-filter-fields">${vals.join('')}</div><button type="button" class="button primary query-button" data-do="query">조회</button>${showBasisSetup&&opts.includes(basisField)?`<div class="basis-setup-notice" role="status"><span>2학기에 등록된 산출기준이 없습니다. 학기말 실습은 기준을 먼저 등록하세요.</span>${btn('산출기준 등록','openBasisRegistration','primary')}</div>`:''}</div>`;}
+function neisFilter(){if(extraScreens.get(view)?.subjectFree)return '';const required=(label,html)=>field('<span>'+e(label)+'</span>',html,'required');const subjectField=required('과목',sel('subject',blankOption(subject,'과목 선택')+subs().map(s=>o(s.id,s.name,subject)).join('')));const basisField=required('산출기준',sel('basis',T().bases.length?T().bases.map(b=>o(b.id,b.name,basisId)).join(''):o('','등록된 기준 없음','')));const showBasisSetup=!T().bases.length;const roomField=required('강의실',sel('room',choice({1:'1반',2:'2반'},room||'')));let opts=({basis:[],assessment:[subjectField],estimated:[basisField,subjectField],estimatedClose:[],attendance:[subjectField,roomField],liberal:[required('교양 과목',input('liberalSubject','진로와 직업','readonly')),roomField],guidance:[subjectField],notes:[subjectField],transfer:[subjectField],delegate:[subjectField],school:[subjectField],close:[basisField]})[view]??[basisField,subjectField];if(view==='students')opts=[...opts,field('<span>포함여부</span>',sel('includeFilter',options({'':'전체',in:'포함',out:'포함안함'},includeFilter)))];const vals=[required('학년도',sel('year',o('2026','2026','2026'))),required('학기',sel('term',o(term,`${term}학기`,term))),...(view==='basis'?[required('과정',sel('program',options({'일반계':'일반계','특수목적':'특수목적'},program)))]:[]),required('계열/학년/학과',sel('grade',o(grade,`${grade}학년`,grade))),...opts];return `<div class="neis-filter filter" aria-label="조회 조건"><div class="neis-filter-fields">${vals.join('')}</div><button type="button" class="button primary query-button" data-do="query">조회</button>${showBasisSetup&&opts.includes(basisField)?`<div class="basis-setup-notice" role="status"><span>2학기에 등록된 산출기준이 없습니다. 학기말 실습은 기준을 먼저 등록하세요.</span>${btn('산출기준 등록','openBasisRegistration','primary')}</div>`:''}</div>`;}
 function neisInstruct(){if(hideInstruction.has(view))return '';const extras={students:['[대상자가져오기]는 과목별 수강생 편성 자료에서 산출 대상 학생을 불러오는 기능입니다.','대상자 자료에 문제가 있을 경우 [대상자자료검증]을 이용하세요.','정기시험 자체 석차 산출 시 결시생을 제외하고, 학기말 산출 시 기본 포함합니다.'],basis:['학기말에 해당하는 기준명은 학기당 1개만 등록할 수 있습니다.','정기시험 성적을 별도로 산출하려면 성적구분을 학생부 미반영으로 저장하세요.'],items:['마감 및 승인된 고사·영역을 산출대상으로 선택하세요.','학기말의 고사·영역 반영비율 합계는 100%로 저장합니다.']};return `<aside class="neis-instructions"><b>※ ${stepNames[view]?.replaceAll('\n',' ')??names[view]} 유의사항</b>${(extras[view]??[help[view][1]]).map((x,i)=>`<p>${i+1}. ${e(x)}</p>`).join('')}${iconBtn('지시문 닫기','closeInstruction','×')}</aside>`;}
-function trainingHome(){return `<section class="neis-training-home" aria-label="12월 2일 연수"><h2>12/02 나이스 연수 실습</h2><p>1학년 2학기 · 공통국어1, 공통수학1. 지금 탭에서만 작업이 유지되며 새로고침하거나 탭을 닫으면 초기화됩니다.</p><div class="toolbar">${nav('attendance','과목별 출결')}${nav('assessment','정기시험·수행평가')}${nav('basis','성적산출선행작업')}${nav('calc','과목별성적산출')}${nav('close','성적산출마감관리')}${nav('notes','과목별 세특')}${nav('school','학생부반영')}${btn('업무분장·권한·편성 경로 안내','trainingGuide')}</div></section>`;}
-function realHome(){const today=new Date(), yy=calDate.getFullYear(), mm=calDate.getMonth(), first=new Date(yy,mm,1).getDay(), days=new Date(yy,mm+1,0).getDate(), weekdays=['일','월','화','수','목','금','토'];const start=1-first;const weekCount=Math.ceil((first+days)/7);let calendar='';for(let w=0;w<weekCount;w++)calendar+='<tr>'+weekdays.map((_,d)=>{const n=start+w*7+d,z=new Date(yy,mm,n), inMonth=n>0&&n<=days,isToday=yy===today.getFullYear()&&mm===today.getMonth()&&today.getDate()===n;return `<td class="${!inMonth?'dim ':''}${d===0?'sun ':d===6?'sat ':''}${isToday?'today':''}">${z.getDate()}${inMonth&&d===6?'<small>· 토요휴업일</small>':''}</td>`;}).join('')+'</tr>';return `${trainingMode?trainingHome():''}<div class="neis-home"><div class="neis-home-left"><section class="neis-home-box"><div class="sectionhead"><h2>월간일정</h2><div class="toolbar">${iconBtn('지난달','calendar','‹','-1')}<strong>${yy}년 ${mm+1}월</strong>${iconBtn('다음달','calendar','›','1')}</div><small>– 학사일정　· 기타일정</small></div><div class="table-wrap neis-calendar"><table><thead><tr>${weekdays.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${calendar}</tbody></table></div></section></div><div class="neis-home-right"><section class="neis-home-box"><div class="sectionhead"><h2>공지사항</h2>${btn('튜토리얼','manual')}</div>${table(['순번','제목','날짜'],[[1,'2026학년도 고등학교 학기말 교무업무 실습 안내','2026-12-01'],[2,'번호별 저장 및 연습 계정 안내','2026-12-01']])}</section><section class="neis-home-box"><div class="sectionhead"><h2>업무요청내역</h2></div>${table(['업무','요청내용','이동'],[['성적','성적산출 기준 등록부터 시작합니다.',nav('basis','성적산출선행작업관리')],['성적','인정점과 과목별 성적을 산출합니다.',nav('calc','성적산출관리')],['마감','전체마감 및 학생/학부모서비스 모의 반영을 실습합니다.',nav('close','성적산출마감관리')]])}</section></div></div>`;}
-function workData(){const subjectFree=['basis','estimatedClose','close','liberal'];const roomNeeded=['attendance','liberal'];if(!subjectFree.includes(view)&&!subject)return mk('조회 조건 선택','<div class="empty">상단 조회 조건에서 과목을 선택하세요.</div>');if(roomNeeded.includes(view)&&!room)return mk('강의실 선택','<div class="empty">상단 조회 조건에서 강의실을 선택하세요.</div>');return screens[view]();}
+function trainingHome(){return `<section class="neis-training-home" aria-label="12월 2일 연수"><h2>12/02 나이스 연수 실습</h2><p>1학년 2학기 · 공통국어1, 공통수학1. 지금 탭에서만 작업이 유지되며 새로고침하거나 탭을 닫으면 초기화됩니다.</p><div class="toolbar">${nav('duty','업무분장')}${nav('dataApproval','교무자료권한')}${nav('enrollment','수강과목 편성')}${nav('periodAttend','과목별 출결')}${nav('evalConfig','반영비율/만점')}${nav('assessment','정기시험·수행평가')}${nav('basis','성적산출선행작업')}${nav('calc','과목별성적산출')}${nav('close','성적산출마감관리')}${nav('notes','과목별 세특')}${nav('school','학생부반영')}${nav('recordPrint','학생부 조회·출력')}${btn('업무분장·권한·편성 경로 안내','trainingGuide')}${btn('실습 가능한 업무 목록','practiceCoverage')}</div></section>`;}
+function realHome(){const today=new Date(), yy=calDate.getFullYear(), mm=calDate.getMonth(), first=new Date(yy,mm,1).getDay(), days=new Date(yy,mm+1,0).getDate(), weekdays=['일','월','화','수','목','금','토'];const start=1-first;const weekCount=Math.ceil((first+days)/7);let calendar='';for(let w=0;w<weekCount;w++)calendar+='<tr>'+weekdays.map((_,d)=>{const n=start+w*7+d,z=new Date(yy,mm,n), inMonth=n>0&&n<=days,isToday=yy===today.getFullYear()&&mm===today.getMonth()&&today.getDate()===n;return `<td class="${!inMonth?'dim ':''}${d===0?'sun ':d===6?'sat ':''}${isToday?'today':''}">${btn(String(z.getDate()),'homeCalendarDay','link',false,`${z.getFullYear()}-${String(z.getMonth()+1).padStart(2,'0')}-${String(z.getDate()).padStart(2,'0')}`)}${inMonth&&d===6?'<small>· 토요휴업일</small>':''}</td>`;}).join('')+'</tr>';return `${trainingMode?trainingHome():''}<div class="neis-home"><div class="neis-home-left"><section class="neis-home-box"><div class="sectionhead"><h2>월간일정</h2><div class="toolbar">${iconBtn('지난달','calendar','‹','-1')}<strong>${yy}년 ${mm+1}월</strong>${iconBtn('다음달','calendar','›','1')}</div><small>– 학사일정　· 기타일정</small></div><div class="table-wrap neis-calendar"><table><thead><tr>${weekdays.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${calendar}</tbody></table></div></section></div><div class="neis-home-right"><section class="neis-home-box"><div class="sectionhead"><h2>학교일지/전달사항</h2>${btn('튜토리얼','manual')}</div>${window.labHomeNotice()}</section><section class="neis-home-box"><div class="sectionhead"><h2>업무요청내역</h2></div>${table(['업무','요청내용','이동'],[['성적','성적산출 기준 등록부터 시작합니다.',nav('basis','성적산출선행작업관리')],['성적','인정점과 과목별 성적을 산출합니다.',nav('calc','성적산출관리')],['마감','전체마감 및 학생/학부모서비스 모의 반영을 실습합니다.',nav('close','성적산출마감관리')]])}</section></div></div>`;}
+function workData(){const subjectFree=['basis','estimatedClose','close','liberal'];if(extraScreens.get(view)?.subjectFree)subjectFree.push(view);const roomNeeded=['attendance','liberal'];if(!subjectFree.includes(view)&&!subject)return mk('조회 조건 선택','<div class="empty">상단 조회 조건에서 과목을 선택하세요.</div>');if(roomNeeded.includes(view)&&!room)return mk('강의실 선택','<div class="empty">상단 조회 조건에서 강의실을 선택하세요.</div>');return screens[view]();}
 function neisWork(){const name=tabName(tabId(view));const p=paths[view]??'성적처리선행작업';return `<div class="neis-head"><h1>${name}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(`${viewArea(view)} › ${p} › ${name}`)}">${ico('home')}<span>…${name}</span></span>${iconBtn('화면 확대','zoom','A','1')}${iconBtn('화면 축소','zoom','A','-1')}${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처 안내','viewHelp','phone')}${iconBtn('온라인콘텐츠 안내','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${btn(foldQuery?'조회표시':'조회숨김','foldQuery')}</div></div><div class="neis-query-block">${foldQuery?'':`${neisSteps()}${neisFilter()}${neisInstruct()}`}${iconBtn(foldQuery?'조회 영역 펼치기':'조회 영역 접기','foldQuery',foldQuery?'▾':'▴','','neis-query-fold')}</div><div class="neis-data">${workData()}</div>`;}
 function workspace(){return `<div class="neis-ui${trainingMode?' neis-training':''}">${neisHeader()}<div class="neis-body${treeHidden?' tree-hidden':''}${railHidden?' rail-hidden':''}">${neisRail()}${neisTree()}${iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle')}<main class="neis-main"><div class="neis-scroll"><div class="neis-content" data-zoom="${zoom}">${view==='home'?realHome():neisWork()}</div></div>${neisTabs()}</main></div></div>`;}
 function initialView(){const id=location.hash.slice(1);if(Object.hasOwn(names,id))go(id);else render();}
@@ -1326,7 +1328,7 @@ const order=['mid','fin','pr'];
 function basisFields(){return `<div class="filter">${field('성적구분',sel('newKind',choice({sem:'학기말',mid:'학생부 미반영 · 1차 정기시험',fin:'학생부 미반영 · 2차 정기시험'})))}${field('기준명',input('basisName','','maxlength="35"'))}${field('소인수과목처리구분',sel('dot',choice({rank:'석차등급',dot:'점으로 표기'})))}${btn('저장','newBasis','primary')}</div>`;}
 function basisScreen(){let rows=T().bases.map(b=>[e(b.name),sem(b)?'학기말':'학생부 미반영',b.exam?e(asName(b.exam)):'—',b.dot?'점으로 표기':'석차등급',b.id===basisId?pill('선택됨','blue'):btn('선택','selectBasis','',false,b.id),btn('삭제','confirmBasis','danger',Object.values(b.final??{}).some(f=>f.lock)||Object.values(b.subjects??{}).some(q=>q.lock),b.id)]);return mk('산출기준명 목록',table(['기준명','성적구분','정기시험','소인수 표기','현재 기준','관리'],rows,'등록된 기준이 없습니다. 아래에서 기준명을 추가하세요.'))+mk('산출기준명 등록',basisFields(),'',`<span>등록한 산출기준은 이후 메뉴의 조회 조건에서 사용합니다.</span>${next('items')}`);}
 function assessmentScreen(){const a=evals.find(x=>x.id===assessmentId)??evals[0], phase=assState(a.id), rows=roster(), lockedEval=phase>0, status=mk('고사 / 영역 상태',table(['고사/영역명','만점','마감 및 승인','작업'],evals.map(x=>{const k=assState(x.id);return [btn(x.name,'chooseAssessment',x.id===a.id?'primary':'link',false,x.id),x.max,pill(asStatus[k],k===3?'ok':'warn'),btn(k===3?'마감취소':k<=0?'교과 마감':k===1?'업무담당자 마감':'승인요청 / 모의 완결','assessmentStep',k===3?'':'primary',k<0,x.id)];})));const entry=table(['성명','반','점수','결시명칭'],rows.map((student,i)=>[e(student.name),student.room,input(`score-${a.id}-${i}`,student.scores[a.id]??'',`type="number" min="0" max="${a.max}" step="0.01" aria-label="${e(student.name)} ${e(a.name)} 점수"${lockedEval?' disabled':''}`),sel(`reason-${a.id}-${i}`,options({'':'선택 안 함',...Object.fromEntries(scoreReasons.map(r=>[r,r]))},student.absences[a.id]??''),lockedEval)]),'수강생이 없습니다.',()=>'', 'assessment-entry');return status+mk(e(a.name)+' 점수·결시 입력',entry,btn('가상 입력 예시 보기','scores')+btn('점수 저장','saveAssessmentScores','primary',lockedEval),'<span>가상 학생마다 점수 또는 결시명칭 중 하나를 입력하세요. 모든 학생의 입력값을 저장해야 교과 마감할 수 있습니다.</span>');}
-function itemsScreen(){if(!allowed())return noBasis();const q=stage(),is=locked(), src=q.items??[];return mk('고사 / 영역별 반영비율',table(['포함','고사/영역명','마감','만점','반영비율(%)','기준고사/영역'],evals.map(a=>{const x=src.find(x=>x.id===a.id), fixed=!sem()&&B().exam!==a.id, off=is||fixed||assState(a.id)!==3;return [ck(`inc-${a.id}`,!!x&&x.weight>0,off,`${a.name} 포함`),e(a.name),pill(asStatus[assState(a.id)],assState(a.id)===3?'ok':'warn'),a.max,input(`wt-${a.id}`,x?.weight??'',`type="number" min="0" max="100" step="0.01" aria-label="${e(a.name)} 반영비율"${off?' disabled':''}`),sel(`ref-${a.id}`,o('','선택 없음',x?.reference)+evals.filter(r=>r.id!==a.id).map(r=>o(r.id,r.name,x?.reference)).join(''),off||!sem())];})),btn('저장','saveItems','primary',is),`<span>${q.items?'저장된 반영비율 합계 100%':'반영비율을 저장하세요.'}</span>${next('students')}`);}
+function itemsScreen(){if(!allowed())return noBasis();const q=stage(),is=locked(), src=q.items??[];return mk('고사 / 영역별 반영비율',table(['포함','고사/영역명','마감','만점','반영비율(%)','기준고사/영역'],evals.map(a=>{const x=src.find(x=>x.id===a.id), fixed=!sem()&&B().exam!==a.id, off=is||fixed||assState(a.id)!==3;return [ck(`inc-${a.id}`,!!x&&x.weight>0,off,`${a.name} 포함`),e(a.name),pill(asStatus[assState(a.id)],assState(a.id)===3?'ok':'warn'),a.max,input(`wt-${a.id}`,x?.weight??'',`type="number" min="0" max="100" step="0.01" aria-label="${e(a.name)} 반영비율"${off?' disabled':''}`),sel(`ref-${a.id}`,o('','선택 없음',x?.reference)+evals.filter(r=>r.id!==a.id).map(r=>o(r.id,r.name,x?.reference)).join(''),off||!sem())];})),(sem()?btn('평가 설정 가져오기','pullEvalSetup','',is||!window.evalSimConfigFor?.(sub().id)):'')+btn('저장','saveItems','primary',is),`<span>${q.items?'저장된 반영비율 합계 100%':'반영비율을 저장하세요.'}</span>${next('students')}`);}
 function studentsScreen(){const q=stage(),rows=roster(),ids=q.students,empty='데이터를 조회해 주십시오.';const left=table(['반','대상자'],ids?[0,1,2].map(r=>[btn(r===0?'전체':r+'반','studentRoom',studentsRoom===r?'primary':'link',false,String(r)),rows.filter(s=>(!r||s.room===r)&&ids.includes(s.id)).length]):[],empty);const right=table(['순번','성명','학적변동구분','대상자포함 여부','결시 정보'],ids?rows.map((s,i)=>[i+1,e(s.name),'—',ck(`s-${i}`,ids.includes(s.id),locked()||!sem()&&s.scores[B().exam]==null,`${s.name} 포함`),e(Object.entries(s.absences).filter(([id])=>sem()||id===B().exam).map(([id,r])=>`${asName(id)}: ${r}`).join(' / ')||'—')]):[],empty,i=>`data-room="${rows[i].room}"`,'student-grid');return `<div class="neis-panes"><section class="neis-pane"><div class="toolbar">${btn('대상자자료검증','verifyStudents','',!ids)}${btn('대상자가져오기','importStudents','',!B()||locked()||!q.items)}</div>${left}</section><section class="neis-pane"><div class="toolbar">${btn('저장','saveStudents','primary',locked()||!ids)}</div>${right}</section></div>`;}
 function rulesScreen(){if(!allowed())return noBasis();const r=stage().rules??{}, off=locked();return mk('학업성적관리규정 설정',`<div class="filter">${field('일반결시 기준',sel('ruleNormal',choice({ratio:'기준고사 점수 × 평균점수 비율',reference:'기준고사 점수',mean:'당해고사 평균점수'},r.normal),off))}${field('모두결시 기준',sel('ruleAll',choice({mean:'당해고사 평균점수',zero:'0점'},r.all),off))}${field('인정결시(%)',input('excused',r.excused,`type="number" min="0" max="100"${off?' disabled':''}`))}${field('질병결시(%)',input('sick',r.sick,`type="number" min="0" max="100"${off?' disabled':''}`))}${field('미인정결시(% 적용 후 차감)',input('unexcused',r.unexcused,`type="number" min="0" max="100"${off?' disabled':''}`))}${field('미인정결시 최하점 차감점',input('deduction',r.deduction,`type="number" min="0" max="100"${off?' disabled':''}`))}</div>`,btn('저장','saveRules','primary',off),`<span>${stage().rules?'기준 저장 완료':'부여기준과 결시 유형별 비율을 직접 입력하세요.'}</span>${next('cuts')}`);}
 function unitScreen(){if(!allowed())return noBasis();return mk('석차산출처리단위',`<div class="filter">${field('과목',input('unitSub',sub().name,'readonly'))}${field('산출처리단위',sel('unit',choice(units,stage().unit),locked()))}</div>`,btn('저장','saveUnit','primary',locked()),`<span>${stage().unit?e(units[stage().unit]):'처리단위를 저장하세요.'}</span>${next(sem()?'rules':'calc')}`);}
@@ -1370,7 +1372,8 @@ const actions={
   toggleTraining:()=>{trainingMode=!trainingMode;if(!viewVisible(view))go('home');else render();$('.neis-training-toggle')?.focus({preventScroll:true});},
   resetPractice:()=>modal('실습을 처음부터 시작할까요?',`<p class="statusline">현재 탭에서 입력한 점수와 설정이 모두 비워집니다.</p><div class="toolbar">${btn('실습 초기화','resetConfirm','danger')}</div>`),
   resetConfirm:()=>{history.replaceState(null,'',pagesHome());location.reload();},
-  trainingGuide:()=>modal('12/02 연수 경로 안내',`<p class="statusline">아래는 자료에서 경로만 확인하는 항목입니다. 현재 실습 사이트에 전용 화면은 없습니다.</p>${table(['슬라이드','나이스 메뉴 경로'],trainingGuidePaths.map(([n,path])=>[e(n),e(path)]))}<p class="statusline">2차시 Gemini Notebook과 Task 실습은 별도 서비스에서 진행합니다.</p>`),
+  practiceCoverage:()=>{const records=Object.entries(names).filter(([id])=>id!=='home');modal('실습 가능한 업무 목록',`<p class="statusline">실행할 수 있는 실습 화면입니다. 나이스 전체를 연결한 것이 아니며, 성적과 학생 자료는 모두 가상입니다. 입력 내용은 현재 탭에서만 유지됩니다.</p>${table(['분야','업무','이동'],records.map(([id,name])=>[e(viewArea(id)),e(name),viewVisible(id)?btn('실습 열기','menuExact','',false,id):'전체 메뉴 보기에서 이용']))}`);},
+  trainingGuide:()=>modal('12/02 연수 경로 안내',`<p class="statusline">연수자료의 실제 메뉴 경로입니다. 실습 사이트는 각 절차의 가상 예제를 제공합니다.</p>${table(['슬라이드','나이스 메뉴 경로'],trainingGuidePaths.map(([n,path],i)=>[e(n),e(path)+' · '+btn('모의 실습 열기','menuExact','',false,['duty','dataApproval','enrollment'][i])]))}<p class="statusline">2차시 Gemini Notebook과 Task 실습은 별도 서비스에서 진행합니다.</p>`),
   menuNav:id=>{if($('#modal').open)$('#modal').close();menuNavigate(id,true);},
   role:id=>{if(hoverRole===id&&rolePinned)clearRole(true);else showRole(id,true);},
   closeMega:()=>clearRole(true),
@@ -1412,6 +1415,7 @@ const actions={
   saveAssessmentScores:()=>{const a=evals.find(x=>x.id===assessmentId);D(a&&assState(a.id)<=0,'고사 마감을 먼저 취소하세요.');const records={};let count=0;for(const [i,s] of roster().entries()){const raw=val('score-'+a.id+'-'+i),reason=val('reason-'+a.id+'-'+i);D(!(raw!==''&&reason),s.name+'의 점수와 결시명칭 중 하나만 입력하세요.');if(raw!==''){const n=Number(raw);D(Number.isFinite(n)&&n>=0&&n<=a.max,s.name+' 점수는 0~'+a.max+'점으로 입력하세요.');records[s.id]={score:n};count++;}else if(reason){D(scoreReasons.includes(reason),'결시명칭을 확인하세요.');records[s.id]={reason};count++;}}return save(t=>{((t.entries??={})[sk()]??={})[a.id]=records;(t.assess[sk()]??={})[a.id]=count===roster().length?0:-1;for(const b of t.bases){const q=b.subjects?.[sk()];if(q?.items?.some(item=>item.id===a.id||item.reference===a.id))wipe(q,'points','result');}},count+'명 입력을 저장했습니다.');},
   assessmentStep:id=>{const s=assState(id);D(s>=0,'이 고사의 모든 가상 학생에게 점수 또는 결시명칭을 저장하세요.');if(s===3){D(!T().bases.some(b=>stage(b).items?.some(a=>a.id===id||a.reference===id)&&(stage(b).lock||fin(b).lock)),'이 고사를 사용하는 산출기준의 성적 마감을 먼저 취소하세요.');D(!est().lock&&!estFin().lock,'추정분할점수 마감을 먼저 취소하세요.');}return save(t=>{(t.assess[sk()]??={})[id]=(s+1)%4;if(s===3){for(const b of t.bases){let q=b.subjects?.[sk()];if(q?.items?.some(a=>a.id===id||a.reference===id))wipe(q,'points','result');}delete t.estimate[sk()];}},s===2?'모의 결재를 완료했습니다.':'마감 상태를 저장했습니다.');},
   scores:()=>{const a=evals.find(x=>x.id===assessmentId);modal('가상 입력 예시 · '+a.name,`<p class="statusline">참고용 값입니다. 예시를 열어도 입력란이나 저장 기록은 바뀌지 않습니다.</p>${table(['성명','반','점수 또는 결시명칭'],engine.students(grade,sub().id).map(s=>[e(s.name),s.room,e(s.scores[a.id]??s.absences[a.id]??'')]))}`);},
+  pullEvalSetup:()=>{checkOpen();const config=window.evalSimConfigFor?.(sub().id);D(sem()&&config,'반영비율/만점관리에서 현재 과목의 반영비율을 먼저 저장하세요.');const selected=config.items.filter(x=>x.weight>0);D(selected.every(x=>assState(x.id)===3),'비중이 있는 평가를 먼저 마감하고 승인하세요.');for(const item of config.items){const inc=$('#inc-'+item.id),weight=$('#wt-'+item.id);if(!inc||!weight||inc.disabled)continue;inc.checked=item.weight>0;weight.value=item.weight>0?String(item.weight):'';}toast('반영비율을 가져왔습니다. 기준고사/영역을 선택한 뒤 저장하세요.');},
   saveItems:()=>{checkOpen();const items=selectedItems();D(items.length,'점수 입력과 모의 승인을 끝낸 뒤 포함할 고사·영역을 선택하세요.');D(items.every(a=>assState(a.id)===3),'마감 및 승인된 고사만 포함할 수 있습니다.');D(Math.abs(items.reduce((sum,a)=>sum+a.weight,0)-100)<0.00001,'포함한 고사·영역의 반영비율 합계가 100%여야 합니다.');if(sem()){let mid=items.find(x=>x.id==='mid'), final=items.find(x=>x.id==='fin');D(!mid||!final||(mid.reference==='fin'&&final.reference==='mid'),'1·2차 정기시험의 기준고사를 서로 교차 설정하세요.');D(!est().lock&&!estFin().lock||est().basisId!==basisId,'추정분할점수 마감을 먼저 취소하세요.');}else D(items.length===1&&items[0].id===B().exam,'이 기준에 등록된 정기시험만 선택하세요.');return save((t,b,q)=>{q.items=items;if(q.tie&&q.tie!=='none'&&!items.some(a=>a.id===q.tie))delete q.tie;if(t.estimate[sk()]?.basisId===b.id){delete t.estimate[sk()];if(q.cutSource==='estimated')wipe(q,'thresholds','cutSource');}wipe(q,'points','result');});},
   importStudents:()=>{checkOpen();need(stage().items,'성적산출대상 저장');let ids=roster().filter(s=>sem()||s.scores[B().exam]!=null).map(s=>s.id);D(ids.length,'이 평가의 응시 학생이 없습니다. 점수와 결시명칭을 먼저 확인하세요.');return save((t,b,q)=>{q.students=ids;wipe(q,'points','result');},`${ids.length}명의 대상자를 가져왔습니다.`);},
   saveStudents:()=>{checkOpen();const ids=roster().filter((s,i)=>check(`s-${i}`)&&(sem()||s.scores[B().exam]!=null)).map(s=>s.id);D(ids.length,'대상 학생을 한 명 이상 선택하세요.');return save((t,b,q)=>{q.students=ids;wipe(q,'points','result');});},
@@ -1479,6 +1483,1034 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
 
 
 
+(() => {
+  const inboxKinds=['상신함','미결/협조함','공람함','예결함','기결함','반려함','메시지함'];
+  const boxes=()=>T().inboxSim??{};
+  const noticeRows=[['2026-12-01','2026학년도 고등학교 학기말 교무업무 실습 안내','정기시험·수행평가 입력과 마감, 성적산출, 세특 및 학생부 반영을 가상 자료로 연습합니다.'],['2026-12-01','가상 자료만 이용','실습 중에는 실제 학교 및 학생 정보를 입력하지 마세요. 페이지를 새로 열면 기록이 초기화됩니다.']];
+  let noticeQuery='', inboxKind='상신함';
+  function documents(){const rows=[];for(const b of T().bases){const f=fin(b);if(f.lock||f.approval||f.published){rows.push({id:'basis-'+b.id,title:b.name+' 성적산출 마감',kind:f.approval||f.published?'기결함':'상신함',detail:f.approval?'성적산출마감관리에서 모의 결재를 완료했습니다.':f.published?'학생/학부모서비스반영을 완료했습니다.':'성적산출마감관리에서 전체마감했습니다.',view:'close'});}}if(ad().lock||ad().approval){rows.push({id:'attendance',title:'과목별 출결 전체마감',kind:ad().approval?'기결함':'상신함',detail:'과목별 출결과 마감 상태를 확인합니다.',view:'attendance'});}return rows;}
+  function openedNotice(i){const notice=noticeRows[Number(i)];if(!notice)return;modal('학교일지/전달사항',`<p class="statusline"><strong>${e(notice[1])}</strong> · ${e(notice[0])}</p><p class="statusline">${e(notice[2])}</p>`);}
+  const showNotice=(query)=>{const normalized=query.trim().toLowerCase();return table(['순번','제목','날짜'],noticeRows.map((n,i)=>[n,i]).filter(([n])=>n[1].toLowerCase().includes(normalized)).map(([n,i])=>[i+1,btn(n[1],'homeNoticeOpen','link',false,i),n[0]]),'조건에 맞는 전달사항이 없습니다.');};
+  function showInbox(value=inboxKind){inboxKind=inboxKinds.includes(value)?value:inboxKinds[0];const entry=documents().filter(o=>o.kind===inboxKind);const templateRows=inboxKind==='메시지함'?[['연수 안내','읽기 전',{id:'guide'}]]:entry.map(o=>[o.title,o.kind,o]);modal('기본메뉴 및 승인사항',`<div class="filter">${inboxKinds.map(x=>btn(x,'homeInbox',x===inboxKind?'primary':'',false,x)).join('')}${btn('승인사항 새로고침','homeInbox','',false,inboxKind)}</div>${table(['제목','상태','작업'],templateRows.map(([name,status,o])=>[e(name),e(boxes().read?.[o.id]?'확인함':status),btn('상세 보기','homeInboxDetail','',false,o.id)]),'해당 보관함에 문서가 없습니다.') }<p class="statusline">성적 또는 출결을 마감하면 여기에 모의 문서가 표시됩니다. 실제 결재 문서나 메시지는 전송하지 않습니다.</p><div class="filter">${btn('교무자료권한승인관리','menuExact','',false,'dataApproval')}${btn('학교업무분장설정','menuExact','',false,'duty')}</div>`);}
+  Object.assign(actions,{homeInbox:showInbox,homeInboxDetail:id=>{const doc=documents().find(o=>o.id===id);if(!doc&&id!=='guide')return;modal(doc?.title??'연수 안내',`<p class="statusline">${e(doc?.detail??'현재 탭에서 가상 데이터를 사용해 실습합니다.')}</p><div class="filter">${btn('확인 처리','homeInboxRead','primary',false,id)}${doc?btn('관련 업무 열기','menuExact','',false,doc.view):''}</div>`);},homeInboxRead:id=>{if(id!=='guide'&&!documents().some(o=>o.id===id))return;save(t=>{const b=t.inboxSim??={};(b.read??={})[id]=true;},'모의 문서를 확인했습니다.');showInbox();},homeNoticeOpen:openedNotice,homeNoticeQuery:()=>{noticeQuery=val('homeNoticeQuery');const node=$('#home-notice-grid');if(node)node.innerHTML=showNotice(noticeQuery);},homeCalendarDay:value=>{modal('월간일정',`<p class="statusline">${e(value)} · 가상학교 일정</p>${table(['구분','내용'],[[dayCategory(value),dayText(value)]])}`);}});
+  function dayCategory(v){const n=new Date(v+'T12:00:00');return n.getDay()===6?'학사일정':'연수';}
+  function dayText(v){const n=new Date(v+'T12:00:00');return n.getDay()===6?'토요휴업일':v==='2026-12-02'?'나이스 교무업무 연수':'등록된 일정이 없습니다.';}
+  window.labHomeNotice=()=>`<div class="filter">${field('제목',input('homeNoticeQuery',noticeQuery,'placeholder="전달사항 제목 검색"'))}${btn('조회','homeNoticeQuery','primary')}</div><div id="home-notice-grid">${showNotice(noticeQuery)}</div>`;
+})();
+
+/* Standalone training extension; load immediately before the host's initialView(). */
+(function registerAdminSimulation() {
+  'use strict';
+
+  const roles = { division: '업무분장설정업무', home: '학급담임', course: '교과담임', planning: '부서장(교무기획부)' };
+  const people = { teacherA: '연습교원 A', teacherB: '연습교원 B', teacherC: '연습교원 C', teacherD: '연습교원 D' };
+  const menus = { attendance: '학적 › 출결관리', grades: '성적 › 성적처리', records: '학생부 › 학교생활기록부', curriculum: '교육과정 › 편제및과목개설관리' };
+  const kinds = { class: '학년·반 자료', subject: '교과목 자료', duty: '업무 자료' };
+  const scopes = {
+    class1: { kind: 'class', name: '1학년 1반' },
+    class2: { kind: 'class', name: '1학년 2반' },
+    kor: { kind: 'subject', name: '1학년 공통국어1' },
+    math: { kind: 'subject', name: '1학년 공통수학1' },
+    grade: { kind: 'duty', name: '1학년 성적 자료' },
+    course: { kind: 'duty', name: '1학년 수강 편성 자료' }
+  };
+  const scopeChoices = Object.fromEntries(Object.entries(scopes).map(([id, scope]) => [id, `${kinds[scope.kind]} › ${scope.name}`]));
+  const statuses = { draft: '임시저장', pending: '승인대기', approved: '승인완료' };
+  const subjects = { kor1: '공통국어1', math1: '공통수학1' };
+  const samples = [
+    { id: 'sample-1', person: 'teacherA', role: 'home', menu: 'attendance', scope: 'class1', status: 'pending' },
+    { id: 'sample-2', person: 'teacherB', role: 'course', menu: 'grades', scope: 'kor', status: 'pending' },
+    { id: 'sample-3', person: 'teacherC', role: 'planning', menu: 'curriculum', scope: 'course', status: 'approved' },
+    { id: 'sample-4', person: 'teacherD', role: 'course', menu: 'grades', scope: 'math', status: 'pending' }
+  ];
+  const banner = '<p class="hint">가상고등학교 연수용 · 실제 나이스, 교직원 권한 또는 학생 자료에 반영되지 않습니다. 이 탭에서만 유지되며 새로고침하면 초기화됩니다.</p>';
+  const fieldSelect = (label, id, list, current = '', off = false, blank = '선택하세요') =>
+    field(label, sel(id, o('', blank, current) + options(list, current), off));
+  const statusPill = key => pill(statuses[key], key === 'approved' ? 'ok' : key === 'pending' ? 'warn' : '');
+  const line = text => `<p class="statusline" role="status">${e(text)}</p>`;
+  const filterBox = (label, content) => `<div class="filter" role="group" aria-label="${e(label)}">${content}</div>`;
+  const read = () => T().adminSim ?? {};
+  const update = (fn, message) => save(t => fn(t.adminSim ??= {}), message);
+  const dutyState = (db = read()) => db.duty ?? { next: 1, selected: '', rows: [] };
+  const approvalState = (db = read()) => db.approval ?? { query: null, overrides: {} };
+  const enrollState = (db = read()) => db.enrollment ?? { subject: '', bySubject: {} };
+  const enrollRecord = (work, subject) => work.bySubject[subject] ?? { draft: [], saved: null, checked: false };
+  const selectedDuty = (work = dutyState()) => work.rows.find(row => row.id === work.selected);
+
+  function dutyScreen() {
+    const work = dutyState(), selected = selectedDuty(work), locked = Boolean(selected && selected.status !== 'draft');
+    const editor = filterBox('가상 업무분장 입력',
+      fieldSelect('업무 역할', 'adminSimDutyRole', roles, selected?.role, locked) +
+      fieldSelect('담당 교원', 'adminSimDutyPerson', people, selected?.person, locked) +
+      fieldSelect('메뉴 권한', 'adminSimDutyMenu', menus, selected?.menu, locked) +
+      fieldSelect('자료권한 범위', 'adminSimDutyScope', scopeChoices, selected?.scope, locked) +
+      field('실습 메모 (선택)', input('adminSimDutyNote', selected?.note, `type="text" maxlength="100"${locked ? ' disabled' : ''}`)));
+    const editorStatus = !selected ? '신규 작성: 가상 역할, 교원, 메뉴 권한, 자료권한 범위를 선택하세요.' : locked
+      ? '승인대기·승인완료 건은 수정할 수 없습니다. 모의 승인 또는 요청을 취소하면 이전 상태로 돌아갑니다.'
+      : '임시저장 건을 편집 중입니다. 수정한 내용을 적용하려면 [변경]을 누르세요.';
+    const editButtons = btn('추가', 'adminSimDutyNew') +
+      btn('저장', 'adminSimDutySave', 'primary', Boolean(selected)) +
+      btn('변경', 'adminSimDutyChange', '', !selected || locked) +
+      btn('삭제', 'adminSimDutyDelete', 'danger', !selected || locked);
+    const rows = work.rows.map(row => [
+      btn(row.id === work.selected ? '선택됨' : '선택', 'adminSimDutySelect', '', row.id === work.selected, row.id),
+      e(people[row.person]), e(roles[row.role]), e(menus[row.menu]), e(scopeChoices[row.scope]), e(row.note || '없음'), statusPill(row.status)
+    ]);
+    const flowButtons = btn('모의 승인 요청', 'adminSimDutySubmit', 'primary', selected?.status !== 'draft') +
+      btn('요청 취소', 'adminSimDutyUnsubmit', '', selected?.status !== 'pending') +
+      btn('모의 승인', 'adminSimDutyApprove', '', selected?.status !== 'pending') +
+      btn('모의 승인 취소', 'adminSimDutyUnapprove', '', selected?.status !== 'approved');
+    return banner + mk('업무관리 (메뉴·자료권한)', editor + line(editorStatus), editButtons) +
+      mk('학교업무분장 목록', table(['선택', '가상 교원', '역할', '메뉴 권한', '자료권한 범위', '실습 메모', '상태'], rows,
+        '저장한 업무분장이 없습니다.') + line('목록에서 건을 선택해 승인 요청을 진행하세요. 승인 요청 건은 교무자료권한승인관리에도 표시됩니다.'),
+      flowButtons, nav('dataApproval'));
+  }
+
+  function readDutyInput() {
+    const row = {
+      role: val('adminSimDutyRole'), person: val('adminSimDutyPerson'),
+      menu: val('adminSimDutyMenu'), scope: val('adminSimDutyScope'),
+      note: val('adminSimDutyNote').trim()
+    };
+    D(Object.hasOwn(roles, row.role), '가상 업무 역할을 선택하세요.');
+    D(Object.hasOwn(people, row.person), '가상 담당 교원을 선택하세요.');
+    D(Object.hasOwn(menus, row.menu), '메뉴 권한을 선택하세요.');
+    D(Object.hasOwn(scopes, row.scope), '자료권한 범위를 선택하세요.');
+    D(row.note.length <= 100, '실습 메모는 100자 이내로 입력하세요.');
+    return row;
+  }
+
+  function sameDuty(a, b) {
+    return ['role', 'person', 'menu', 'scope'].every(key => a[key] === b[key]);
+  }
+
+  function saveDuty(editing) {
+    const values = readDutyInput();
+    return update(db => {
+      const work = db.duty ??= dutyState(db), selected = selectedDuty(work);
+      D(editing ? selected?.status === 'draft' : !selected, '변경할 임시저장 건을 선택하거나 [추가]를 눌러 신규로 작성하세요.');
+      D(!work.rows.some(row => row.id !== (editing ? selected.id : null) && sameDuty(row, values)), '같은 역할·교원·메뉴·자료권한의 업무분장이 이미 있습니다.');
+      if (editing) Object.assign(selected, values);
+      else {
+        const id = `duty-${work.next++}`;
+        work.rows.push({ ...values, id, status: 'draft' });
+        work.selected = id;
+      }
+    }, editing ? '임시저장 건의 변경 사항을 적용했습니다.' : '업무분장을 임시저장했습니다.');
+  }
+
+  function moveDutyStatus(from, to, message) {
+    if (from === 'draft') {
+      const row = selectedDuty(), inputValues = readDutyInput();
+      D(row && sameDuty(row, inputValues) && row.note === inputValues.note, '승인 요청 전 [변경]을 눌러 입력 내용을 먼저 저장하세요.');
+    }
+    return update(db => {
+      const row = selectedDuty(dutyState(db));
+      D(row?.status === from, '선택한 업무분장 건의 상태를 확인하세요.');
+      row.status = to;
+    }, message);
+  }
+
+  function listApproval(db = read()) {
+    const { query, overrides } = approvalState(db);
+    if (!query) return [];
+    return [...samples.map(row => ({ ...row, status: overrides[row.id] ?? row.status, source: '연습 예시' })),
+      ...dutyState(db).rows.filter(row => row.status !== 'draft').map(row => ({ ...row, source: '업무분장 요청' }))]
+      .filter(row => (!query.kind || scopes[row.scope].kind === query.kind) &&
+        (!query.status || row.status === query.status) && (!query.person || row.person === query.person));
+  }
+
+  function approvalScreen() {
+    const { query } = approvalState(), matches = listApproval();
+    const filters = filterBox('자료권한 조회 조건',
+      fieldSelect('권한 종류', 'adminSimApprovalKind', kinds, query?.kind, false, '전체') +
+      fieldSelect('승인 상태', 'adminSimApprovalStatus', { pending: '승인대기', approved: '승인완료' }, query?.status, false, '전체') +
+      fieldSelect('가상 교원', 'adminSimApprovalPerson', people, query?.person, false, '전체') +
+      btn('조회', 'adminSimApprovalQuery', 'primary'));
+    const rows = matches.map(row => [
+      ck(`adminSimApproval-${row.id}`, false, false, `${people[row.person]} ${scopes[row.scope].name} 선택`),
+      e(people[row.person]), e(roles[row.role]), e(kinds[scopes[row.scope].kind]), e(scopes[row.scope].name), e(menus[row.menu]), e(row.source), statusPill(row.status)
+    ]);
+    return banner + mk('자료권한 조회 조건', filters + line('권한 종류, 승인 상태, 가상 교원을 선택하거나 전체로 조회할 수 있습니다.')) +
+      mk(`교무자료권한 목록${query ? ` (${matches.length}건)` : ''}`,
+        table(['선택', '가상 교원', '역할', '권한 종류', '자료 범위', '메뉴 권한', '출처', '상태'], rows,
+          query ? '선택한 조회 조건과 일치하는 건이 없습니다.' : '조건을 선택한 뒤 [조회]를 누르세요.') +
+        line('승인대기 건은 [모의 승인], 승인완료 건은 [모의 승인 취소]를 누르세요. 승인 취소 건은 승인대기로 돌아갑니다.'),
+        btn('모의 승인', 'adminSimApprovalAccept', 'primary', !matches.some(row => row.status === 'pending')) +
+        btn('모의 승인 취소', 'adminSimApprovalCancel', '', !matches.some(row => row.status === 'approved')), nav('duty'));
+  }
+
+  function readApprovalQuery() {
+    const query = { kind: val('adminSimApprovalKind'), status: val('adminSimApprovalStatus'), person: val('adminSimApprovalPerson') };
+    D(!query.kind || Object.hasOwn(kinds, query.kind), '권한 종류를 다시 선택하세요.');
+    D(!query.status || ['pending', 'approved'].includes(query.status), '승인 상태를 다시 선택하세요.');
+    D(!query.person || Object.hasOwn(people, query.person), '가상 교원을 다시 선택하세요.');
+    return query;
+  }
+
+  function approveRows(from, to, message) {
+    const query = approvalState().query, form = readApprovalQuery();
+    D(query && Object.keys(form).every(k => query[k] === form[k]), '변경한 조건으로 먼저 조회하세요.');
+    const selected = listApproval().filter(row => check(`adminSimApproval-${row.id}`));
+    D(selected.length, '목록에서 처리할 건을 선택하세요.');
+    D(selected.every(row => row.status === from), `선택한 건이 모두 ${statuses[from]} 상태여야 합니다.`);
+    return update(db => {
+      const permission = db.approval ??= approvalState(db);
+      selected.forEach(row => {
+        const dutyRow = dutyState(db).rows.find(rec => rec.id === row.id);
+        if (dutyRow) dutyRow.status = to;
+        else permission.overrides[row.id] = to;
+      });
+    }, `${selected.length}건의 ${message}`);
+  }
+
+  function enrollmentRoster(subject) {
+    return Object.hasOwn(subjects, subject) ? engine.students(1, subject) : [];
+  }
+
+  function enrollmentGrid(title, rows, side, moveLabel) {
+    const checkboxId = id => `adminSimEnroll-${side}-${id}`;
+    return mk(`${e(title)} (${rows.length}명)`,
+      table(['선택', '학년', '반', '번호', '가상 학생'], rows.map(student => [
+        ck(checkboxId(student.id), false, false, `${student.name} 선택`), '1', e(student.room), e(student.id.split('-').at(-1)), e(student.name)
+      ]), side === 'available' ? '편성할 수 있는 학생이 없습니다.' : '아직 편성된 학생이 없습니다.'),
+      btn('전체 선택', 'adminSimEnrollAll', '', !rows.length, side) +
+      btn(moveLabel, side === 'available' ? 'adminSimEnrollAdd' : 'adminSimEnrollRemove', side === 'available' ? 'primary' : '', !rows.length));
+  }
+
+  function enrollmentScreen() {
+    const work = enrollState(), active = work.subject, record = enrollRecord(work, active);
+    const form = filterBox('수강과목 조회 조건', field('대상', input('adminSimEnrollClass', '1학년 2학기', 'readonly')) +
+      fieldSelect('수강과목', 'adminSimEnrollSubject', subjects, active) + btn('조회', 'adminSimEnrollQuery', 'primary'));
+    const intro = banner + mk('수강과목 조회 조건', form + line('과목을 선택해 가상 학생 명단을 조회하세요. 편성 명단은 두 과목별로 각각 저장됩니다.'));
+    if (!active) return intro + mk('수강과목 편성', '<div class="empty">과목을 선택한 뒤 [조회]를 누르세요.</div>');
+    const roster = enrollmentRoster(active), enrolled = roster.filter(student => record.draft.includes(student.id));
+    const available = roster.filter(student => !record.draft.includes(student.id));
+    const changed = record.saved === null || record.draft.length !== record.saved.length || record.draft.some(id => !record.saved.includes(id));
+    const note = `저장된 명단: ${record.saved === null ? '없음' : `${record.saved.length}명`} · 현재 편성: ${enrolled.length}명${changed && record.saved !== null ? ' (저장 전 변경 있음)' : ''}${record.checked ? ' · 중복 및 대상 확인 완료' : ''}`;
+    return intro + mk(`${e(subjects[active])} 수강 편성`, line(note),
+      btn('편성 확인', 'adminSimEnrollCheck') + btn('저장', 'adminSimEnrollSave', 'primary')) +
+      `<div class="split">${enrollmentGrid('편성 가능 학생', available, 'available', '편성에 추가 →')}${enrollmentGrid('편성된 학생', enrolled, 'enrolled', '← 편성에서 제외')}</div>`;
+  }
+
+  function activeEnrollment() {
+    const work = enrollState();
+    D(work.subject && val('adminSimEnrollSubject') === work.subject, '편성할 과목을 선택한 뒤 먼저 조회하세요.');
+    return { subject: work.subject, record: enrollRecord(work, work.subject), roster: enrollmentRoster(work.subject) };
+  }
+
+  function moveEnrollment(add) {
+    const { subject, record, roster } = activeEnrollment(), side = add ? 'available' : 'enrolled';
+    const picked = roster.filter(student => record.draft.includes(student.id) !== add && check(`adminSimEnroll-${side}-${student.id}`)).map(student => student.id);
+    D(picked.length, `목록에서 ${add ? '추가' : '제외'}할 가상 학생을 선택하세요.`);
+    return update(db => {
+      const current = enrollState(db).bySubject[subject];
+      current.draft = add ? [...current.draft, ...picked] : current.draft.filter(id => !picked.includes(id));
+      current.checked = false;
+    }, `${picked.length}명을 편성 명단에서 ${add ? '추가' : '제외'}했습니다. 아직 저장되지 않았습니다.`);
+  }
+
+  function verifyEnrollment(persist) {
+    const { subject, record, roster } = activeEnrollment();
+    const available = new Set(roster.map(student => student.id));
+    D(new Set(record.draft).size === record.draft.length, '편성 명단에 중복된 학생이 있습니다.');
+    D(record.draft.every(id => available.has(id)), '현재 과목의 대상자가 아닌 학생이 있습니다.');
+    return update(db => {
+      const current = enrollState(db).bySubject[subject];
+      current.checked = true;
+      if (persist) current.saved = current.draft.slice();
+    }, persist ? `${subjects[subject]} 편성 명단 ${record.draft.length}명을 저장했습니다.` : `${record.draft.length}명의 중복 및 대상 여부를 확인했습니다.`);
+  }
+
+  Object.assign(names, { duty: '학교업무분장설정', dataApproval: '교무자료권한승인관리', enrollment: '학생별수강과목편성' });
+  Object.assign(help, {
+    duty: ['5–6', '가상 역할·교원, 메뉴, 자료권한을 선택해 임시저장합니다. 목록에서 선택해 변경·삭제하거나 모의 승인 요청을 진행하세요.'],
+    dataApproval: [7, '권한 종류를 선택해 조회하고 가상 자료의 승인 또는 승인 취소를 연습합니다. 실제 권한은 변경되지 않습니다.'],
+    enrollment: [8, '과목을 조회하고 선택한 가상 학생을 편성 명단에 추가하거나 제외한 뒤 명단을 확인해 저장하세요.']
+  });
+  Object.assign(screens, { duty: dutyScreen, dataApproval: approvalScreen, enrollment: enrollmentScreen });
+  Object.assign(actions, {
+    adminSimDutyNew: () => update(db => { (db.duty ??= dutyState(db)).selected = ''; }, '새 업무분장을 입력할 수 있습니다.'),
+    adminSimDutySelect: id => update(db => {
+      const work = dutyState(db);
+      D(work.rows.some(row => row.id === id), '목록에서 업무분장 건을 선택하세요.');
+      work.selected = id;
+    }, '업무분장 건을 선택했습니다.'),
+    adminSimDutySave: () => saveDuty(false),
+    adminSimDutyChange: () => saveDuty(true),
+    adminSimDutyDelete: () => {
+      const row = selectedDuty();
+      D(row?.status === 'draft', '삭제할 임시저장 건을 선택하세요.');
+      popupConfirm('업무분장 삭제', '가상 업무분장 임시저장 건을 삭제할까요?', 'adminSimDutyDeleteConfirm', row.id);
+    },
+    adminSimDutyDeleteConfirm: id => {
+      D(selectedDuty()?.id === id && selectedDuty()?.status === 'draft', '삭제할 임시저장 건을 다시 선택하세요.');
+      $('#modal')?.close();
+      return update(db => {
+        const work = dutyState(db);
+        work.rows = work.rows.filter(row => row.id !== id);
+        work.selected = '';
+      }, '임시저장 건을 삭제했습니다.');
+    },
+    adminSimDutySubmit: () => moveDutyStatus('draft', 'pending', '모의 승인 요청을 등록했습니다.'),
+    adminSimDutyUnsubmit: () => moveDutyStatus('pending', 'draft', '모의 승인 요청을 취소했습니다. 다시 수정할 수 있습니다.'),
+    adminSimDutyApprove: () => moveDutyStatus('pending', 'approved', '가상 업무분장을 모의 승인했습니다.'),
+    adminSimDutyUnapprove: () => moveDutyStatus('approved', 'pending', '모의 승인을 취소했습니다.'),
+    adminSimApprovalQuery: () => {
+      const query = readApprovalQuery();
+      return update(db => { (db.approval ??= approvalState(db)).query = query; }, '가상 자료권한을 조회했습니다.');
+    },
+    adminSimApprovalAccept: () => approveRows('pending', 'approved', '자료권한을 모의 승인했습니다.'),
+    adminSimApprovalCancel: () => approveRows('approved', 'pending', '자료권한 모의 승인을 취소했습니다.'),
+    adminSimEnrollQuery: () => {
+      const subject = val('adminSimEnrollSubject');
+      D(Object.hasOwn(subjects, subject), '수강과목을 선택하세요.');
+      return update(db => {
+        const work = db.enrollment ??= enrollState(db);
+        work.subject = subject;
+        work.bySubject[subject] ??= enrollRecord(work, subject);
+      }, `${subjects[subject]}의 가상 수강 대상자를 조회했습니다.`);
+    },
+    adminSimEnrollAll: side => {
+      D(['available', 'enrolled'].includes(side), '학생 목록을 확인하세요.');
+      const { record, roster } = activeEnrollment();
+      roster.filter(student => record.draft.includes(student.id) === (side === 'enrolled')).forEach(student => {
+        const checkbox = $(`#adminSimEnroll-${side}-${student.id}`);
+        if (checkbox) checkbox.checked = true;
+      });
+    },
+    adminSimEnrollAdd: () => moveEnrollment(true),
+    adminSimEnrollRemove: () => moveEnrollment(false),
+    adminSimEnrollCheck: () => verifyEnrollment(false),
+    adminSimEnrollSave: () => verifyEnrollment(true)
+  });
+
+  registerExtra('duty', '학교업무분장', '학교업무분장관리', names.duty, { training: true, subjectFree: true });
+  registerExtra('dataApproval', '기본메뉴', '권한관리', names.dataApproval, { training: true, subjectFree: true });
+  registerExtra('enrollment', '교육과정', '편제및과목개설관리', names.enrollment, { training: true, subjectFree: true });
+})();
+
+/* Inject after the app helpers and registerExtra, before initialView(). */
+(() => {
+  'use strict';
+
+  const titles = {
+    evalConfig: '반영비율/만점관리',
+    regularReport: '정기시험성적조회',
+    performanceReport: '수행평가성적조회',
+    observation: '관찰기록관리',
+    termReport: '학기말성적조회'
+  };
+  const groups = {
+    evalConfig: '정기시험/수행평가선행작업',
+    regularReport: '정기시험조회/통계',
+    performanceReport: '수행평가조회/통계',
+    observation: '관찰기록관리',
+    termReport: '성적조회/통계'
+  };
+  const bucket = (t = T(), subjectId = sub().id) => t.evalSim?.[sk(subjectId)];
+  const writable = t => ((t.evalSim ??= {})[sk()] ??= {});
+  const defaults = () => evals.map(({ id, max, weight }) => ({ id, max, weight }));
+  const savedConfig = () => bucket()?.config;
+  // Optional consumer API: returns null until manually saved, never a live state reference.
+  globalThis.evalSimConfigFor = (subjectId = sub().id) => {
+    const config = bucket(T(), subjectId)?.config;
+    return config ? structuredClone(config) : null;
+  };
+
+  const roomFilters = { regularReport: 'all', performanceReport: 'all', observation: 'all', termReport: 'all' };
+  let examFilter = 'all', editing = null, lastObservationStudent = null;
+  const roomOption = r => `${r}반`;
+  const roomName = r => r === 'all' ? '전체 반' : roomOption(r);
+  const rooms = () => [...new Set(roster().map(s => s.room))].sort((a, b) => a - b);
+  const inRoom = (row, screen) => roomFilters[screen] === 'all' || String(row.room) === roomFilters[screen];
+  const roomFieldFor = screen => field('반', sel(`evalSimRoom-${screen}`,
+    o('all', '전체', roomFilters[screen]) + rooms().map(r => o(r, roomOption(r), roomFilters[screen])).join('')));
+  const statusLine = text => `<p class="statusline">${e(text)}</p>`;
+  const printButton = disabled => btn('인쇄 미리보기', 'evalSimPrint', '', disabled);
+  const printReport = (reportView, html) => modal(`${titles[reportView]} · 실습용`,
+    statusLine(`2026학년도 ${term}학기 · ${grade}학년 · ${sub().name} · ${roomName(roomFilters[reportView])} · 가상 자료`) + html, true);
+  const band = values => values.length ? [values.reduce((sum, n) => sum + n, 0) / values.length, Math.min(...values), Math.max(...values)] : [null, null, null];
+  const blanks = x => x == null ? '—' : num(x);
+  const tag = status => pill(asStatus[status] ?? '미입력', status === 3 ? 'ok' : 'warn');
+  const readScore = rec => typeof rec?.score === 'number' && Number.isFinite(rec.score) ? rec.score : null;
+
+  function configRows() {
+    const previous = savedConfig();
+    const grid = table(['고사/영역', '반영비율(%)', '등록 만점(점)', '점수 입력 기준(점)'], evals.map(a => {
+      const item = previous?.items.find(x => x.id === a.id);
+      const opts = (label, max, min) => `type="number" min="${min}" max="${max}" step="0.01" aria-label="${e(`${a.name} ${label}`)}"`;
+      return [e(a.name), input(`evalSimWeight-${a.id}`, item?.weight ?? '', opts('반영비율', 100, 0)),
+        input(`evalSimMax-${a.id}`, item?.max ?? '', opts('등록 만점', a.max, 0.01)), num(a.max)];
+    }));
+    const saved = previous ? `저장 완료 · ${datestr(previous.savedAt)}` : '미저장 · 직접 입력하거나 예시를 불러오세요.';
+    return mk('반영비율 및 만점 등록',
+      statusLine('과목별로 등록합니다. 반영비율 0%는 환산 제외입니다. 저장한 비율은 조회용 환산에 사용합니다. 기존 산출기준이나 입력 점수는 자동으로 변경되지 않습니다.') + grid +
+      `<p id="evalSimWeightTotal" class="statusline" aria-live="polite">${previous ? '입력 합계: 100% · 100% 충족' : '입력 합계: 반영비율을 입력하세요.'}</p>`,
+      btn('예시 불러오기', 'evalSimConfigDefault') + btn('입력 검증', 'evalSimConfigValidate') + btn('저장', 'evalSimConfigSave', 'primary'),
+      `<span>${e(saved)} · 입력 화면과 같은 만점만 저장할 수 있습니다.</span>${nav('items', '성적산출대상으로 이동')}`);
+  }
+
+  function parseHundredths(raw) {
+    const text = String(raw).trim();
+    const decimal = /^(\d{1,3})(?:\.(\d{0,2}))?$/.exec(text) ?? /^(0)?\.(\d{1,2})$/.exec(text);
+    return decimal ? Number(decimal[1] || 0) * 100 + Number((decimal[2] ?? '').padEnd(2, '0')) : NaN;
+  }
+  const inputWeightTotal = () => evals.reduce((sum, a) => sum + parseHundredths(val(`evalSimWeight-${a.id}`)), 0);
+  function updateWeightTotal() {
+    const node = $('#evalSimWeightTotal');
+    if (!node) return;
+    const total = inputWeightTotal();
+    node.textContent = Number.isFinite(total) ? `입력 합계: ${num(total / 100)}% · ${total === 10000 ? '100% 충족' : '100%로 맞추세요.'}` : '입력 합계: 각 반영비율을 숫자(소수 둘째 자리까지)로 입력하세요.';
+  }
+  function readConfig() {
+    const items = evals.map(a => {
+      const weight = parseHundredths(val(`evalSimWeight-${a.id}`));
+      const max = parseHundredths(val(`evalSimMax-${a.id}`));
+      D(Number.isFinite(weight) && weight >= 0 && weight <= 10000, `${a.name}: 반영비율을 0~100(소수 둘째 자리까지)으로 입력하세요.`);
+      D(max === a.max * 100, `${a.name}: 기존 점수 입력 기준에 맞게 만점을 ${a.max}점으로 입력하세요.`);
+      return { id: a.id, max: max / 100, weight: weight / 100 };
+    });
+    D(inputWeightTotal() === 10000, '반영비율 합계가 100%여야 합니다.');
+    return items;
+  }
+
+  function assessmentReportModel(screen) {
+    const isRegular = screen === 'regularReport';
+    const config = savedConfig();
+    const assessments = evals.filter(a => isRegular ? a.id !== 'pr' && (examFilter === 'all' || a.id === examFilter) : a.id === 'pr')
+      .map(a => {
+        const item = config?.items.find(item => item.id === a.id);
+        return { ...a, max: item?.max ?? a.max, reportWeight: item?.weight, records: entryFor(a.id) ?? {} };
+      });
+    const pupils = roster().filter(s => inRoom(s, screen));
+    const hasRecords = pupils.some(s => assessments.some(a => readScore(a.records[s.id]) != null || a.records[s.id]?.reason));
+    return { assessments, pupils, hasRecords, config };
+  }
+
+  function assessmentReportBody(model) {
+    const { assessments, pupils, hasRecords, config } = model;
+    const weighted = a => config && a.reportWeight != null;
+    const summary = assessments.map(a => {
+      const marks = pupils.map(s => a.records[s.id]);
+      const scores = marks.map(readScore).filter(x => x != null);
+      const absent = marks.filter(x => readScore(x) == null && x?.reason).length;
+      const [mean, min, max] = band(scores);
+      return [e(a.name), tag(assState(a.id)), num(a.max), weighted(a) ? `${num(a.reportWeight)}%` : '미설정',
+        scores.length, absent, pupils.length - scores.length - absent, ...[mean, min, max].map(blanks),
+        weighted(a) && mean != null ? num(mean / a.max * a.reportWeight) : '—'];
+    });
+    const rows = hasRecords ? pupils.map(s => [e(s.name), e(roomOption(s.room)), ...assessments.flatMap(a => {
+      const rec = a.records[s.id], n = readScore(rec);
+      return [n != null ? num(n) : rec?.reason ? pill(rec.reason, 'warn') : '—',
+        ...(config ? [n != null && weighted(a) ? num(n / a.max * a.reportWeight) : '—'] : [])];
+    })]) : [];
+    return table(['고사/영역', '마감 상태', '만점', '등록 비율', '응시', '결시', '미입력', '평균', '최저', '최고', '환산 평균'], summary) +
+      statusLine('평균·최저·최고는 점수를 저장한 학생만 집계합니다. —는 미입력 또는 환산 대상 자료 없음입니다.') +
+      table(['성명', '반', ...assessments.flatMap(a => [`${e(a.name)} 원점수/결시`, ...(config ? [`${e(a.name)} 환산점수`] : [])])], rows,
+        '선택 조건에 저장된 원점수 또는 결시명칭이 없습니다.');
+  }
+
+  function assessmentReportScreen(screen) {
+    const model = assessmentReportModel(screen);
+    const exam = screen === 'regularReport' ? field('고사', sel('evalSimExam',
+      o('all', '1·2차 전체', examFilter) + evals.filter(a => a.id !== 'pr').map(a => o(a.id, a.name, examFilter)).join(''))) : '';
+    const helpText = model.config ? '환산점수는 저장 원점수 ÷ 만점 × 등록 비율입니다. 결시 인정점이나 산출 기준의 성적은 이 조회에 합산하지 않습니다.' :
+      '반영비율/만점관리에서 비율을 저장하면 조회용 환산점수가 표시됩니다.';
+    return mk('저장된 평가 점수',
+      `<div class="filter">${roomFieldFor(screen)}${exam}</div>` + statusLine(helpText) + assessmentReportBody(model),
+      model.assessments.map(a => btn(`${a.name} 입력·마감`, 'evalSimOpenAssessment', '', false, a.id)).join('') + printButton(!model.hasRecords),
+      `<span>가상 실습의 직접 저장 자료만 조회합니다.</span>${nav('evalConfig')}`);
+  }
+
+  function termReportModel() {
+    const basis = semesterBasis(), data = basis ? stage(basis) : {};
+    const final = basis ? fin(basis) : {};
+    const rows = (data.result?.rows ?? []).filter(s => inRoom(s, 'termReport'));
+    const status = final.approval ? '모의 결재완결' : final.lock ? '전체 마감 · 미승인' :
+      data.lock ? '과목 마감 · 미승인' : data.result ? '산출 완료 · 미마감' : '미산출';
+    return { basis, data, rows, status, approved: !!final.approval };
+  }
+
+  function termReportBody(model) {
+    const { basis, data, rows, status } = model;
+    if (!basis) return statusLine('학기말 산출기준이 없습니다. 학기말 기준을 먼저 등록하세요.');
+    if (!data.result) return statusLine(`${basis.name} · ${status}: 과목별성적산출을 완료하면 저장된 결과를 조회할 수 있습니다.`);
+    const items = (data.items ?? []).map(a => `${asName(a.id)} ${num(a.weight)}%`);
+    const avg = band(rows.map(r => r.raw).filter(Number.isFinite));
+    const dist = ['A', 'B', 'C', 'D', 'E'].map(letter => rows.filter(r => r.achievement === letter).length);
+    return statusLine(`${basis.name} · ${status}${items.length ? ` · 산출기준에 저장된 비율: ${items.join(' / ')}` : ''}`) +
+      (rows.length ? table(['조회 인원', '조회 평균', '최저', '최고', 'A', 'B', 'C', 'D', 'E'], [[rows.length, ...avg.map(blanks), ...dist]]) : '') +
+      table(['성명', '반', '산출단위', '환산점수', '원점수', '성취도', '석차등급', '석차(동석차수)/수강자수', '산출단위 평균'],
+        rows.map(r => [e(r.name), e(roomOption(r.room)), e(r.group), num(r.total), num(r.raw), e(r.achievement), num(r.rankGrade),
+          `${num(r.rank)}(${num(r.tied)}) / ${num(r.count)}`, num(r.average)]), '선택한 반에 저장된 학기말 산출 결과가 없습니다.') +
+      (rows.length ? statusLine('조회 통계는 지금 표시된 학생의 원점수만 집계합니다. 석차·등급과 산출단위 평균은 저장된 산출값 그대로입니다.') : '');
+  }
+
+  function termReportScreen() {
+    const model = termReportModel();
+    return mk('저장된 학기말 성적',
+      `<div class="filter">${roomFieldFor('termReport')}${pill(model.status, model.approved ? 'ok' : 'warn')}</div>` + termReportBody(model),
+      (model.basis ? btn('과목별성적산출로 이동', 'evalSimOpenTermStage', '', false, 'calc') +
+        btn('성적산출마감관리로 이동', 'evalSimOpenTermStage', '', false, 'close') : nav('basis', '학기말 산출기준 등록')) + printButton(!model.rows.length),
+      '<span>미승인 결과도 내부 실습 조회는 가능하나 승인 상태와 구분합니다. 실제 학생부에는 전송하지 않습니다.</span>');
+  }
+
+  const allObservations = () => bucket()?.observations ?? [];
+  const editedRecord = () => editing?.scope === sk() ? allObservations().find(row => row.id === editing.id) : null;
+  function observationModel() {
+    const pupils = new Map(roster().map(s => [s.id, s]));
+    return allObservations().filter(r => pupils.has(r.studentId) && inRoom(pupils.get(r.studentId), 'observation'))
+      .sort((a, b) => b.date.localeCompare(a.date) || b.savedAt.localeCompare(a.savedAt))
+      .map(r => ({ ...r, pupil: pupils.get(r.studentId) }));
+  }
+  const wrapText = x => `<div style="white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;min-width:8em">${e(x)}</div>`;
+  function observationsTable(rows, printable = false) {
+    return table(['관찰일', '반', '성명', '활동', '관찰 내용', ...(printable ? [] : ['관리'])], rows.map(r => [
+      e(r.date), e(roomOption(r.pupil.room)), e(r.pupil.name), wrapText(r.activity), wrapText(r.text),
+      ...(printable ? [] : [btn('편집', 'evalSimObserveEdit', 'link', false, r.id) + btn('삭제', 'evalSimObserveConfirm', 'link danger', false, r.id)])
+    ]), '선택 조건에 저장된 관찰기록이 없습니다.');
+  }
+  function observationList() {
+    const rows = observationModel();
+    return mk(`관찰기록 목록 <small>${rows.length}건</small>`, `<div class="filter">${roomFieldFor('observation')}</div>` + observationsTable(rows),
+      printButton(!rows.length));
+  }
+  function observationScreen() {
+    const pupils = roster(), record = editedRecord();
+    const last = lastObservationStudent?.scope === sk() ? lastObservationStudent.id : '';
+    const id = record?.studentId ?? last;
+    const form = `<div class="filter">${field('가상 학생', sel('evalSimObsStudent', blankOption(id, '학생 선택') + pupils.map(p => o(p.id, `${roomOption(p.room)} ${p.name}`, id)).join('')))}
+      ${field('관찰일', input('evalSimObsDate', record?.date ?? '', 'type="date"'))}
+      ${field('활동 (60자 이내)', input('evalSimObsActivity', record?.activity ?? '', 'maxlength="60" placeholder="예: 토론 활동"'), 'grow')}</div>
+      <div class="pad">${field('관찰 내용 (500자 이내)', `<textarea class="safe-text" id="evalSimObsText" rows="4" maxlength="500" placeholder="가상 학생이 수행한 활동과 관찰 근거를 기록하세요.">${e(record?.text ?? '')}</textarea>`, 'grow')}</div>`;
+    return mk(record ? '관찰기록 편집' : '새 관찰기록 등록', form,
+      (record ? btn('편집 취소', 'evalSimObserveNew') : '') + btn(record ? '수정 저장' : '저장', 'evalSimObserveSave', 'primary', !pupils.length),
+      '<span>가상 학생만 기록하세요. 성적과 과목별 세특에는 자동 반영되지 않습니다.</span>') +
+      `<div id="evalSimObsResults">${observationList()}</div>`;
+  }
+  function validDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && value.slice(0, 4) !== '0000';
+  }
+
+  Object.assign(names, titles);
+  Object.assign(help, {
+    evalConfig: ['실습', '반영비율을 소수 둘째 자리까지 입력하세요. 합계는 100%, 만점은 기존 입력 기준(100점·100점·50점)과 같아야 합니다. 저장한 값은 조회용 환산에 사용되며 기존 산출기준은 자동으로 변경되지 않습니다.'],
+    regularReport: ['실습', '정기시험별로 직접 저장한 원점수, 결시 및 반별 통계를 조회합니다. 입력·마감 버튼으로 해당 시험에 이동합니다.'],
+    performanceReport: ['실습', '수행평가에 직접 저장한 원점수 및 결시를 조회하세요. 통계는 선택한 반에서 점수를 저장한 학생만 포함합니다.'],
+    observation: ['실습', '가상 학생, 관찰일, 활동과 내용을 저장하세요. 기록은 선택 과목에만 저장되며 편집, 삭제, 인쇄가 가능합니다.'],
+    termReport: ['실습', '학기말 기준의 저장된 과목별 산출 결과를 조회합니다. 미승인과 모의 결재완결 상태를 구분해 확인하세요.']
+  });
+  Object.assign(screens, {
+    evalConfig: configRows,
+    regularReport: () => assessmentReportScreen('regularReport'),
+    performanceReport: () => assessmentReportScreen('performanceReport'),
+    observation: observationScreen,
+    termReport: termReportScreen
+  });
+  Object.assign(actions, {
+    evalSimConfigDefault: () => {
+      for (const a of defaults()) {
+        $(`#evalSimWeight-${a.id}`).value = a.weight;
+        $(`#evalSimMax-${a.id}`).value = a.max;
+      }
+      updateWeightTotal();
+      toast('예시 기본값을 입력했습니다. 적용하려면 저장하세요.');
+    },
+    evalSimConfigValidate: () => { readConfig(); toast('입력 검증 완료: 반영비율 합계 100%, 만점 일치.'); },
+    evalSimConfigSave: () => {
+      const items = readConfig();
+      return save(t => { writable(t).config = { items, savedAt: stamp() }; }, '조회용 반영비율과 만점을 저장했습니다.');
+    },
+    evalSimOpenAssessment: id => {
+      D(evals.some(a => a.id === id), '고사/영역을 선택하세요.');
+      assessmentId = id;
+      go('assessment');
+    },
+    evalSimOpenTermStage: id => {
+      const b = semesterBasis();
+      D(b && ['calc', 'close'].includes(id), '학기말 산출기준을 먼저 등록하세요.');
+      basisId = b.id;
+      go(id);
+    },
+    evalSimPrint: () => {
+      if (['regularReport', 'performanceReport'].includes(view)) {
+        const model = assessmentReportModel(view);
+        D(model.hasRecords, '출력할 저장 자료가 없습니다.');
+        return printReport(view, assessmentReportBody(model));
+      }
+      if (view === 'termReport') {
+        const model = termReportModel();
+        D(model.rows.length, '출력할 저장 자료가 없습니다.');
+        return printReport(view, termReportBody(model));
+      }
+      if (view === 'observation') {
+        const rows = observationModel();
+        D(rows.length, '출력할 저장 자료가 없습니다.');
+        return printReport(view, observationsTable(rows, true));
+      }
+    },
+    evalSimObserveEdit: id => {
+      const exists = allObservations().some(r => r.id === id);
+      D(exists, '저장된 관찰기록을 찾을 수 없습니다.');
+      editing = { scope: sk(), id };
+      render();
+      $('#evalSimObsText')?.focus();
+    },
+    evalSimObserveNew: () => {
+      editing = null;
+      render();
+      $('#evalSimObsStudent')?.focus();
+    },
+    evalSimObserveSave: () => {
+      const studentId = val('evalSimObsStudent'), date = val('evalSimObsDate');
+      const activity = val('evalSimObsActivity').trim(), text = val('evalSimObsText').trim();
+      const pupil = roster().find(s => s.id === studentId);
+      D(pupil, '가상 학생을 선택하세요.');
+      D(validDate(date), '올바른 관찰일을 입력하세요.');
+      D(activity.length >= 1 && activity.length <= 60, '활동명을 1~60자로 입력하세요.');
+      D(text.length >= 1 && text.length <= 500, '관찰 내용을 1~500자로 입력하세요.');
+      const oldRecord = editedRecord();
+      const id = oldRecord?.id ?? (globalThis.crypto?.randomUUID?.() ?? `obs-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+      editing = null;
+      lastObservationStudent = { scope: sk(), id: studentId };
+      if (!inRoom(pupil, 'observation')) roomFilters.observation = String(pupil.room);
+      return save(t => {
+        const rows = writable(t).observations ??= [];
+        const record = { id, studentId, date, activity, text, savedAt: stamp() };
+        const index = rows.findIndex(r => r.id === id);
+        if (index < 0) rows.push(record); else rows.splice(index, 1, record);
+      }, oldRecord ? '관찰기록을 수정했습니다.' : '관찰기록을 저장했습니다.');
+    },
+    evalSimObserveConfirm: id => {
+      D(allObservations().some(r => r.id === id), '삭제할 관찰기록을 찾을 수 없습니다.');
+      popupConfirm('관찰기록 삭제', '선택한 가상 관찰기록을 삭제할까요?', 'evalSimObserveDelete', id);
+    },
+    evalSimObserveDelete: id => {
+      D(allObservations().some(r => r.id === id), '삭제할 관찰기록을 찾을 수 없습니다.');
+      if (editing?.scope === sk() && editing.id === id) editing = null;
+      $('#modal')?.close();
+      return save(t => {
+        const data = writable(t);
+        data.observations = data.observations.filter(r => r.id !== id);
+      }, '관찰기록을 삭제했습니다.');
+    }
+  });
+
+  for (const [id, title] of Object.entries(titles)) {
+    registerExtra(id, '성적', groups[id], title, { training: true, subjectFree: false });
+  }
+  document.addEventListener('input', ev => {
+    if (view === 'evalConfig' && ev.target.id?.startsWith('evalSimWeight-')) updateWeightTotal();
+  });
+  document.addEventListener('change', ev => {
+    const id = ev.target.id;
+    if (view === 'regularReport' && id === 'evalSimExam') {
+      examFilter = ev.target.value;
+      render();
+      $('#evalSimExam')?.focus({ preventScroll: true });
+    } else if (Object.hasOwn(roomFilters, view) && id === `evalSimRoom-${view}`) {
+      roomFilters[view] = ev.target.value;
+      if (view === 'observation') $('#evalSimObsResults').innerHTML = observationList();
+      else render();
+      $(`#${id}`)?.focus({ preventScroll: true });
+    }
+  });
+})();
+
+(() => {
+  const questionCount=5;
+  let examCourse='',examRound='';
+  const active=()=>examCourse&&examRound;
+  const bucket=()=>T().answerSim?.[examCourse]?.[examRound]??{};
+  const subjectsForAnswer=()=>subs().map(x=>[x.id,x.name]);
+  const answerChoices=Object.fromEntries([1,2,3,4,5].map(i=>[String(i),String(i)]));
+  const studentsForAnswer=()=>active()?engine.students(grade,examCourse):[];
+  function controls(){return `<div class="filter">${field('과목',sel('examCourse',choice(Object.fromEntries(subjectsForAnswer()),examCourse)))}${field('고사',sel('examRound',choice({mid:'1차 정기시험',fin:'2차 정기시험'},examRound)))}${btn('조회','examAnswerQuery','primary')}</div>`;}
+  const questionInputs=(prefix,arr=[],disabled=false)=>Array.from({length:questionCount},(_,i)=>sel(prefix+'-'+i,choice(answerChoices,arr[i]??''),disabled));
+  function okToChange(){D(active(),'과목과 정기시험을 선택해 조회하세요.');D(assState(examRound,examCourse)<=0,'정기시험 성적관리에서 해당 시험의 마감을 먼저 취소하세요.');}
+  function write(t){const a=t.answerSim??={};return (a[examCourse]??={})[examRound]??={};}
+  function answerView(){const b=bucket(),lockedAns=active()&&assState(examRound,examCourse)>0;const source=controls();if(!active())return mk('시험 선택',source+'<div class="empty">과목과 고사를 선택한 뒤 조회하세요.</div>');return mk('문항별 정답',source+table(['구분',...Array.from({length:questionCount},(_,i)=>(i+1)+'번')],[['정답',...questionInputs('exam-key',b.key,lockedAns)]]),btn('정답 저장','examKeySave','primary',lockedAns))+mk('정기시험 학생답 관리',table(['번호','이름',...Array.from({length:questionCount},(_,i)=>(i+1)+'번')],studentsForAnswer().map((s,i)=>[i+1,e(s.name),...questionInputs('exam-ans-'+i,b.responses?.[s.id],lockedAns)])),btn('학생답 저장','examResponseSave','primary',lockedAns)+nav('examMarking','채점으로 이동'),'<span>가상 객관식 5문항. 1문항 20점이며 공식 채점 방식을 대신하지 않습니다.</span>');}
+  function markingView(){const b=bucket();return mk('정기시험채점',controls()+(active()?table(['학생','맞힌 문항','점수'],studentsForAnswer().filter(s=>Object.hasOwn(b.marked??{},s.id)).map(s=>[e(s.name),(b.marked[s.id]/20)+'/5',b.marked[s.id]]),'채점을 실행하면 계산 결과가 표시됩니다.'):'<div class="empty">과목과 고사를 선택한 뒤 조회하세요.</div>'),btn('채점','examMark','primary',!active()||!b.key||!b.responses||assState(examRound,examCourse)>0)+btn('점수 반영','examMarkApply','',!active()||!b.marked||assState(examRound,examCourse)>0)+btn('출력','examMarkPrint','',!b.marked)+nav('examAnswers','학생답 관리'));
+  }
+  Object.assign(names,{examAnswers:'정기시험학생답관리',examMarking:'정기시험채점'});
+  Object.assign(help,{examAnswers:[24,'시험 선택 후 가상 정답과 학생답을 각각 저장합니다. 결시 학생은 답안 전체를 비우고 정기시험성적관리에서 결시명칭을 입력하세요.'],examMarking:[24,'채점 결과를 검토한 뒤 점수 반영을 눌러 기존 시험 점수 입력 화면에 적용합니다. 실습용 모의 채점입니다.']});
+  Object.assign(screens,{examAnswers:answerView,examMarking:markingView});
+  Object.assign(actions,{
+    examAnswerQuery:()=>{const c=val('examCourse'),r=val('examRound');D(subs().some(s=>s.id===c)&&['mid','fin'].includes(r),'과목과 정기시험을 모두 선택하세요.');examCourse=c;examRound=r;render();},
+    examKeySave:()=>{okToChange();const key=questionInputs('dummy').map((_,i)=>val('exam-key-'+i));D(key.every(Boolean),'정답 5개를 모두 선택하세요.');return save(t=>{const b=write(t);b.key=key;delete b.marked;},'가상 정답을 저장했습니다.');},
+    examResponseSave:()=>{okToChange();const responses={};for(const [i,s] of studentsForAnswer().entries()){const a=Array.from({length:questionCount},(_,j)=>val('exam-ans-'+i+'-'+j));if(a.some(Boolean))responses[s.id]=a;}D(Object.keys(responses).length,'학생답을 한 명 이상 입력하세요.');return save(t=>{const b=write(t);b.responses=responses;delete b.marked;},'가상 학생답을 저장했습니다.');},
+    examMark:()=>{okToChange();const b=bucket();D(b.key?.length===questionCount&&Object.keys(b.responses??{}).length,'학생답관리에서 정답과 학생답을 먼저 저장하세요.');const m=Object.fromEntries(Object.entries(b.responses).map(([id,a])=>[id,a.reduce((total,k,i)=>total+(k===b.key[i]?20:0),0)]));return save(t=>{write(t).marked=m;},'가상 답안 채점을 완료했습니다.');},
+    examMarkApply:()=>{okToChange();const b=bucket(),mark=b.marked;D(mark,'채점을 먼저 실행하세요.');const key=sk(examCourse);if(T().bases.some(b=>stage(b,examCourse).items?.some(a=>a.id===examRound||a.reference===examRound)&&(stage(b,examCourse).lock||fin(b).lock)))throw Error('이 시험을 사용하는 학기말 성적 마감을 먼저 취소하세요.');return save(t=>{const perCourse=(t.entries[key]??={});const old=perCourse[examRound]??{};perCourse[examRound]={...old,...Object.fromEntries(Object.entries(mark).map(([id,score])=>[id,{score}]))};(t.assess[key]??={})[examRound]=studentsForAnswer().every(s=>perCourse[examRound][s.id])?0:-1;for(const base of t.bases){const q=base.subjects?.[key];if(q?.items?.some(x=>x.id===examRound||x.reference===examRound)){delete q.points;delete q.result;}}},'가상 시험 점수 입력 화면에 반영했습니다.');},
+    examMarkPrint:()=>{const m=bucket().marked;if(!m)return;modal('정기시험 채점 결과(실습용)',table(['가상 학생','점수'],studentsForAnswer().filter(s=>Object.hasOwn(m,s.id)).map(s=>[e(s.name),m[s.id]])),true);}
+  });
+  for(const id of ['examAnswers','examMarking'])registerExtra(id,'성적','정기시험',names[id],{training:true,subjectFree:true});
+})();
+
+/*
+ * 12/02 NEIS practice: inject after the host helpers and before initialView().
+ * Scope: 2026학년도 1학년 2학기, the app's fictional practice roster and current
+ * in-tab records. Writes only extension-owned t.recordsSim data via save();
+ * does not submit, certify, change host attendance/grades/student records, or
+ * use the network or browser storage. The print dialog is the host's local one.
+ *
+ * Offline/manual QA: query a date/subject/class/period; fill attendance, change a
+ * student, save, and revisit the date view. Compare filtered statistics, try a
+ * reversed range, clear a period and verify the totals. Query one fictional
+ * student, check blank/practice-only output and reflected data if present. Load
+ * a correction source, save → request → mock approve → mock apply → undo, then
+ * compare that student's print preview and verify host data is unchanged.
+ */
+(() => {
+  'use strict';
+
+  const label = {
+    periodAttend: '과목별출결관리',
+    attStats: '출결현황및통계',
+    recordPrint: '학교생활기록부조회및출력',
+    recordCorrection: '학생부정정대장관리'
+  };
+  const day0 = '2026-12-02', firstDay = '2026-08-01', lastDay = '2027-02-28';
+  const periods = [1, 2, 3, 4, 5, 6, 7, 8];
+  const kinds = {
+    present: '출석', excused: '인정결석', sick: '질병결석', unexcused: '미인정결석',
+    other: '기타결석', late: '지각', early: '조퇴', partial: '결과'
+  };
+  const absentKinds = ['excused', 'sick', 'unexcused', 'other'];
+  const otherKinds = ['late', 'early', 'partial'];
+  const fields = { note: '세부능력 및 특기사항', achievement: '성취도', raw: '원점수' };
+  const phases = { draft: '임시저장', submitted: '모의 승인요청', approved: '모의 승인', applied: '모의 반영' };
+  const model = () => T().recordsSim?.[gk()] ?? {};
+  const edit = t => ((t.recordsSim ??= {})[gk()] ??= {});
+  const program = () => subs();
+  const course = id => program().find(c => c.id === id);
+  const courseName = id => course(id)?.name ?? '과목 없음';
+  const people = id => course(id) ? practiceRoster(id) : [];
+  const allPeople = () => [...new Map(program().flatMap(c => people(c.id)).map(s => [s.id, s])).values()];
+  const roomOptions = () => [...new Set(allPeople().map(s => s.room))].sort((a, b) => a - b);
+  const studentLabel = s => `${s.room}반 ${s.name}`;
+  const byStudent = id => allPeople().find(s => s.id === id);
+  const status = text => `<p class="statusline">${e(text)}</p>`;
+  const noData = text => `<div class="empty">${e(text)}</div>`;
+  const filter = html => `<div class="filter">${html}</div>`;
+  const scope = '실습 전용 · 가상 학생 자료 · 공식 나이스와 연결되지 않습니다.';
+  const printNotice = '실습용 · 가상 학생 자료 · 공식 증명서가 아닙니다.';
+  const courseOpts = (id, all = false) => (all ? o('', '전체 과목', id) : '') + program().map(c => o(c.id, c.name, id)).join('');
+  const roomOpts = (id, all = false) => (all ? o('', '전체 반', id) : '') + roomOptions().map(r => o(r, `${r}반`, id)).join('');
+  const studentOpts = (id, list = allPeople()) => o('', '가상 학생 선택', id) + list.map(s => o(s.id, studentLabel(s), id)).join('');
+  const dateInput = (id, date) => input(id, date, `type="date" min="${firstDay}" max="${lastDay}"`);
+  const exceptionCount = counts => absentKinds.reduce((n, id) => n + (counts[id] ?? 0), 0);
+  const specialCount = counts => otherKinds.reduce((n, id) => n + (counts[id] ?? 0), 0);
+  const countCell = (counts, id) => counts[id] ?? 0;
+  const count = values => {
+    const by = { total: 0 };
+    for (const key of values) if (Object.hasOwn(kinds, key)) { by[key] = (by[key] ?? 0) + 1; by.total++; }
+    return by;
+  };
+  const fmtText = text => text === '' || text == null ? '—' : e(text).replaceAll('\n', '<br>');
+  function validateDate(text) {
+    D(/^\d{4}-\d{2}-\d{2}$/.test(text) && text >= firstDay && text <= lastDay,
+      '실습 기간(2026-08-01~2027-02-28) 안의 날짜를 선택하세요.');
+    const date = new Date(`${text}T00:00:00.000Z`);
+    D(Number.isFinite(+date) && date.toISOString().slice(0, 10) === text, '날짜를 확인하세요.');
+    return text;
+  }
+
+  // Attendance observations: one saved entry per fictional student per class period.
+  const entryFilter = () => model().entryFilter ?? { date: day0, cid: program()[0]?.id ?? '', room: roomOptions()[0], period: 1, mode: 'period' };
+  const entryKey = f => `${f.date}/${f.cid}/${f.room}/${f.period}`;
+  const entryAt = f => model().sessions?.[entryKey(f)];
+  const entryPeople = f => people(f.cid).filter(s => s.room === f.room);
+  function entryFromForm(f = entryFilter()) {
+    const date = validateDate(val('rs-att-date')), cid = val('rs-att-course'), room = Number(val('rs-att-room')), period = Number(val('rs-att-period'));
+    D(course(cid) && roomOptions().includes(room) && periods.includes(period), '과목, 반, 교시를 선택하세요.');
+    return { date, cid, room, period, mode: f.mode };
+  }
+  function assertSameEntry() {
+    const f = entryFilter();
+    D(entryKey(f) === entryKey(entryFromForm(f)), '조회 조건을 변경했습니다. 조회를 먼저 누르세요.');
+    return f;
+  }
+  function entryScreen() {
+    const f = entryFilter(), list = entryPeople(f), rec = entryAt(f), daily = f.mode === 'daily';
+    const form = filter([
+      field('일자', dateInput('rs-att-date', f.date)), field('과목', sel('rs-att-course', courseOpts(f.cid))),
+      field('반', sel('rs-att-room', roomOpts(f.room))), field('교시', sel('rs-att-period', periods.map(p => o(p, `${p}교시`, f.period)).join(''))),
+      btn('조회', 'rsAttQuery', 'primary', !program().length)
+    ].join(''));
+    const toggles = filter(btn('교시별 입력', 'rsAttMode', daily ? '' : 'primary', !daily, 'period') + btn('일자별 현황', 'rsAttMode', daily ? 'primary' : '', daily, 'daily'));
+    const head = mk('과목별 출결 조회', form + toggles + status(scope));
+    if (daily) {
+      const day = periods.map(period => ({ period, rec: entryAt({ ...f, period }) }));
+      const rows = list.map(s => [e(s.name), ...day.map(x => e(kinds[x.rec?.values[s.id]] ?? '미입력'))]);
+      const detail = day.map(x => btn(`${x.period}교시 입력`, 'rsAttOpenPeriod', '', !list.length, x.period)).join('');
+      return head + mk('일자별 교시 출결', status(`${f.date} · ${courseName(f.cid)} · ${f.room}반`) + table(['가상 학생', ...periods.map(p => `${p}교시`)], rows, '해당 과목과 반에 가상 학생이 없습니다.'), '', detail);
+    }
+    const rows = list.map((s, i) => [e(s.name), `<select id="rs-mark-${i}" aria-label="${e(`${s.name} 출결 상태`)}">${options({ '': '미입력', ...kinds }, rec?.values[s.id] ?? '')}</select>`]);
+    const details = [`${f.date} · ${courseName(f.cid)} · ${f.room}반 · ${f.period}교시`, `저장된 학생 ${Object.keys(rec?.values ?? {}).length}/${list.length}명`, rec ? `저장 시각 ${datestr(rec.at)}` : '저장된 출결 없음'];
+    return head + mk('교시별 출결 입력', status(details.join(' · ')) + table(['가상 학생', '출결 상태'], rows, '해당 과목과 반에 가상 학생이 없습니다.'),
+      btn('미입력만 출석으로', 'rsAttFill', '', !list.length) + btn('저장', 'rsAttSave', 'primary', !list.length) + btn('교시 삭제', 'rsAttDelete', '', !rec),
+      nav('attStats', '출결현황및통계 ›') + nav('attendance', '학기별과목출결마감 ›'));
+  }
+
+  // Statistics aggregate only saved observations, never an official attendance rate.
+  const statsFilter = () => model().statsFilter ?? { from: firstDay, to: lastDay, cid: '', room: 0 };
+  function statsRows(f, studentId = '') {
+    return Object.values(model().sessions ?? {}).filter(x => x.date >= f.from && x.date <= f.to && (!f.cid || x.cid === f.cid) && (!f.room || x.room === f.room))
+      .map(x => ({ ...x, counts: count(studentId ? [x.values[studentId]] : Object.values(x.values)) }))
+      .filter(x => x.counts.total > 0)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.period - b.period || a.cid.localeCompare(b.cid) || a.room - b.room);
+  }
+  const statsColumns = ['저장 교시', '입력 건수', '출석', ...absentKinds.map(id => e(kinds[id])), ...otherKinds.map(id => e(kinds[id]))];
+  function countCells(n, records) { return [n, records.total, ...Object.keys(kinds).map(id => countCell(records, id))]; }
+  function summary(f, rows) {
+    const counters = count(rows.flatMap(x => Object.values(x.values)));
+    const groups = new Map();
+    rows.forEach(x => {
+      const id = `${x.cid}/${x.room}`;
+      if (!groups.has(id)) groups.set(id, { cid: x.cid, room: x.room, entries: [], n: 0 });
+      const group = groups.get(id);
+      group.n++;
+      group.entries.push(...Object.values(x.values));
+    });
+    return status(`${f.from}~${f.to} · ${f.cid ? courseName(f.cid) : '전체 과목'} · ${f.room ? `${f.room}반` : '전체 반'}`)
+      + table(['구분', ...statsColumns], rows.length ? [['합계', ...countCells(rows.length, counters)]] : [], '조건에 맞는 저장 자료가 없습니다.')
+      + table(['과목', '반', ...statsColumns], [...groups.values()].sort((a, b) => courseName(a.cid).localeCompare(courseName(b.cid), 'ko') || a.room - b.room)
+        .map(x => [e(courseName(x.cid)), e(`${x.room}반`), ...countCells(x.n, count(x.entries))]), '과목·반별 집계 자료가 없습니다.')
+      + status('한 학생의 한 교시 상태를 1건으로 계산합니다. 미입력은 제외합니다. 학기별과목출결마감 자료 및 공식 출결일수에 반영되지 않습니다.');
+  }
+  function statsScreen() {
+    const f = statsFilter(), rows = statsRows(f);
+    const form = filter([
+      field('시작일', dateInput('rs-stats-from', f.from)), field('종료일', dateInput('rs-stats-to', f.to)),
+      field('과목', sel('rs-stats-course', courseOpts(f.cid, true))), field('반', sel('rs-stats-room', roomOpts(f.room || '', true))),
+      btn('조회', 'rsStatsQuery', 'primary'), btn('조건 초기화', 'rsStatsReset')
+    ].join(''));
+    return mk('출결 현황 조회', form) + mk('저장한 과목별 출결 통계', summary(f, rows),
+      btn('교시별 내역', 'rsStatsDetail', '', !rows.length) + btn('집계표 출력', 'rsStatsPrint', '', !rows.length), nav('periodAttend', '과목별출결관리 ›'));
+  }
+
+  // Read the in-tab school reflection and saved note buckets (no fallback to seed grades).
+  function original(sid, cid, item) {
+    const t = T(), reflected = t.school?.[sk(cid)]?.[sid];
+    if (reflected) return { from: 'reflected', text: String(reflected[item] ?? '') };
+    if (item === 'note' && t.notes?.[sk(cid)]?.[sid]) return { from: 'note', text: String(t.notes[sk(cid)][sid]) };
+    return { from: 'none', text: '' };
+  }
+  const originNames = { reflected: '학생부반영 실습 자료', note: '저장된 세특(미반영)', none: '기존 실습 자료 없음' };
+  const corrections = () => model().corrections ?? [];
+  const sameTarget = (x, f) => x.sid === f.sid && x.cid === f.cid && x.item === f.item;
+  const unchanged = x => {
+    const now = original(x.sid, x.cid, x.item);
+    return now.from === x.from && now.text === x.before;
+  };
+  function projected(sid, cid, item) {
+    const base = original(sid, cid, item);
+    const fixed = base.from === 'none' ? null : corrections().find(x => sameTarget(x, { sid, cid, item }) && x.phase === 'applied' && unchanged(x));
+    return { text: fixed?.after ?? base.text, from: base.from, fixed: Boolean(fixed) };
+  }
+  function recordBody(s) {
+    const subjects = program().filter(c => people(c.id).some(p => p.id === s.id));
+    const projectedRows = subjects.map(c => {
+      const r = T().school?.[sk(c.id)]?.[s.id];
+      const ach = projected(s.id, c.id, 'achievement'), raw = projected(s.id, c.id, 'raw'), note = projected(s.id, c.id, 'note');
+      const correction = [ach, raw, note].some(x => x.fixed);
+      const state = r ? '실습 반영 완료' : note.from === 'note' ? '세특만 저장됨 · 미반영' : '반영 자료 없음';
+      const lateNote = T().notes?.[sk(c.id)]?.[s.id];
+      const noteText = fmtText(note.text) + (r && lateNote && String(lateNote) !== String(r.note ?? '')
+        ? `<br><small>별도 저장된 세특(미반영): ${fmtText(lateNote)}</small>` : '');
+      return [e(c.name), fmtText(ach.text), fmtText(raw.text), fmtText(r?.guidance), noteText, e(state + (correction ? ' · 실습 정정' : ''))];
+    });
+    const sessions = statsRows({ from: firstDay, to: lastDay, cid: '', room: s.room }, s.id);
+    const attendance = subjects.flatMap(c => {
+      const rows = sessions.filter(x => x.cid === c.id);
+      if (!rows.length) return [];
+      const counts = count(rows.map(x => x.values[s.id]));
+      return [[e(c.name), counts.total, countCell(counts, 'present'), exceptionCount(counts), specialCount(counts)]];
+    });
+    return status(printNotice) + status(`2026학년도 ${grade}학년 ${term}학기 · ${studentLabel(s)} · 가상고등학교`)
+      + '<h3>교과학습발달상황</h3>' + table(['과목', '성취도', '원점수', '보장지도', '세부능력 및 특기사항', '자료 상태'], projectedRows)
+      + '<h3>과목별 출결 입력 내역(실습 집계)</h3>' + table(['과목', '입력 교시', '출석', '결석', '지각·조퇴·결과'], attendance, '저장된 과목별 출결이 없습니다.')
+      + status('현재 탭의 실습 자료만 표시합니다. 출결일수 및 공식 학생부는 생성되지 않습니다.');
+  }
+  const selectedRecordStudent = () => byStudent(model().recordSid);
+  function recordScreen() {
+    const s = selectedRecordStudent();
+    const form = filter(field('가상 학생', sel('rs-record-student', studentOpts(s?.id))) + btn('조회', 'rsRecordQuery', 'primary') + btn('출력 미리보기', 'rsRecordPreview', '', !s));
+    return mk('학교생활기록부 조회 조건', form + status(scope))
+      + mk('학생부 실습 자료', s ? recordBody(s) : noData('가상 학생을 선택하고 조회를 누르세요.'), '', nav('school', '학생부반영 ›') + nav('recordCorrection', '학생부정정대장관리 ›'));
+  }
+
+  // Mock correction lifecycle: original is a snapshot; stale or unrelated originals
+  // cannot be applied, and mock application never mutates the source bucket.
+  const correctionFilter = () => model().correctionFilter ?? { sid: '', cid: program()[0]?.id ?? '', item: 'note' };
+  function correctionFromForm() {
+    const f = { sid: val('rs-corr-student'), cid: val('rs-corr-course'), item: val('rs-corr-item') };
+    D(course(f.cid) && Object.hasOwn(fields, f.item), '과목과 정정 항목을 선택하세요.');
+    D(!f.sid || people(f.cid).some(s => s.id === f.sid), '해당 과목의 가상 학생을 선택하세요.');
+    return f;
+  }
+  function correctionScreen() {
+    const f = correctionFilter(), base = f.sid ? original(f.sid, f.cid, f.item) : null;
+    const allowed = Boolean(base && (base.from !== 'none' || f.item === 'note'));
+    const all = corrections();
+    const query = filter(field('가상 학생', sel('rs-corr-student', studentOpts(f.sid))) + field('과목', sel('rs-corr-course', courseOpts(f.cid)))
+      + field('정정 항목', sel('rs-corr-item', options(fields, f.item))) + btn('선택 자료 조회', 'rsCorrQuery', 'primary') + btn('현재 실습 자료 가져오기', 'rsCorrFind'));
+    const context = base ? table(['가상 학생', '과목', '항목', '자료 출처', '정정 전'], [[e(studentLabel(byStudent(f.sid))), e(courseName(f.cid)), e(fields[f.item]), e(originNames[base.from]), fmtText(base.text)]])
+      : noData('가상 학생·과목·항목을 선택해 조회하거나, 현재 저장된 실습 자료를 찾아보세요.');
+    const after = f.item === 'note' ? `<textarea class="safe-text" id="rs-corr-after" maxlength="500" rows="3" placeholder="가상 학생의 정정 내용만 입력하세요."${allowed ? '' : ' disabled'}></textarea>`
+      : f.item === 'achievement' ? sel('rs-corr-after', o('', '선택하세요', '') + 'ABCDE'.split('').map(x => o(x, x, '')).join(''), !allowed)
+        : input('rs-corr-after', '', `type="number" min="0" max="100" step="0.01"${allowed ? '' : ' disabled'}`);
+    const form = `<div class="pad">${field('정정 후', after)}${field('정정 사유', input('rs-corr-reason', '', `maxlength="120" placeholder="예: 연습 자료 입력 오류 수정"${allowed ? '' : ' disabled'}`))}</div>`;
+    const sourceNote = base?.from === 'none' ? status(allowed ? '현재 원문이 없습니다. 세특을 처음 입력하는 정정 절차를 연습할 수 있으나, 모의 반영해도 원본 학생부나 출력에는 새 자료를 만들지 않습니다.' : '이 항목은 먼저 학생부반영 화면에서 가상 성적을 모의 반영해야 합니다.') : '';
+    const rows = [...all].reverse().map(x => {
+      const buttons = (x.phase === 'draft' ? btn('승인요청', 'rsCorrAdvance', '', false, x.id) + btn('삭제', 'rsCorrDelete', '', false, x.id)
+        : x.phase === 'submitted' ? btn('모의 승인', 'rsCorrAdvance', 'primary', !unchanged(x), x.id) + btn('요청 취소', 'rsCorrBack', '', false, x.id)
+          : x.phase === 'approved' ? btn('모의 반영', 'rsCorrAdvance', 'primary', !unchanged(x), x.id) + btn('승인 취소', 'rsCorrBack', '', false, x.id)
+            : btn('모의 반영 취소', 'rsCorrBack', '', false, x.id));
+      return [e(`연습-${x.id}`), e(byStudent(x.sid)?.name ?? '가상 학생'), e(courseName(x.cid)), e(fields[x.item]),
+        pill(phases[x.phase], x.phase === 'applied' ? 'ok' : 'blue') + (!unchanged(x) ? ' ' + pill('원본 변경', 'warn') : ''),
+        btn('정정 내역', 'rsCorrDetails', '', false, x.id), `<div class="toolbar">${buttons}</div>`];
+    });
+    return mk('가상 학생부 정정 등록', query + status(scope) + context + sourceNote + form, '', btn('정정대장 임시저장', 'rsCorrSave', 'primary', !allowed))
+      + mk('학생부 정정대장 · 모의', table(['실습 번호', '가상 학생', '과목', '항목', '상태', '내용', '처리'], rows, '등록된 가상 정정 내역이 없습니다.'), '', nav('recordPrint', '학교생활기록부조회및출력 ›'));
+  }
+
+  Object.assign(names, label);
+  Object.assign(help, {
+    periodAttend: ['안내', '일자·과목·반·교시를 조회하고 가상 학생의 출결을 저장하세요. 일자별 현황에서 교시를 비교할 수 있습니다. 학기별과목출결마감 자료와는 별개의 실습입니다.'],
+    attStats: ['안내', '기간·과목·반 조건으로 이 탭에서 입력한 과목별 출결만 집계합니다. 미입력은 제외합니다.'],
+    recordPrint: ['안내', '가상 학생을 한 명 선택하여 현재 실습의 자료를 조회하고 출력하세요. 공식 학교생활기록부는 발급되지 않습니다.'],
+    recordCorrection: ['안내', '현재 실습 자료에서 정정 전 내용을 확인한 뒤 정정 등록, 모의 승인요청·승인·반영을 연습하세요. 실제 학생 정보를 입력하지 마세요.']
+  });
+  Object.assign(screens, { periodAttend: entryScreen, attStats: statsScreen, recordPrint: recordScreen, recordCorrection: correctionScreen });
+  Object.assign(actions, {
+    rsAttQuery: () => { const f = entryFromForm(); save(t => { edit(t).entryFilter = f; }, '과목별 출결을 조회했습니다.'); },
+    rsAttMode: mode => { const f = entryFromForm(); D(['daily', 'period'].includes(mode), '출결 보기를 선택하세요.'); save(t => { edit(t).entryFilter = { ...f, mode }; }, mode === 'daily' ? '일자별 현황을 조회했습니다.' : '교시별 입력 화면을 열었습니다.'); },
+    rsAttOpenPeriod: p => { const f = assertSameEntry(), period = Number(p); D(periods.includes(period), '교시를 선택하세요.'); save(t => { edit(t).entryFilter = { ...f, period, mode: 'period' }; }, `${period}교시 입력 화면을 열었습니다.`); },
+    rsAttFill: () => {
+      const f = assertSameEntry();
+      let n = 0;
+      entryPeople(f).forEach((_, i) => { const select = $(`#rs-mark-${i}`); if (select && !select.value) { select.value = 'present'; n++; } });
+      toast(n ? `${n}명의 미입력 상태를 출석으로 선택했습니다. 저장을 눌러 적용하세요.` : '미입력 상태가 없습니다.');
+    },
+    rsAttSave: () => {
+      const f = assertSameEntry(), list = entryPeople(f);
+      D(f.mode === 'period' && list.length, '교시와 가상 학생을 먼저 조회하세요.');
+      const values = Object.fromEntries(list.map((s, i) => [s.id, val(`rs-mark-${i}`)]).filter(([, v]) => Object.hasOwn(kinds, v)));
+      const n = Object.keys(values).length;
+      D(n || entryAt(f), '저장할 출결이 없습니다. 상태를 하나 이상 선택하세요.');
+      save(t => {
+        const sessions = (edit(t).sessions ??= {});
+        if (n) sessions[entryKey(f)] = { date: f.date, cid: f.cid, room: f.room, period: f.period, values, at: stamp() };
+        else delete sessions[entryKey(f)];
+      }, n ? `${n}명의 교시 출결을 저장했습니다.` : '선택 교시의 입력값을 모두 비웠습니다.');
+    },
+    rsAttDelete: () => {
+      const f = assertSameEntry();
+      D(entryAt(f), '삭제할 교시의 저장 자료가 없습니다.');
+      popupConfirm('교시 출결 삭제', `${f.date} ${courseName(f.cid)} ${f.room}반 ${f.period}교시의 실습 출결만 삭제합니다.`, 'rsAttDeleteConfirm', entryKey(f));
+    },
+    rsAttDeleteConfirm: key => {
+      D(key === entryKey(entryFilter()) && Object.hasOwn(model().sessions ?? {}, key), '삭제할 교시를 다시 선택하세요.');
+      $('#modal')?.close();
+      save(t => { delete edit(t).sessions[key]; }, '선택 교시의 실습 출결을 삭제했습니다.');
+    },
+    rsStatsQuery: () => {
+      const from = validateDate(val('rs-stats-from')), to = validateDate(val('rs-stats-to')), cid = val('rs-stats-course'), room = Number(val('rs-stats-room'));
+      D(from <= to, '종료일은 시작일보다 빠를 수 없습니다.');
+      D((!cid || course(cid)) && (!room || roomOptions().includes(room)), '검색할 과목과 반을 확인하세요.');
+      save(t => { edit(t).statsFilter = { from, to, cid, room }; }, '저장된 과목별 출결을 집계했습니다.');
+    },
+    rsStatsReset: () => save(t => { delete edit(t).statsFilter; }, '조회 조건을 초기화했습니다.'),
+    rsStatsDetail: () => {
+      const rows = statsRows(statsFilter());
+      modal('교시별 출결 내역 · 실습용', status(scope) + table(['일자', '교시', '과목', '반', ...statsColumns.slice(1)],
+        rows.map(x => [e(x.date), e(`${x.period}교시`), e(courseName(x.cid)), e(`${x.room}반`), ...countCells(1, x.counts).slice(1)]), '조건에 맞는 저장 자료가 없습니다.'));
+    },
+    rsStatsPrint: () => { const f = statsFilter(); modal('과목별 출결 집계표 · 실습용', status(printNotice) + summary(f, statsRows(f)), true); },
+    rsRecordQuery: () => {
+      const s = byStudent(val('rs-record-student'));
+      D(s, '조회할 가상 학생을 선택하세요.');
+      save(t => { edit(t).recordSid = s.id; }, '가상 학생의 현재 실습 자료를 조회했습니다.');
+    },
+    rsRecordPreview: () => {
+      const s = selectedRecordStudent();
+      D(s && s.id === val('rs-record-student'), '출력할 가상 학생을 다시 조회하세요.');
+      modal('학교생활기록부 실습 조회 · 공식 증명서 아님', recordBody(s), true);
+    },
+    rsCorrQuery: () => {
+      const f = correctionFromForm();
+      D(f.sid, '조회할 가상 학생을 선택하세요.');
+      save(t => { edit(t).correctionFilter = f; }, '정정 전 실습 자료를 조회했습니다.');
+    },
+    rsCorrFind: () => {
+      const f = correctionFromForm();
+      const catalog = program().filter(c => !f.sid || c.id === f.cid);
+      const candidates = catalog.flatMap(c => people(c.id).filter(s => !f.sid || s.id === f.sid).flatMap(s =>
+        [f.item, ...Object.keys(fields).filter(item => item !== f.item)].map(item => ({ sid: s.id, cid: c.id, item }))));
+      const found = candidates.find(x => original(x.sid, x.cid, x.item).text !== '');
+      if (!found && !f.sid) { toast('가져올 자료가 없습니다. 가상 학생을 직접 선택하거나 세특·학생부반영 화면에서 실습 자료를 먼저 저장하세요.', true); return; }
+      save(t => { edit(t).correctionFilter = found ?? f; }, found ? '현재 실습에서 저장된 정정 전 자료를 가져왔습니다.' : '선택한 가상 학생·과목에 가져올 원문이 없습니다.');
+    },
+    rsCorrSave: () => {
+      const f = correctionFromForm(), loaded = correctionFilter();
+      D(f.sid && sameTarget(loaded, f), '가상 학생·과목·항목을 먼저 조회하세요.');
+      const base = original(f.sid, f.cid, f.item), reason = val('rs-corr-reason').trim();
+      let after = val('rs-corr-after').trim();
+      D(!corrections().some(x => sameTarget(x, f)), '같은 가상 학생·과목·항목의 정정 건이 이미 있습니다. 기존 건을 처리하거나 임시저장 건을 삭제하세요.');
+      D(reason && reason.length <= 120, '정정 사유를 120자 이내로 입력하세요.');
+      if (f.item === 'raw') {
+        D(base.from === 'reflected' && /^\d{1,3}(?:\.\d{1,2})?$/.test(after) && Number(after) <= 100, '반영된 원점수와 0~100(소수 둘째 자리까지) 사이의 정정값을 확인하세요.');
+        after = String(Number(after));
+      } else if (f.item === 'achievement') D(base.from === 'reflected' && /^[ABCDE]$/.test(after), '반영된 성적이 있어야 하며 성취도는 A~E 중에서 선택하세요.');
+      else D(after.length > 0 && after.length <= 500, '정정 후 세특을 500자 이내로 입력하세요.');
+      D(after !== base.text, '정정 후 값이 정정 전과 같습니다.');
+      save(t => {
+        const m = edit(t), id = (m.nextCorrection ?? 0) + 1;
+        m.nextCorrection = id;
+        (m.corrections ??= []).push({ ...f, id, phase: 'draft', before: base.text, from: base.from, after, reason, updated: stamp() });
+      }, '가상 학생의 정정 건을 임시저장했습니다.');
+    },
+    rsCorrDetails: id => {
+      const x = corrections().find(c => String(c.id) === id);
+      D(x, '정정대장에 해당 건이 없습니다.');
+      modal(`가상 정정 내역 · 연습-${x.id}`, status(scope) + status(`${byStudent(x.sid)?.name ?? '가상 학생'} · ${courseName(x.cid)} · ${fields[x.item]}`)
+        + table(['구분', '내용'], [['자료 출처', e(originNames[x.from])], ['정정 전', fmtText(x.before)], ['정정 후', fmtText(x.after)], ['사유', fmtText(x.reason)], ['상태', e(phases[x.phase])], ['변경 시각', e(datestr(x.updated))]])
+        + (!unchanged(x) ? status('조회 당시와 원본이 달라 모의 반영할 수 없습니다. 진행을 취소하고 새 원문으로 등록하세요.') : ''));
+    },
+    rsCorrAdvance: id => transition(id, { draft: 'submitted', submitted: 'approved', approved: 'applied' }, true),
+    rsCorrBack: id => transition(id, { applied: 'approved', approved: 'submitted', submitted: 'draft' }, false),
+    rsCorrDelete: id => {
+      D(corrections().some(x => String(x.id) === id && x.phase === 'draft'), '임시저장 건만 삭제할 수 있습니다.');
+      popupConfirm('가상 정정대장 삭제', `임시저장된 연습-${id} 건을 삭제합니다. 원본 자료는 변경되지 않습니다.`, 'rsCorrDeleteConfirm', id);
+    },
+    rsCorrDeleteConfirm: id => {
+      D(corrections().some(x => String(x.id) === id && x.phase === 'draft'), '임시저장 건만 삭제할 수 있습니다.');
+      $('#modal')?.close();
+      save(t => { const m = edit(t); m.corrections = m.corrections.filter(x => String(x.id) !== id); }, '임시저장된 가상 정정 건을 삭제했습니다.');
+    }
+  });
+
+  function transition(id, flow, checkSource) {
+    const x = corrections().find(y => String(y.id) === id), phase = flow[x?.phase];
+    D(x && phase, '현재 단계에서는 이 작업을 처리할 수 없습니다.');
+    D(!checkSource || unchanged(x), '정정 전 자료가 바뀌었습니다. 등록을 취소하고 현재 자료를 다시 조회하세요.');
+    save(t => {
+      const row = edit(t).corrections.find(y => y.id === x.id);
+      row.phase = phase;
+      row.updated = stamp();
+    }, `${phases[phase]} 상태로 변경했습니다. 원본 자료는 변경되지 않습니다.`);
+  }
+
+  for (const [id, area, group] of [
+    ['periodAttend', '학적', '출결관리'], ['attStats', '학적', '출결현황및통계'],
+    ['recordPrint', '학생부', '학교생활기록부'], ['recordCorrection', '학생부', '정정대장관리']
+  ]) registerExtra(id, area, group, label[id], { training: true, subjectFree: true });
+})();
+
 initialView();
 
 /* Contextual control guidance */
@@ -1534,6 +2566,7 @@ initialView();
     room: '작업할 강의실을 선택하세요. 강의실별 이수나 출결은 1·2반에서 각각 처리하세요.',
     includeFilter: '대상자 표에 포함·포함안함·전체 중 어느 학생을 표시할지 선택하세요. 필터는 저장된 명단을 바꾸지 않습니다.',
     student: '조회·기록·모의 반영할 가상 학생 한 명을 선택하세요.',
+    pullEvalSetup: '반영비율/만점관리에서 저장한 과목의 비율을 가져옵니다. 포함할 평가가 모의 승인 상태여야 합니다.',
     openBasisRegistration: '새 산출기준을 등록하고 현재 조회조건에 선택합니다. 학기말 실습에는 학기말 기준이 필요합니다.',
     newKind: '학기말은 한 학기당 하나만 등록됩니다. 별도 정기시험 산출은 해당 시험의 학생부 미반영을 선택하세요.',
     basisName: '후속 단계에서 알아볼 수 있도록 중복되지 않는 기준명을 1~35자로 입력하세요. 예: 학기말 또는 1차 정기시험.',
