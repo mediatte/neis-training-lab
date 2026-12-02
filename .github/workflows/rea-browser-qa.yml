@@ -128,7 +128,7 @@ jobs:
             check(info.isFile() && info.size > 1000 && info.size < 2_000_000, failure);
             const bytes = await readFile(fixturePath);
             const html = bytes.toString('utf8');
-            const appVersion = html.match(/<meta\s+name=["']neis-practice-version["']\s+content=["'](rea-v[34])["']\s*\/?\s*>/i)?.[1];
+            const appVersion = html.match(/<meta\s+name=["']neis-practice-version["']\s+content=["'](rea-v[345])["']\s*\/?\s*>/i)?.[1];
             const appSha = createHash('sha256').update(bytes).digest('hex');
             check(appVersion && html.includes('공개 가상 실습') && html.includes('labAdminClearConfirm') && html.includes('newBasis'), failure);
             check(appVersion !== 'rea-v3' || appSha === '6d41aaeb76bb969c0744e6cef15d051861463aeb705dd325fd107f82da1797d5', failure);
@@ -171,22 +171,55 @@ jobs:
             const criteria = "main button[data-do='labAdminDomain'][data-value='criteria']";
             const clearPrompt = "main button[data-do='labAdminClearPrompt'][data-value='criteria']";
             const count = "main .statusline[role='status']";
+            const v5 = appVersion === 'rea-v5';
+            const criteriaCount = v5 ? 2 : 1;
+            const countWithRecords = `${count}:has-text('전체 ${criteriaCount}건 · 조회 ${criteriaCount}건')`;
+            const subjectSettings = "main tbody tr:has(td:text-is('REA-DEMO-BASIS')) button[data-do='openBasisSubjects']";
+            const koreanRule = `${modal} #basisDot-kor1`;
+            const mathRule = `${modal} #basisDot-math1`;
             const actions = [
               see('basis-empty', empty), click('save-blank', save),
               see('blank-rejected', "#toast:text-is('성적구분을 선택하세요.')"), see('blank-left-basis-empty', empty),
               pick('select-grade-kind', 'main #newKind', 'sem'), fill('fill-fictional-name', 'main #basisName', 'REA-DEMO-BASIS'),
-              pick('select-small-class-rule', 'main #dot', 'dot'), click('save-basis', save),
+              pick('select-small-class-rule', 'main #dot', 'dot'),
+              ...(v5 ? [fill('v5-assign-semester-order', 'main #basisOrder', '7')] : []),
+              click('save-basis', save),
               see('saved-row', "main tbody tr:has(td:text-is('REA-DEMO-BASIS')):has(td:text-is('점으로 표기'))"),
+              // A later registration with a lower number must display first; this is not a check of insertion order.
+              ...(v5 ? [
+                pick('v5-select-exam-kind', 'main #newKind', 'mid'),
+                fill('v5-name-exam-basis', 'main #basisName', 'REA-DEMO-ORDER-FIRST'),
+                pick('v5-select-exam-rule', 'main #dot', 'rank'),
+                fill('v5-assign-exam-order', 'main #basisOrder', '3'), click('v5-save-exam-basis', save),
+                see('v5-exam-basis-sorted-first', "main tbody > tr:first-child:has(td:text-is('REA-DEMO-ORDER-FIRST')):has(td:nth-child(5):text-is('3'))"),
+                see('v5-semester-basis-sorted-second', "main tbody > tr:nth-child(2):has(td:text-is('REA-DEMO-BASIS')):has(td:nth-child(5):text-is('7'))"),
+                // Reopen the saved controls to prove two independent overrides, without entering student data or calculating grades.
+                click('v5-open-subject-rules', subjectSettings),
+                see('v5-korean-inherits-before-save', `${koreanRule}:has(option[value='base'][selected])`),
+                see('v5-math-inherits-before-save', `${mathRule}:has(option[value='base'][selected])`),
+                pick('v5-set-korean-rank', koreanRule, 'rank'), pick('v5-set-math-dot', mathRule, 'dot'),
+                click('v5-save-subject-rules', `${modal} button[data-do='saveBasisSubjects']`),
+                click('v5-reopen-subject-rules', subjectSettings),
+                see('v5-korean-rank-persisted', `${koreanRule}:has(option[value='rank'][selected])`),
+                see('v5-math-dot-persisted', `${mathRule}:has(option[value='dot'][selected])`),
+                click('v5-close-subject-rules', closeDialog),
+              ] : []),
               click('open-admin', "button.lab-admin-entry[data-value='labAdmin']"), click('select-criteria-domain', criteria),
-              see('criteria-count-one', `${count}:has-text('전체 1건 · 조회 1건')`),
+              see(v5 ? 'v5-criteria-count-two' : 'criteria-count-one', countWithRecords),
+              ...(v5 ? [see('v5-admin-lists-exam-basis', "main tbody strong:text-is('REA-DEMO-ORDER-FIRST')")] : []),
               click('open-basis-detail', "main tbody tr:has(strong:text-is('REA-DEMO-BASIS')) button[data-do='labAdminDetail']"),
               see('detail-shows-fictional-basis', `${modal} #modal-content span:text-is('REA-DEMO-BASIS')`),
               click('close-detail', closeDialog), click('open-clear-prompt', clearPrompt),
-              see('clear-discloses-one-record', `${modal} #modal-content :text-is('현재 탭의 해당 분야 1건 전체에 적용됩니다. 검색 조건은 삭제 범위에 영향을 주지 않습니다.')`),
-              click('dismiss-clear', closeDialog), see('dismiss-keeps-count-one', `${count}:has-text('전체 1건 · 조회 1건')`),
+              see(v5 ? 'v5-clear-discloses-two-records' : 'clear-discloses-one-record', `${modal} #modal-content :text-is('현재 탭의 해당 분야 ${criteriaCount}건 전체에 적용됩니다. 검색 조건은 삭제 범위에 영향을 주지 않습니다.')`),
+              click('dismiss-clear', closeDialog),
+              see(v5 ? 'v5-dismiss-keeps-count-two' : 'dismiss-keeps-count-one', countWithRecords),
               click('reopen-clear-prompt', clearPrompt), click('confirm-clear', `${modal} button[data-do='labAdminClearConfirm']`),
               see('criteria-return-to-zero', `${count}:has-text('전체 0건 · 조회 0건')`),
               see('cleared-list-empty', "main .grid-empty span:text-is('이 분야에 저장된 실습 자료가 없습니다.')"),
+              ...(v5 ? [
+                click('v5-return-to-basis', "footer.neis-tabs button[role='tab'][data-value='basis']"),
+                see('v5-basis-list-empty-after-clear', empty),
+              ] : []),
             ];
 
             async function capture(executable) {
