@@ -1,0 +1,271 @@
+name: REA browser QA (fictional NEIS)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Check the authorized repository
+        shell: bash
+        run: test "$GITHUB_REPOSITORY" = mediatte/neis-training-lab
+
+      - name: Check out the requested commit without retaining credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Run official REA against the standalone loopback fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          qa=$(mktemp -d "$RUNNER_TEMP/rea-browser-qa.XXXXXXXX")
+          trap 'rm -rf -- "$qa"' EXIT
+          fail() { printf '::error::%s\n' "$1"; exit 1; }
+          test "$(id -u)" != 0 && test "$(uname -m)" = x86_64 || fail 'Expected a non-root Linux x64 runner.'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || fail 'Checkout did not match the workflow dispatch commit.'
+          export QA_FIXTURE="$GITHUB_WORKSPACE/index.html" QA_ROOT="$qa"
+          cd "$qa"
+          mkdir home tmp cache prefix xdg-config xdg-cache xdg-data browsers
+          touch user.npmrc global.npmrc
+
+          # Official Node binary and npm bundled together; pin the release archive itself.
+          archive=node-v26.12.1-linux-x64.tar.xz
+          curl -fsS --proto '=https' --connect-timeout 12 --max-time 75 \
+            "https://nodejs.org/dist/v26.12.1/$archive" -o "$archive" \
+            2>download.log || fail 'Official Node download failed.'
+          printf '%s  %s\n' 6170b2d474e1c626f43cff3adc118df9fe3b573258a4fc3d850c8dbc6b079bbd "$archive" \
+            | sha256sum --check --status || fail 'Official Node archive digest did not match.'
+          tar -xJf "$archive" || fail 'Could not unpack the verified Node distribution.'
+          export PATH="$qa/node-v26.12.1-linux-x64/bin:/usr/bin:/bin"
+          test "$(node --version)" = v26.12.1 || fail 'Unexpected Node version.'
+
+          # Install only the verified official tarball and its npm shrinkwrap, privately.
+          npm_private=(env -i "PATH=$PATH" "HOME=$qa/home" "TMPDIR=$qa/tmp" LANG=C.UTF-8
+            "NPM_CONFIG_CACHE=$qa/cache" "NPM_CONFIG_USERCONFIG=$qa/user.npmrc"
+            "NPM_CONFIG_GLOBALCONFIG=$qa/global.npmrc" NPM_CONFIG_REGISTRY=https://registry.npmjs.org
+            NPM_CONFIG_IGNORE_SCRIPTS=true NPM_CONFIG_ENGINE_STRICT=true
+            NPM_CONFIG_FETCH_RETRIES=1 NPM_CONFIG_FETCH_TIMEOUT=30000 CI=true npm)
+          timeout 65s "${npm_private[@]}" pack rea-agents@7.0.0 --ignore-scripts --json \
+            >npm-pack.log 2>&1 || fail 'Official REA package download failed.'
+          printf '%s  %s\n' 688431e84546f7895817407a091f4b658d12bbeadf85e9258c8804742ac0bc1fd8c0878bf617896200c35ef2a7ff65c86ee82034b02ce75d89996980a1d18c9e rea-agents-7.0.0.tgz \
+            | sha512sum --check --status || fail 'Official REA tarball digest did not match.'
+          timeout 110s "${npm_private[@]}" install --prefix "$qa/prefix" --ignore-scripts --engine-strict \
+            --no-audit --no-fund --no-progress "$qa/rea-agents-7.0.0.tgz" \
+            >npm-install.log 2>&1 || fail 'Private REA installation failed.'
+
+          node --input-type=module <<'REA_QA'
+          import { createServer } from 'node:http';
+          import { spawn } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { readFile, writeFile, lstat, access, realpath, readdir, mkdtemp } from 'node:fs/promises';
+          import { constants } from 'node:fs';
+          import { createRequire } from 'node:module';
+          import { dirname, join } from 'node:path';
+
+          const root = process.env.QA_ROOT;
+          const pkg = join(root, 'prefix/node_modules/rea-agents');
+          const cli = join(pkg, 'scripts/rea.mjs');
+          const childEnv = {
+            PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, LANG: 'C.UTF-8', CI: 'true',
+            HOME: join(root, 'home'), TMPDIR: join(root, 'tmp'),
+            XDG_CONFIG_HOME: join(root, 'xdg-config'), XDG_CACHE_HOME: join(root, 'xdg-cache'),
+            XDG_DATA_HOME: join(root, 'xdg-data'), PLAYWRIGHT_BROWSERS_PATH: join(root, 'browsers'),
+            NO_PROXY: '127.0.0.1,localhost',
+          };
+          // No inherited runner environment, GitHub credentials, browser profiles or sandbox overrides.
+          const check = (test, message) => { if (!test) throw new Error(message); };
+          let activeStop;
+          let interrupted = false;
+          const interrupt = () => { interrupted = true; activeStop?.('cancelled'); };
+          process.on('SIGINT', interrupt);
+          process.on('SIGTERM', interrupt);
+          const run = (args, cwd, limit) => new Promise(resolve => {
+            check(!interrupted, 'Run cancelled.');
+            const c = spawn(process.execPath, args, { cwd, env: childEnv, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+            let chunks = [], length = 0, reason, force, terminal;
+            const groupSignal = signal => { if (c.pid) try { process.kill(-c.pid, signal); } catch {} };
+            function end(code) {
+              clearTimeout(timer); clearTimeout(force); clearTimeout(terminal); activeStop = undefined;
+              if (reason) { groupSignal('SIGKILL'); c.stdout.destroy(); c.stderr.destroy(); }
+              let output;
+              if (!reason) try { output = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch {}
+              chunks = [];
+              resolve({ code, reason, output });
+            }
+            function stop(why) {
+              if (reason) return;
+              reason = why; groupSignal('SIGTERM');
+              force = setTimeout(() => groupSignal('SIGKILL'), 2500);
+              terminal = setTimeout(() => end(null), 3500);
+            }
+            activeStop = stop;
+            const timer = setTimeout(() => stop('deadline'), limit);
+            c.stdout.on('data', chunk => {
+              length += chunk.length;
+              if (length > 512 * 1024) stop('output-limit');
+              if (!reason) chunks.push(chunk);
+            });
+            c.stderr.resume();
+            c.once('error', () => stop('spawn-failed'));
+            c.once('close', end);
+          });
+
+          const fixturePath = process.env.QA_FIXTURE;
+          const fixtureName = 'fixture.html';
+          let server;
+          let failure = 'Unexpected QA harness failure.';
+          try {
+            failure = 'Fixture/version admission failed.';
+            const info = await lstat(fixturePath);
+            check(info.isFile() && info.size > 1000 && info.size < 2_000_000, failure);
+            const bytes = await readFile(fixturePath);
+            const html = bytes.toString('utf8');
+            const appVersion = html.match(/<meta\s+name=["']neis-practice-version["']\s+content=["'](rea-v[34])["']\s*\/?\s*>/i)?.[1];
+            const appSha = createHash('sha256').update(bytes).digest('hex');
+            check(appVersion && html.includes('공개 가상 실습') && html.includes('labAdminClearConfirm') && html.includes('newBasis'), failure);
+            check(appVersion !== 'rea-v3' || appSha === '6d41aaeb76bb969c0744e6cef15d051861463aeb705dd325fd107f82da1797d5', failure);
+            failure = 'Installed package identity did not match official REA 7.0.0.';
+            const packageInfo = JSON.parse(await readFile(join(pkg, 'package.json'), 'utf8'));
+            check(packageInfo.name === 'rea-agents' && packageInfo.version === '7.0.0', failure);
+
+            failure = 'Ephemeral loopback HTTP server could not start.';
+            let origin, requests = 0;
+            server = createServer({ requestTimeout: 5000, headersTimeout: 5000 }, (req, res) => {
+              if (!origin || req.headers.host !== new URL(origin).host || req.method !== 'GET' || req.url !== `/${fixtureName}`) {
+                res.writeHead(404, { 'Content-Length': 0 }); res.end(); return;
+              }
+              requests++;
+              res.writeHead(200, {
+                'Content-Type': 'text/html; charset=utf-8', 'Content-Length': bytes.length,
+                'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff',
+                'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; worker-src 'none'",
+              });
+              res.end(bytes);
+            });
+            await new Promise((resolve, reject) => {
+              const t = setTimeout(() => reject(new Error(failure)), 4000);
+              server.once('error', e => { clearTimeout(t); reject(e); });
+              server.listen(0, '127.0.0.1', () => { clearTimeout(t); resolve(); });
+            });
+            origin = `http://127.0.0.1:${server.address().port}`;
+
+            const css = selector => ({ kind: 'css', selector });
+            const literal = value => ({ source: 'literal', value });
+            const step = (step_id, action, selector, extra) => ({ step_id, action, locator: css(selector), timeout_ms: 5000, ...extra });
+            const click = (id, selector) => step(id, 'click', selector);
+            const see = (id, selector) => step(id, 'wait_for', selector, { state: 'visible' });
+            const fill = (id, selector, value) => step(id, 'fill', selector, { value: literal(value) });
+            const pick = (id, selector, value) => step(id, 'select_option', selector, { value: literal(value) });
+            const empty = "main .grid-empty:has-text('등록된 기준이 없습니다.')";
+            const save = "main button[data-do='newBasis']";
+            const modal = 'dialog#modal[open]';
+            const closeDialog = `${modal} .modal-footer button:not([data-do])`;
+            const criteria = "main button[data-do='labAdminDomain'][data-value='criteria']";
+            const clearPrompt = "main button[data-do='labAdminClearPrompt'][data-value='criteria']";
+            const count = "main .statusline[role='status']";
+            const actions = [
+              see('basis-empty', empty), click('save-blank', save),
+              see('blank-rejected', "#toast:text-is('성적구분을 선택하세요.')"), see('blank-left-basis-empty', empty),
+              pick('select-grade-kind', 'main #newKind', 'sem'), fill('fill-fictional-name', 'main #basisName', 'REA-DEMO-BASIS'),
+              pick('select-small-class-rule', 'main #dot', 'dot'), click('save-basis', save),
+              see('saved-row', "main tbody tr:has(td:text-is('REA-DEMO-BASIS')):has(td:text-is('점으로 표기'))"),
+              click('open-admin', "button.lab-admin-entry[data-value='labAdmin']"), click('select-criteria-domain', criteria),
+              see('criteria-count-one', `${count}:has-text('전체 1건 · 조회 1건')`),
+              click('open-basis-detail', "main tbody tr:has(strong:text-is('REA-DEMO-BASIS')) button[data-do='labAdminDetail']"),
+              see('detail-shows-fictional-basis', `${modal} #modal-content span:text-is('REA-DEMO-BASIS')`),
+              click('close-detail', closeDialog), click('open-clear-prompt', clearPrompt),
+              see('clear-discloses-one-record', `${modal} #modal-content :text-is('현재 탭의 해당 분야 1건 전체에 적용됩니다. 검색 조건은 삭제 범위에 영향을 주지 않습니다.')`),
+              click('dismiss-clear', closeDialog), see('dismiss-keeps-count-one', `${count}:has-text('전체 1건 · 조회 1건')`),
+              click('reopen-clear-prompt', clearPrompt), click('confirm-clear', `${modal} button[data-do='labAdminClearConfirm']`),
+              see('criteria-return-to-zero', `${count}:has-text('전체 0건 · 조회 0건')`),
+              see('cleared-list-empty', "main .grid-empty span:text-is('이 분야에 저장된 실습 자료가 없습니다.')"),
+            ];
+
+            async function capture(executable) {
+              const cwd = await mkdtemp(join(root, 'attempt-'));
+              const spec = {
+                browser: { mode: 'launch', headless: true, executable_path: executable },
+                start_url: { url: `${origin}/${fixtureName}#basis` },
+                environment: { viewport: { width: 1360, height: 860, device_scale_factor: 1 }, locale: 'ko-KR', timezone: 'Asia/Seoul', service_workers: 'block' },
+                actions,
+                capture: { after_each_step: ['url'], at_end: ['url'], events: [], network: { request_body: false, response_body: false, header_values: false } },
+                command_timeout_ms: 20000,
+              };
+              const input = join(cwd, 'scenario.json');
+              await writeFile(input, JSON.stringify(spec));
+              const before = requests;
+              const outcome = await run([cli, 'capture-browser-scenario', input, '--detail', 'complete', '--format', 'json', '--full-output', '--no-retain'], cwd, 95000);
+              const profileLeft = (await readdir(childEnv.TMPDIR)).some(n => /^(rea-browser-|playwright[_-])/.test(n));
+              const error = outcome.output?.error;
+              const startup = error?.details?.diagnostics?.startup_error;
+              return { ...outcome, profileLeft, served: requests > before, launchRejected: !outcome.reason && !profileLeft && requests === before && outcome.code !== 0 && outcome.output?.ok === false && error?.code === 'execution_failure' && typeof startup === 'string' && startup.length > 0 };
+            }
+
+            failure = 'No sandboxed Chromium candidate could launch.';
+            const candidates = [];
+            const seen = new Set();
+            for (const executable of ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/microsoft-edge-stable', '/usr/bin/chromium']) {
+              try {
+                await access(executable, constants.X_OK);
+                const target = await realpath(executable);
+                if (!seen.has(target)) { candidates.push(executable); seen.add(target); }
+              } catch {}
+            }
+            let outcome;
+            for (const executable of candidates.slice(0, 2)) {
+              outcome = await capture(executable);
+              if (!outcome.launchRejected) break;
+              console.log('::warning::Sandboxed browser startup was rejected before serving the fixture; trying a supported fallback.');
+            }
+            if (!outcome || outcome.launchRejected) {
+              failure = 'No installed browser launched; pinned Playwright Chromium installation failed.';
+              const locator = createRequire(join(pkg, 'package.json'));
+              const playwright = dirname(locator.resolve('playwright-core/package.json'));
+              check(JSON.parse(await readFile(join(playwright, 'package.json'), 'utf8')).version === '1.65.1', failure);
+              const install = await run([join(playwright, 'cli.js'), 'install', 'chromium', '--only-shell'], root, 85000);
+              check(install.code === 0 && !install.reason, failure);
+              failure = 'Pinned Playwright Chromium executable is unavailable or could not launch sandboxed.';
+              // Playwright 1.65.1 pins Linux x64 Chrome Headless Shell revision 1255.
+              const shell = join(childEnv.PLAYWRIGHT_BROWSERS_PATH, 'chromium_headless_shell-1255', 'chrome-headless-shell-linux64', 'chrome-headless-shell');
+              await access(shell, constants.X_OK);
+              outcome = await capture(shell);
+              check(!outcome.launchRejected, failure);
+            }
+
+            failure = 'REA did not return complete controlled-replay Evidence; no success reported.';
+            check(!interrupted && outcome.code === 0 && !outcome.reason && !outcome.profileLeft && outcome.served, failure);
+            const { ok, data, meta } = outcome.output ?? {};
+            check(ok === true && meta?.command === 'capture-browser-scenario' && data?.operation === 'capture_browser_scenario' &&
+              data.predicate_type === 'rea.browser-scenario-capture' && data.authority === 'controlled-replay' && data.confidence === 'observed' &&
+              data.provider?.id === 'rea-playwright-browser-scenario' && /^ev_[a-f0-9]{64}$/.test(data.evidence_id), failure);
+            const result = data.normalized_result;
+            check(result?.browser?.mode === 'launch' && result.browser.process_ownership === 'provider-owned' &&
+              result.browser.cleanup === 'terminated-owned-process' && result.completeness?.status === 'complete' &&
+              result.scenario?.start_origin === origin && result.scenario.action_count === actions.length &&
+              result.scenario.secret_references?.length === 0 && result.scenario.event_families?.length === 0 &&
+              result.events?.retained === 0 && result.events.dropped === 0, failure);
+            const expected = [{ step_id: 'scenario_start', action: 'goto_start' }, ...actions];
+            check(Array.isArray(result.steps) && result.steps.length === expected.length && expected.every((wanted, i) => {
+              const s = result.steps[i];
+              return s?.step_index === i && s.step_id === wanted.step_id && s.action === wanted.action &&
+                s.status === 'completed' && s.error === null && s.completeness?.status === 'complete';
+            }), failure);
+
+            // Only sanitized, locally whitelisted fields are emitted. No artifact or cache is uploaded.
+            console.log(JSON.stringify({ app_version: appVersion, app_sha256: appSha, successful_step_ids: actions.map(s => s.step_id) }));
+          } catch {
+            console.error(`::error::${failure}`);
+            process.exitCode = 1;
+          } finally {
+            if (server) { server.close(); server.closeAllConnections(); }
+            process.off('SIGINT', interrupt); process.off('SIGTERM', interrupt);
+          }
+          REA_QA
