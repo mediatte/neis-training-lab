@@ -1,0 +1,24 @@
+// Run with Node 20+ from the trusted lab folder. The tests use fictional IDs only.
+'use strict';
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const scripts=[...fs.readFileSync('index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const nodes={},noop=()=>{};let printCount=0;
+const el=()=>({value:'',checked:false,addEventListener:noop,append:noop,querySelector:s=>nodes[s]??=el(),querySelectorAll:()=>[],classList:{toggle:noop},showModal(){this.open=true},close(){this.open=false}});
+const c=vm.createContext({structuredClone,URL,URLSearchParams,TextEncoder,TextDecoder,setTimeout:noop,clearTimeout:noop,addEventListener:noop,print:()=>printCount++,document:{...el(),body:el(),head:el(),createElement:el},location:{search:'',hash:'',pathname:'/'}});c.window=c;
+vm.runInContext(scripts[0],c);
+vm.runInContext(scripts[1].split('\ninitialView();')[0].replace('function adminScreen() {','globalThis.ad={collect,cleaners}; function adminScreen() {')+`\nrender=()=>{};globalThis.qa={actions,T,show:k=>{view=k;return screens[k]()}};`,c);
+const {actions:a,T,show}=c.qa, {collect,cleaners}=c.ad, pick=(id,v)=>{c.document.querySelector('#'+id).value=v},choose=(id,on=true)=>{c.document.querySelector('#'+id).checked=on}, first='g1-01',second='g1-02';
+const shared=()=>T().academicRosterV5,original=()=>T().basicAcademicV4;
+show('ba4PhotoBatch');pick('ba4Icon','triangle');choose('ba4-photo-demo-a');a.ba4SaveIcons();assert.equal(original().icons['demo-a'],'triangle');
+a.baRoster('class');assert.throws(()=>a.ba4SaveIcons(),/한 명 이상/);pick('ba4Icon','circle');for(const sid of [first,second])choose('ba4-photo-'+sid);a.ba4SaveIcons();assert.throws(()=>a.ba4SaveIcons(),/이미 같은/);assert.deepEqual(Object.keys(shared().icons),[first,second]);assert.equal(original().icons['demo-a'],'triangle');
+show('ba4MinorMajor');pick('ba4MajorStudent',first);for(const code of ['LAB-MIN-A','LAB-DET-A']){pick('ba4MajorCode',code);a.ba4RegisterMajor()}pick('ba4MajorCode','LAB-MIN-B');assert.throws(()=>a.ba4RegisterMajor(),/이미 등록/);
+show('ba4AddressLink');pick('ba4Area','a');for(const sid of [first,second])choose('ba4-area-'+sid);a.ba4PreviewAddress();assert.equal(Object.keys(shared().addressLinks).length,0);a.ba4CancelAddress();assert.throws(()=>a.ba4ConfirmAddress(),/미리보기/);a.ba4PreviewAddress();choose('ba4-area-'+second,false);assert.throws(()=>a.ba4ConfirmAddress(),/다시 미리/);choose('ba4-area-'+second);a.ba4ConfirmAddress();
+const stats=()=>{show('ba4AddressStats');pick('ba4StatsRange','all');a.ba4QueryStats();return show('ba4AddressStats')};assert.match(stats(),/현재 연계 2명/);show('studentSearch');pick('rr-student',first);a.rrQuery();assert.match(show('studentSearch'),/LAB-DET-A/);a.rrDetail(first);assert.match(nodes['#modal-content'].innerHTML,/연습구역 A/);
+show('ba4AddressLink');assert.throws(()=>a.ba4UndoAddress('9'),/최근/);a.ba4UndoAddress('1');assert.match(stats(),/현재 연계 0명/);
+show('ba4AddressHistory');pick('ba4HistoryArea','all');pick('ba4HistoryKind','all');a.ba4QueryHistory();assert.match(show('ba4AddressHistory'),/조회 결과: 가상 학생별 변경 4건/);assert.equal(shared().icons[first],'circle');assert.equal(shared().majors[first].minor,'LAB-MIN-A');
+show('ba4MinorMajor');a.ba4RemoveMajor(first+':minor');assert.equal(shared().majors[first].detail,'LAB-DET-A');assert.equal(shared().majors[first].minor,undefined);
+show('ba4PhotoBatch');choose('ba4-photo-'+second,false);a.ba4ClearIcons();assert.equal(shared().icons[first],undefined);assert.equal(shared().icons[second],'circle');
+show('ba4PromotionReview');pick('ba4Case','promo-a');pick('ba4Review','support');assert.throws(()=>a.ba4SaveReview(),/먼저 검토 중/);pick('ba4Review','reviewing');a.ba4SaveReview();pick('ba4Review','support');a.ba4SaveReview();a.ba4UndoReview();a.ba4UndoReview();assert.equal(original().promotionReviews['promo-a'],undefined);
+assert.equal(collect(T()).life.filter(x=>x.terminal?.startsWith('class:')).length,4);cleaners.life(T());assert.equal(shared(),undefined);assert.equal(original(),undefined);assert.doesNotMatch(show('studentSearch'),/LAB-DET-A/);
+show('omrReader');pick('sfOmrFormat','invalid');assert.throws(()=>a.sfOmrCheck(),/출력 형식/);a.print();assert.equal(printCount,1);
+console.log('OK: original roster stays separate; all 12 original basic-academic actions; per-ID lookup; invalidated preview, undo and cleanup; OMR validation and simulated print dispatch');

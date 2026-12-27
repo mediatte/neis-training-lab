@@ -60,3 +60,12 @@ assert.equal(sent('기결').filter(x=>x.view==='close').length,1);assert.equal(l
 qa.cancel();assert.equal(sent('기결취소')[0].time,when);assert.equal(sent('전체').length,8);
 qa.actions.gradeRequestApproval();assert.equal(sent('전체').length,9);qa.actions.gradeRecallRequest();qa.actions.agv5AttRecall();assert.equal(sent('전체').length,7);assert.equal(sent('진행중').length,0);
 console.log('OK: sent history, cursor date, distinct resubmission, attendance, completion, cancellation, recall');
+
+// Verify names separately from the workflows: presence alone does not prove behavior.
+const old=vm.createContext({structuredClone,URL,URLSearchParams,TextEncoder,TextDecoder,document:ctx.document,location:ctx.location,addEventListener:noop});old.window=old;
+const before=[...fs.readFileSync('v4.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+vm.runInContext(before[0],old);vm.runInContext(before[1].split('\ninitialView();')[0],old);
+for(const [name,count] of [['screens',172],['actions',436]]){
+ const original=Array.from(vm.runInContext('Object.keys('+name+')',old)),current=Array.from(vm.runInContext('Object.keys('+name+').filter(k=>typeof '+name+'[k]==="function")',ctx));
+ assert.equal(original.length,count);assert.deepEqual(original.filter(id=>!current.includes(id)),[]);console.log('OK:',name,original.length,'v4 keys retained out of',current.length,'active in v5');
+}
