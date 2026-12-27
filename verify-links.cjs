@@ -16,7 +16,7 @@ vm.runInContext(app+'\n;globalThis.testAPI={blankTerm,linkedApprovals,pruneInbox
 const {blankTerm,linkedApprovals:docs,pruneInbox,screens,names}=ctx.testAPI;
 const {collect,cleaners,domainRows}=ctx.testAdmin;
 const t=blankTerm(), saved=()=>domainRows(collect(t),'all');
-assert.equal(Object.keys(screens).filter(k=>k!=='home'&&Object.hasOwn(names,k)).length,262);
+assert.equal(Object.keys(screens).filter(k=>k!=='home'&&Object.hasOwn(names,k)).length,269);
 assert.equal(saved().length,0);
 function expectBoxes(...kinds){
   const found=docs(t);
@@ -46,7 +46,7 @@ duty.status='approved';expectBoxes('기결함','상신함');cleaners.duties(t);e
 t.agencyTransferV4={agency:{requests:['pending','review','approved','recorded','rejected'].map((status,i)=>({status,id:'sample-'+i}))}};
 expectBoxes('상신함','상신함','기결함','기결함','반려함');cleaners.agency(t);expectBoxes();
 assert.equal(saved().length,0);
-console.log('OK: v4 SHA, 262 screens, attendance, guidance, grading, permissions, agency, read state and clear');
+console.log('OK: v4 SHA, 269 screens, attendance, guidance, grading, permissions, agency, read state and clear');
 // Repeat submission -> completion -> cancellation -> resubmission using the live sent query.
 const ac=app.replace('function tableBody()', 'globalThis.apQA={result,ui,list,all};function tableBody()');
 el.classList={toggle:noop};const box=vm.createContext({setTimeout:noop,clearTimeout:noop,structuredClone,URL,URLSearchParams,TextEncoder,TextDecoder,document:{...el,querySelector:()=>el,body:el,head:el,createElement:()=>({...el})},location:{search:'?case=linked',hash:'',pathname:'/'},history:{replaceState:noop},addEventListener:noop});box.window=box;

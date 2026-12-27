@@ -1648,6 +1648,22 @@
 .neis-ui.ps-size0 .neis-data{zoom:.92}.neis-ui.ps-size2 .neis-data{zoom:1.1}.neis-ui.ps-size3 .neis-data{zoom:1.2}.neis-ui.ps-size4 .neis-data{zoom:1.3}
 @media(max-width:1180px){.ps-split{grid-template-columns:minmax(0,1fr)}}@media(max-width:680px){.ps-setting{grid-template-columns:1fr}.ps-key{padding:6px 9px}.ps-options{padding:7px}.neis-ui.ps-mode>.neis-body:not(.tree-hidden){grid-template-rows:minmax(0,185px) minmax(0,1fr) var(--neis-tab-h)}.neis-ui.ps-mode .neis-tree.ps-tree{grid-template-rows:30px minmax(0,1fr)}}
 
+/* School duty dashboard, inside the existing virtual workspace */
+.neis-ui.ds-mode{--neis-tree-w:230px;--neis-inset:25px;--neis-blue:#3772ff;--neis-active:#225cd8;--neis-ink:#172f57}
+.neis-ui .neis-tree.ds-tree{display:block;background:#fff;border-right:1px solid #747d89}.neis-ui .ds-tree details{padding-bottom:5px}.neis-ui .ds-tree details>summary{background:#eef3fc;color:#164eda;font-weight:800;min-height:32px;padding-left:10px}.neis-ui .ds-tree details>button.tree-leaf{min-height:29px;padding:5px 5px 5px 16px;font-weight:500;font-size:13px;letter-spacing:-.025em;color:#172f57;white-space:normal}.neis-ui .ds-tree details button.current{background:white;color:#114fd7;font-weight:720;box-shadow:none}.neis-ui .ds-tree details>button.tree-leaf:hover{background:#eef5ff}
+.neis-ui.ds-mode .neis-rail{gap:8px;padding:8px 4px;background:#eff3fb}.neis-ui.ds-mode .neis-rail button:not(.neis-fit){width:40px;height:40px;min-height:40px;border-radius:3px}.neis-ui.ds-mode .neis-rail button.current{color:#fff;background:#3772ff}.neis-ui.ds-mode .neis-rail .neis-fit{display:none}.neis-ui.ds-mode .neis-head{min-height:38px;margin-bottom:20px}.neis-ui.ds-mode .neis-head h1{color:#172f57;font-size:20px;font-weight:800;white-space:nowrap}.neis-ui.ds-mode .neis-head h1:before{width:5px;height:11px;transform:none;background:#3772ff;top:calc(50% - 5px)}.neis-ui.ds-mode .neis-head-tools{flex:1;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.neis-ui.ds-mode .neis-head-tools button{height:30px;min-width:30px;font-size:13px}.neis-ui.ds-mode .neis-head-tools [data-do=dsHide]{margin-left:auto}.neis-ui.ds-mode .neis-head-tools .neis-breadcrumb{display:inline-flex;align-items:center;border:1px solid #bec8d9;border-radius:4px;padding:0 7px;height:30px}.neis-ui.ds-mode .neis-head-tools .neis-breadcrumb span{max-width:200px}.neis-ui.ds-mode .tree-toggle{background:#283771;color:white}
+.neis-ui .ds-page,.ds-pop{font-size:13px;line-height:1.5;color:#172f57;min-width:0}.ds-page :is(.ds-panel,section,.card),.ds-pair>*,.ds-work>*{min-width:0;max-width:100%}.ds-pair,.ds-work{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ds-work{grid-template-columns:minmax(195px,27fr) minmax(0,73fr)}.ds-bar,.ds-query,.ds-tools,.ds-cmd{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.ds-bar,.ds-query{padding:9px 12px;border-radius:4px;background:#f2f3f6;margin-bottom:7px}.ds-page .ds-bar .field,.ds-pop .ds-bar .field{display:inline-flex;align-items:center;flex-direction:row;gap:7px;flex-wrap:wrap;font-size:13px;max-width:100%}.ds-bar :is(input,select){max-width:100%}.ds-page input[type=checkbox],.ds-pop input[type=checkbox]{accent-color:#3772ff;width:16px;height:16px;vertical-align:middle}.ds-note{font-size:13px;color:#4a607b;line-height:1.6;margin:9px 2px}.ds-page .ds-steps,.ds-pop .ds-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:10px}
+.neis-ui .ds-steps button,.ds-pop .ds-steps button{height:60px;padding:0 5px;display:flex;align-items:center;justify-content:center;position:relative;text-align:left;gap:7px;border:1px solid #b7bfcd;background:#fff;border-radius:10px;font-weight:650;font-size:14px;line-height:1.5;color:#666;letter-spacing:-.04em}.ds-steps svg{flex:none;color:#333}.neis-ui .ds-steps button[aria-current=step],.ds-pop .ds-steps button[aria-current=step]{border:2px solid #3772ff;font-weight:800;color:#111}.neis-ui .ds-steps button:not(:last-child)::after,.ds-pop .ds-steps button:not(:last-child)::after{content:'';position:absolute;right:-16px;top:calc(50% - 6px);border:6px solid transparent;border-left:9px solid #757b87;border-right:0}.neis-ui .ds-steps button:hover{background:#f0f5ff;color:#164eda}
+.neis-ui .ds-query{min-height:52px;padding:9px 20px 9px 86px;gap:20px}.ds-query label{display:flex;align-items:center;gap:10px}.ds-query label strong{color:#d01f45}.ds-query #dsYear{width:100px;min-height:30px;background:white}.ds-query em{font-size:13px;color:#555;font-weight:600}.neis-ui .ds-query .button{margin-left:auto;background:#3772ff;color:white;padding:0 13px;height:30px;font-size:14px}.neis-ui .ds-query .button svg{width:16px;height:16px;margin-right:3px;vertical-align:middle}.ds-help{margin:20px 0 19px;line-height:1.52;color:#333;font-weight:500;letter-spacing:-.02em;position:relative;padding-bottom:16px}.ds-help>div{padding:1px 0 3px;border-bottom:1px solid #e1e3e8}.neis-ui .ds-help>button{display:block;margin:auto;color:white;background:#283771;padding:0;width:55px;height:16px;min-height:16px;line-height:16px;border-radius:0 0 4px 4px;border:0;font-size:10px}.ds-help:has(>div){padding-bottom:0}.ds-help:not(:has(>div)){margin:0;padding-bottom:9px}.ds-main.ds-small .ds-help{display:none}.ds-main.ds-small .ds-steps button{height:45px;font-size:12px}
+.neis-ui .ds-tools{gap:9px;line-height:1.25;margin:0 0 8px;font-size:13px;min-height:30px}.neis-ui .ds-tools h2{font-size:17px;letter-spacing:-.04em;margin:0;color:#172f57;font-weight:760;white-space:nowrap}.ds-tools [data-do=dsFilter],.ds-tools [data-do=dsSearch]{display:grid;place-items:center;background:white;padding:0;border:none;color:#4c586e}.ds-tools svg{height:18px;width:18px}.ds-tools .ds-cmd{gap:7px;margin-left:auto;justify-content:flex-end}.neis-ui .ds-cmd .button,.neis-ui .ds-cmd button.ds-sz{height:30px;min-height:30px;padding:0 8px;font-size:13px;letter-spacing:-.04em;border:1px solid #bac3d0;border-radius:4px;white-space:nowrap}.neis-ui .ds-cmd [data-do=dsSave]:enabled{background:#3772ff;color:white;border-color:#3772ff}.neis-ui .ds-cmd button:disabled{background:#8e95a6!important;border-color:#8e95a6!important;color:white!important;opacity:1!important}.neis-ui .ds-cmd button.ds-sz{min-width:16px;padding:0 2px;color:#2667f7!important;font-size:16px}.ds-cmd #dsSearch{width:110px;min-height:30px}.ds-page .ds-editor{margin:5px 0;background:#f5f9ff;border:1px solid #c8d8f7}.ds-editor .ds-bar{margin:0}.ds-editor #dsOrder{width:78px}.ds-editor #dsName,.ds-editor #dsDesc{width:145px}
+.neis-ui .ds-page .table-wrap,.ds-pop .table-wrap{max-width:100%;overflow:auto;border:1px solid #dfe3eb;border-radius:4px;max-height:52vh}.neis-ui .ds-page table,.ds-pop table{min-width:100%;border-collapse:collapse}.neis-ui .ds-page :is(th,td),.ds-pop :is(th,td){white-space:nowrap;padding:5px 9px;border-right:1px solid #e1e4e9;border-bottom:1px solid #e1e4e9;color:#172f57;text-align:center;font-size:13px}.neis-ui .ds-page th,.ds-pop th{position:sticky;top:0;z-index:1;background:#eef0f3;font-weight:600;height:40px}.neis-ui .ds-page .ds-grid{min-height:clamp(260px,calc(100dvh - 580px),620px);max-height:62vh}.neis-ui .ds-page .ds-grid :is(th,td,.button),.ds-editor :is(input,select){font-size:calc(13px * var(--ds-factor))}.neis-ui .ds-grid th button.link{background:transparent;padding:0;color:#172f57;text-decoration:none;font-weight:600}.neis-ui .ds-grid .ds-current td{background:#eff5ff}.neis-ui .ds-page .ds-grid .grid-empty{height:clamp(215px,calc(100dvh - 625px),575px);color:#172f57}.neis-ui .ds-page .grid-empty svg{width:54px;height:54px}.neis-ui .ds-grid:has(.grid-empty) table{min-width:850px}.neis-ui .ds-work .ds-grid:has(.grid-empty) table{min-width:100%}.neis-ui .ds-start>.ds-pair>button{display:grid;justify-items:center;gap:20px;padding:42px 18px;border:1px solid #a9bee3;border-radius:12px;background:#f6faff;color:#173660}.ds-start>.ds-pair strong{font-size:21px;line-height:1.4}.ds-start>.ds-pair svg{width:60px;height:60px}.ds-start>div:first-child{text-align:right;margin:24px 0 12px}.ds-start>.ds-pair>button:hover{outline:2px solid #3772ff}.ds-demo{padding:15px;background:#f0f5ff}.ds-pop .table-wrap{max-height:42vh}#modal:has(.ds-pop .ds-pair){width:min(1300px,96vw);max-width:96vw}.ds-pop h2{font-size:15px}.ds-pop .ds-bar label{color:#172f57}.ds-page .ds-work section{overflow:hidden}.ds-page .ds-work .ds-tools{align-content:flex-start}.ds-main:has(.ds-work) .ds-tools{min-height:40px}
+@media(max-width:1220px){.neis-ui.ds-mode{--neis-inset:17px;--neis-tree-w:205px}.neis-ui .ds-steps button{font-size:13px;gap:4px}.neis-ui .ds-cmd .button{padding-inline:6px;font-size:12px}.neis-ui .ds-query{padding-left:30px}.ds-tools .ds-cmd{gap:4px}.neis-ui .ds-tools{gap:6px}}@media(max-width:900px){.ds-page .ds-steps,.ds-pop .ds-steps{grid-template-columns:repeat(2,1fr);gap:6px}.neis-ui .ds-steps button:after,.ds-pop .ds-steps button:after{display:none}.ds-pair,.ds-work{grid-template-columns:minmax(0,1fr)}.neis-ui .ds-work section:first-child .ds-grid{min-height:0;max-height:160px}.neis-ui .ds-query{padding:8px;gap:8px}.neis-ui.ds-mode .neis-head{margin-bottom:8px}.neis-ui.ds-mode .neis-head-tools .neis-breadcrumb{display:none}}@media(max-width:620px){.neis-ui.ds-mode>.neis-body:not(.tree-hidden){grid-template-rows:130px minmax(0,1fr) var(--neis-tab-h)}.neis-ui .ds-steps svg{display:none}.neis-ui .ds-steps button{font-size:12px}}
+.neis-ui .ds-person{align-self:center;color:#184da9;font-size:13px;margin-inline:10px;white-space:nowrap;font-weight:700}.ds-profile{font-size:13px;background:#eaf3ff;color:#244873;padding:6px 10px;margin:0 0 10px}.neis-ui .ds-query button.button.primary[data-do=dsQuery]{color:white;background:#3772ff;border-color:#3772ff}.neis-ui .ds-page .ds-work .ds-grid th{white-space:normal;word-break:keep-all;line-height:1.3;min-width:48px;padding:5px}.neis-ui .ds-page .ds-work .ds-grid td{padding:4px 5px}.neis-ui .ds-page .ds-work .ds-grid .button{padding:3px 5px;min-width:0}.neis-ui .ds-page .ds-work .ds-grid td:has(button[data-do=dsRight]){min-width:64px}.neis-ui .ds-page .ds-work .ds-grid td:has(.link) button.link{white-space:normal;word-break:keep-all}.neis-ui .ds-panel{padding:8px;overflow:auto;max-height:50vh;border:1px solid #d4deeb}.neis-ui .ds-panel summary{padding:6px;background:#f2f5f9;border-bottom:1px solid white;color:#172f57;font-weight:650;cursor:pointer}.neis-ui .ds-panel label{display:block;padding:5px}.neis-ui .ds-start .ds-pair button{min-height:210px}.neis-ui .ds-work .ds-tools{align-content:center}.neis-ui .ds-page .ds-query input{height:30px}.neis-ui .ds-page .ds-steps button{font-size:14px}.neis-ui .ds-page .ds-help{font-size:13.3px;line-height:1.55}.neis-ui .ds-page .ds-help div{white-space:normal}.neis-ui .ds-work .ds-grid:not(:has(.grid-empty)){min-height:170px}.neis-ui .ds-page .ds-grid th .button.link{padding-inline:3px}.neis-ui .ds-steps button span{word-break:keep-all}
+@media(min-width:1050px) and (max-width:1220px){.neis-ui.ds-mode{--neis-tree-w:220px;--neis-inset:22px}.neis-ui .ds-query{padding-left:75px}.neis-ui .ds-page .ds-cmd .button{padding-inline:8px;font-size:13px}.neis-ui .ds-tools .ds-cmd{gap:5px}}
+@media(max-width:1050px){.neis-ui .ds-work{grid-template-columns:minmax(0,1fr)}.neis-ui .ds-work section:first-child .ds-grid{max-height:180px;min-height:0}.neis-ui .ds-page .ds-steps button{font-size:12px}.neis-ui .ds-steps svg{width:18px}.neis-ui .ds-head-tools .neis-breadcrumb{display:none}}
+
+.neis-ui.ds-mode .neis-data .ds-page .table-wrap:not(.ds-grid) .grid-empty{height:135px;min-height:120px}.neis-ui .ds-bar select#dsScreen{max-width:340px}.neis-ui.ds-mode .ds-page .ds-grid td button[data-do=dsRight]{white-space:nowrap}.neis-ui.ds-mode .ds-help:has(>div){margin-top:24px;margin-bottom:19px}.neis-ui.ds-mode .neis-head-tools [data-do=dsCompact]{padding:0 9px}.neis-ui.ds-mode .neis-head-tools [data-do=dsHide]{padding:0 9px}.neis-ui .ds-page .ds-steps button span{line-height:1.48}.neis-ui.ds-mode .neis-head-tools .neis-breadcrumb{font-size:13px}
+
 </style></head><body><div id="app"><main class="loading">교무업무 실습실을 불러오는 중입니다…</main></div><div id="toast" aria-live="polite" aria-atomic="true"></div><dialog id="modal"><div id="modal-content"></div><form method="dialog" class="modal-footer"><button class="button">닫기</button></form></dialog><script>
 /* NEIS practice engine: fictional records and simplified educational rules.
  * Not an official NEIS scoring specification or a production grade calculator.
@@ -1941,7 +1957,7 @@ const choice=(values,selected='')=>blankOption(selected)+options(values,selected
 let assessmentId='mid';
 const term='2', grade=1;
 let explainControl=()=>'', traceAction=null, activeExercise=null;
-let linkedApprovals=()=>[],describeDuty=()=>null;
+const dsBridge={};let linkedApprovals=()=>[],describeDuty=()=>null;
 let state=engine.seed(),view='home',subject='',basisId='',room=0,studentId='',transferTab='mid',guid='target',tabs=[],toastTimer;
 let ciSealedAttendanceV5;
 let seedAttendanceV5;
@@ -1991,7 +2007,7 @@ function pruneInbox(t){
 }
 function sync(){if(subject&&!subs().some(s=>s.id===subject))subject='';if(!B())basisId=semesterBasis()?.id||T().bases[0]?.id||'';}
 function save(fn,msg='현재 실습에 저장했습니다.') { const draft=structuredClone(state); const t=draft.terms[term]??=blankTerm(); const b=t.bases.find(b=>b.id===basisId); const q=b?((b.subjects??={})[sk()]??={}):null; const f=b?((b.final??={})[gk()]??={}):null; fn(t,b,q,f); pruneInbox(t); X.audit?.(T(),t,view); state=draft; X.recordVisit?.(view,'저장'); sync(); render(); toast(msg); }
-function go(id){if(!names[id])return;if(!viewVisible(id))id='home';const before=view;view=id;apSide=inApproval();P.enter(id);if(apSide)treeHidden=false;clearRole();history.replaceState(null,'',pagesHome()+(id==='home'?'':'#'+id));if(id!=='home'){const key=tabId(id);if(before!==id){foldQuery=false;studentsRoom=0;}workArea=viewArea(id);tabViews[key]=id;if(!tabs.includes(key))tabs.push(key);}render();if(before!==id){$('#app .neis-scroll')?.scrollTo?.(0,0);$('#app .neis-tree .tree-leaf.current')?.scrollIntoView?.({block:'nearest'});}}
+function go(id){if(!names[id])return;if(!viewVisible(id))id='home';const before=view;view=id;if(Object.hasOwn(S.titles,id)){roleMenu='업무분장설정업무';treeHidden=railHidden=false;}else if(roleMenu==='업무분장설정업무')roleMenu='';apSide=inApproval();P.enter(id);if(apSide)treeHidden=false;clearRole();history.replaceState(null,'',pagesHome()+(id==='home'?'':'#'+id));if(id!=='home'){const key=tabId(id);if(before!==id){foldQuery=false;studentsRoom=0;}workArea=viewArea(id);tabViews[key]=id;if(!tabs.includes(key))tabs.push(key);}render();if(before!==id){$('#app .neis-scroll')?.scrollTo?.(0,0);$('#app .neis-tree .tree-leaf.current')?.scrollIntoView?.({block:'nearest'});}}
 
 
 const preSteps=['basis','items','students','rules','unit','cuts','ties'], calcSteps=['absence','calc'];
@@ -2045,7 +2061,7 @@ function neisRolePanel(role){const groups=trainingRoleGroups(role);const wide=gr
 function showRole(role,pin=false){const group=$('.neis-role-menu'), panel=$('#neis-mega');if(!group||!panel||!Object.hasOwn(groupsByRole,role))return;clearTimeout(roleTimer);if(hoverRole!==role||panel.hidden){panel.innerHTML=neisRolePanel(role);hoverRole=role;panel.hidden=false;}rolePinned=pin;group.classList.add('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{const active=b.dataset.value===role;b.setAttribute('aria-expanded',String(active));b.classList.toggle('hovered',active);});}
 function clearRole(focus=false){clearTimeout(roleTimer);const group=$('.neis-role-menu');if(!group)return;const active=group.querySelector('[aria-expanded="true"]');$('#neis-mega').hidden=true;hoverRole='';rolePinned=false;group.classList.remove('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{b.classList.remove('hovered');b.setAttribute('aria-expanded','false');});if(focus&&active){const fallback=group.querySelector(`[data-value="${planningRole}"]`);(active.getClientRects().length?active:fallback)?.focus({preventScroll:true});}}
 function roleButton(role){return `<button type="button" class="${roleMenu===role?'current':''}" data-do="role" data-value="${e(role)}" aria-expanded="false" aria-controls="neis-mega">${e(role)}</button>`;}
-function neisRoleMenu(){const roles=topMenus.flat().filter(role=>!trainingMode||trainingRoles.has(role));return `<div class="neis-role-menu"><nav class="neis-topnav" aria-label="상단 업무 메뉴"><div class="neis-role-row role-row-0">${roles.map(roleButton).join('')}</div></nav><div class="neis-role-scroll">${iconBtn('이전 업무 메뉴','roleScroll','‹','-1')}${iconBtn('다음 업무 메뉴','roleScroll','›','1')}</div><nav id="neis-mega" class="neis-mega" aria-label="업무 영역" hidden></nav></div>`;}
+function neisRoleMenu(){const roles=topMenus.flat().filter(role=>!trainingMode||trainingRoles.has(role));return `<div class="neis-role-menu"><nav class="neis-topnav" aria-label="상단 업무 메뉴"><div class="neis-role-row role-row-0">${S.acting()?S.staffMenu():roles.map(roleButton).join('')}</div></nav><div class="neis-role-scroll">${iconBtn('이전 업무 메뉴','roleScroll','‹','-1')}${iconBtn('다음 업무 메뉴','roleScroll','›','1')}</div><nav id="neis-mega" class="neis-mega" aria-label="업무 영역" hidden></nav></div>`;}
 let roleMenu='',workArea='성적', treeOpen=new Set(), treeHidden=false, railHidden=false, foldQuery=false, hideInstruction=new Set(), program='일반계', includeFilter='', studentsRoom=0, pinned=new Set(), stars=new Set(), zoom=1, calDate=new Date();
 const tabId=id=>preSteps.includes(id)?'basis':calcSteps.includes(id)?'absence':id;
 const tabName=id=>id==='home'?'초기화면':id==='basis'?'성적산출선행작업관리':id==='absence'?'성적산출관리':names[id];
@@ -2056,8 +2072,8 @@ const expandedInstructionsV4=new Set();
 function registerExtra(id,area,group,label,{training=false,subjectFree=false}={}){extraScreens.set(id,{area,group,subjectFree});const tree=navTrees[area]??=[];let branch=tree.find(([name])=>name===group);if(!branch){branch=[group];tree.push(branch);}if(!branch.some(([,key])=>key===id))branch.push([label,id]);paths[id]=area+' › '+group;if(training)trainingViews.add(id);}
 const viewArea=id=>extraScreens.get(id)?.area??(['attendance','transfer','delegate'].includes(id)?'학적':id==='school'?'학생부':'성적');
 const menuNavigate=(id,remember=false)=>go(remember?(tabViews[tabId(id)]??id):id);
-function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 가상 실습</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">가상 실습</span></div><div class="neis-top-actions"><button type="button" class="lab-header-text" data-do="catalogOpen" data-value="xDirectory">전체 업무</button><button type="button" class="lab-header-text lab-experiment" data-do="experiment">${activeExercise?'실험 안내':'실험실'}</button>${trainingSwitch()}<label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect">${o('','나의 업무',roleMenu)}${['교과담임','학급담임',planningRole].map(n=>o(n,n,roleMenu)).join('')}</select></label><button type="button" class="lab-header-text" data-do="manual">튜토리얼</button>${iconBtn('화면 확대','zoom','A+','1','lab-header-zoom')}${iconBtn('화면 축소','zoom','A−','-1','lab-header-zoom')}${iconBtn('현재 탭 실습 초기화','resetPractice','clock','','lab-top-reset')}${screens.labAdmin?`<button type="button" class="lab-admin-entry" data-do="nav" data-value="labAdmin" title="현재 탭의 가상 실습 자료만 관리합니다."${view==='labAdmin'?' aria-current="page"':''}>${ico('gear')} 관리자 실습</button>`:''}</div></div>${neisRoleMenu()}</header>`;}
-function neisTree(){if(P.side)return P.tree();if(apSide)return approvalTree();const tree=navTrees[workArea]??[];return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-caption"><strong>${e(workArea)}</strong><button type="button" class="lab-manual-index" data-do="nav" data-value="manualGuideIndex" title="두 연수 교재 195쪽 대조">교재 쪽별 찾기</button>${iconBtn('실제 메뉴 대조표','openReferenceCatalog','list','','lab-tree-catalog')}</div><nav class="neis-tree-scroll">${tree.map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id))]).filter(([, ...items])=>!trainingMode||items.length).map(([title,...items])=>{const activeGroup=extraScreens.get(view)?.group??(preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null);const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));const ordered=!trainingMode&&globalThis.labReferenceTreeRows?globalThis.labReferenceTreeRows(workArea,title,items):items;return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}${title==='정기시험/수행평가선행작업'?'<span class="lab-menu-count">'+items.length+'</span>':''}</summary>${ordered.map(([label,id])=>id?`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`:`<button type="button" class="tree-leaf tree-pending" data-do="catalogUnavailable" data-value="${e(JSON.stringify([workArea,title,label]))}">${e(label)} <small>미구현</small></button>`).join('')||'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
+function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 가상 실습</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">가상 실습</span></div><div class="neis-top-actions"><button type="button" class="lab-header-text" data-do="catalogOpen" data-value="xDirectory">전체 업무</button><button type="button" class="lab-header-text lab-experiment" data-do="experiment">${activeExercise?'실험 안내':'실험실'}</button>${trainingSwitch()}<label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect">${o('','나의 업무',roleMenu)}${['업무분장설정업무','교과담임','학급담임',planningRole].map(n=>o(n,n,roleMenu)).join('')}${S.actorOptions()}</select></label><button type="button" class="lab-header-text" data-do="manual">튜토리얼</button>${iconBtn('화면 확대','zoom','A+','1','lab-header-zoom')}${iconBtn('화면 축소','zoom','A−','-1','lab-header-zoom')}${iconBtn('현재 탭 실습 초기화','resetPractice','clock','','lab-top-reset')}${screens.labAdmin?`<button type="button" class="lab-admin-entry" data-do="nav" data-value="labAdmin" title="현재 탭의 가상 실습 자료만 관리합니다."${view==='labAdmin'?' aria-current="page"':''}>${ico('gear')} 관리자 실습</button>`:''}</div></div>${neisRoleMenu()}</header>`;}
+function neisTree(){if(P.side)return P.tree();if(apSide)return approvalTree();if(workArea==='학교업무분장')return S.tree();const tree=navTrees[workArea]??[];return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-caption"><strong>${e(workArea)}</strong><button type="button" class="lab-manual-index" data-do="nav" data-value="manualGuideIndex" title="두 연수 교재 195쪽 대조">교재 쪽별 찾기</button>${iconBtn('실제 메뉴 대조표','openReferenceCatalog','list','','lab-tree-catalog')}</div><nav class="neis-tree-scroll">${tree.map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id))]).filter(([, ...items])=>!trainingMode||items.length).map(([title,...items])=>{const activeGroup=extraScreens.get(view)?.group??(preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null);const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));const ordered=!trainingMode&&globalThis.labReferenceTreeRows?globalThis.labReferenceTreeRows(workArea,title,items):items;return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}${title==='정기시험/수행평가선행작업'?'<span class="lab-menu-count">'+items.length+'</span>':''}</summary>${ordered.map(([label,id])=>id?`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`:`<button type="button" class="tree-leaf tree-pending" data-do="catalogUnavailable" data-value="${e(JSON.stringify([workArea,title,label]))}">${e(label)} <small>미구현</small></button>`).join('')||'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
 function neisRail(){return `<aside class="neis-rail" aria-label="바로 가기">${iconBtn('기본메뉴 및 승인사항','homeInbox','user','',apSide&&!P.side?'current':'')}${iconBtn('화면 메뉴','apMenuSwitch','list','',apSide||P.side?'':'current')}${iconBtn('실습 업무 진행 현황','progress','bell')}${iconBtn('메뉴 검색','menuSearch','search')}${iconBtn('즐겨찾기','favorites','star')}${iconBtn('개인설정','displayPrefs','gear','',P.side?'current':'')}${iconBtn('실습 도움말','manual','chat')}${iconBtn('맞춤','treeToggle','맞춤','','neis-fit')}</aside>`;}
 function neisTabs(){const curr=tabId(view);return `<footer class="neis-tabs"><div class="neis-worktabs" role="tablist" aria-label="열린 업무"><div class="neis-tab-home${curr==='home'?' current':''}"><button role="tab" aria-selected="${curr==='home'}" data-do="nav" data-value="home">초기화면</button></div>${visibleTabs().map(id=>`<div class="neis-tab${curr===id?' current':''}">${iconBtn(pinned.has(id)?'탭 고정 해제: '+tabName(id):'탭 고정: '+tabName(id),'pinTabInline',pinned.has(id)?'▣':'▫',id,'neis-tab-pin')}<button role="tab" aria-selected="${curr===id}" data-do="menuNav" data-value="${id}">${tabName(id)}</button>${iconBtn('탭 닫기: '+tabName(id),'tabClose','×',id,'neis-close')}</div>`).join('')}</div><div class="neis-tab-tools">${iconBtn('이전 탭','tabSlide','‹','-1')}${iconBtn('다음 탭','tabSlide','›','1')}${iconBtn('탭 아이템 전체 닫기','tabsClear','A')}${iconBtn('활성 탭 이외 닫기','tabsKeep','1')}${iconBtn('탭 목록','tabList','list')}${iconBtn('전체화면','screenFit','↗')}</div></footer>`;}
 function neisSteps(){const pre=preSteps.includes(view),list=pre?preSteps:calcSteps.includes(view)?calcSteps:[];if(!list.length)return '';const skips=B()&&!sem()?new Set(['rules','cuts','ties','absence']):new Set();return `<div class="neis-stepper ${pre?'lab-presteps':list.length===2?'two':''}" aria-label="업무 절차">${list.map((id,i)=>`${i?'<span class="step-arrow" aria-hidden="true">▸</span>':''}<button type="button" class="${id===view?'current':''}" data-do="nav" data-value="${id}"${id===view?' aria-current="step"':''}${skips.has(id)&&id!==view?' title="정기시험 자체 성적 산출에서는 생략합니다." disabled':''}>${ico(id==='cuts'?'copy':'doc','step-icon')}<span>${e(stepNames[id]).replaceAll('\n','<br>')}</span></button>`).join('')}</div>`;}
@@ -2069,8 +2085,8 @@ function workData(){const subjectFree=['basis','estimatedClose','close','liberal
 function neisWork(){if(inApproval())return approvalWork();const name=tabName(tabId(view));const p=paths[view]??'성적처리선행작업';const custom=desktopQueriesV4.get(view), note=desktopInstructionsV4.get(view);
 const intro=hideInstruction.has(view)?'':note?note():!custom&&(preSteps.includes(view)||calcSteps.includes(view)||['assessment','attendance','notes','close','school'].includes(view)||expandedInstructionsV4.has(view))?neisInstruct():'';
 const controls=foldQuery?'':neisSteps()+(custom?custom():neisFilter())+intro;
-return `<div class="neis-head"><h1>${e(name)}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(p+' › '+name)}">${ico('home')}<span>${P.theme().path?e(p)+' › ':'…'}${e(name)}</span></span>${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처','viewHelp','phone')}${iconBtn('온라인콘텐츠','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${(!custom&&extraScreens.get(view)?.subjectFree&&!intro)?'':iconBtn(foldQuery?'조회 조건 펼치기':'조회 조건 접기','foldQuery',foldQuery?'▾':'▴','','neis-query-head-toggle')}</div></div>${controls?`<div class="neis-query-block${custom?' lab-has-desktop-query':''}">${controls}</div>`:''}<div class="neis-data">${workData()}</div>`;}
-function workspace(){return `<div style="zoom:${P.theme().scope?1:zoom};height:calc(100dvh / ${P.theme().scope?1:zoom})" class="neis-ui lab-desktop-ui ${P.shell()} ${inApproval()?' ap-mode':''}${trainingMode?' neis-training':''}" data-view="${e(view)}">${neisHeader()}<div class="neis-body${treeHidden?' tree-hidden':''}${railHidden?' rail-hidden':''}">${neisRail()}${neisTree()}${iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle')}<main class="neis-main"><div class="neis-scroll"><div class="neis-content" data-zoom="${P.theme().scope?zoom:1}">${view==='home'?realHome():neisWork()}</div></div></main>${neisTabs()}</div>${P.fitTools()}</div>`;}
+return `<div class="neis-head"><h1>${e(S.headings[view]||name)}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(p+' › '+name)}">${ico('home')}<span>${P.theme().path?e(p)+' › ':'…'}${e(name)}</span></span>${view==='duty'?S.headTools():''}${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처','viewHelp','phone')}${iconBtn('온라인콘텐츠','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${view==='duty'?S.fold():(!custom&&extraScreens.get(view)?.subjectFree&&!intro)?'':iconBtn(foldQuery?'조회 조건 펼치기':'조회 조건 접기','foldQuery',foldQuery?'▾':'▴','','neis-query-head-toggle')}</div></div>${controls?`<div class="neis-query-block${custom?' lab-has-desktop-query':''}">${controls}</div>`:''}<div class="neis-data">${workData()}</div>`;}
+function workspace(){return `<div style="zoom:${P.theme().scope?1:zoom};height:calc(100dvh / ${P.theme().scope?1:zoom})" class="neis-ui lab-desktop-ui ${P.shell()} ${S.titles[view]?'ds-mode':''}${inApproval()?' ap-mode':''}${trainingMode?' neis-training':''}" data-view="${e(view)}">${neisHeader()}<div class="neis-body${treeHidden?' tree-hidden':''}${railHidden?' rail-hidden':''}">${neisRail()}${neisTree()}${iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle')}<main class="neis-main"><div class="neis-scroll"><div class="neis-content" data-zoom="${P.theme().scope?zoom:1}">${S.scopeBar()}${view==='home'?realHome():neisWork()}</div></div></main>${neisTabs()}</div>${P.fitTools()}</div>`;}
 function initialView(){const id=location.hash.slice(1);if(Object.hasOwn(names,id))go(id);else render();}
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(Object.hasOwn(names,id)&&id!==view)go(id);});
 function render(){syncSent();clearRole();const scroll=$('.neis-scroll')?.scrollTop??0, center=$('.neis-worktabs')?.scrollLeft??0, tree=$('.neis-tree-scroll')?.scrollTop??0, roles=$('.neis-topnav')?.scrollLeft??0;app.innerHTML=workspace();for(const [which,at,prop] of [['.neis-scroll',scroll,'scrollTop'],['.neis-worktabs',center,'scrollLeft'],['.neis-tree-scroll',tree,'scrollTop'],['.neis-topnav',roles,'scrollLeft']]){const box=$(which);if(box)box[prop]=at;}applyStudentFilter();}
@@ -2146,9 +2162,9 @@ const actions={
   practiceCoverage:()=>{const records=Object.entries(names).filter(([id])=>id!=='home');modal('실습 가능한 업무 목록',`<p class="statusline">실행할 수 있는 실습 화면입니다. 나이스 전체를 연결한 것이 아니며, 성적과 학생 자료는 모두 가상입니다. 입력 내용은 현재 탭에서만 유지됩니다.</p>${table(['분야','업무','이동'],records.map(([id,name])=>[e(viewArea(id)),e(name),viewVisible(id)?btn('실습 열기','menuExact','',false,id):'전체 메뉴 보기에서 이용']))}`);},
   trainingGuide:()=>modal('12/02 연수 경로 안내',`<p class="statusline">연수자료의 실제 메뉴 경로입니다. 실습 사이트는 각 절차의 가상 예제를 제공합니다.</p>${table(['슬라이드','나이스 메뉴 경로'],trainingGuidePaths.map(([n,path],i)=>[e(n),e(path)+' · '+btn('모의 실습 열기','menuExact','',false,['duty','dataApproval','enrollment'][i])]))}<p class="statusline">2차시 Gemini Notebook과 Task 실습은 별도 서비스에서 진행합니다.</p>`),
   menuNav:id=>{if($('#modal').open)$('#modal').close();menuNavigate(id,true);},
-  role:id=>{if(hoverRole===id&&rolePinned)clearRole(true);else showRole(id,true);},
+  role:id=>{if(id==='업무분장설정업무'){clearRole();return go('duty')}if(hoverRole===id&&rolePinned)clearRole(true);else showRole(id,true);},
   closeMega:()=>clearRole(true),
-  chooseGroup:value=>{const [area,sub]=JSON.parse(value);if(!navTrees[area])return;roleMenu=hoverRole||roleMenu;clearRole();P.side=false;apSide=false;workArea=area;treeOpen=new Set(sub?[sub]:[]);treeHidden=false;render();const details=[...document.querySelectorAll('.neis-tree details')].find(d=>d.dataset.tree===sub);if(details){details.scrollIntoView({block:'nearest'});details.querySelector('summary').focus({preventScroll:true});}},
+  chooseGroup:value=>{const [area,sub]=JSON.parse(value);if(!navTrees[area])return;if(area==='학교업무분장'){clearRole();return go('duty')}roleMenu=hoverRole||roleMenu;clearRole();P.side=false;apSide=false;workArea=area;treeOpen=new Set(sub?[sub]:[]);treeHidden=false;render();const details=[...document.querySelectorAll('.neis-tree details')].find(d=>d.dataset.tree===sub);if(details){details.scrollIntoView({block:'nearest'});details.querySelector('summary').focus({preventScroll:true});}},
   menuOutside:name=>{toast(name+'은 이 실습에서 제공하지 않습니다.');},
   apMenuSwitch:()=>{if(P.side){P.exit();return render()}if(!apSide)return actions.treeToggle();apSide=false;treeHidden=false;workArea='성적';render()},treeToggle:()=>{treeHidden=!treeHidden;render();},
   foldQuery:()=>{foldQuery=!foldQuery;render();},
@@ -2255,7 +2271,7 @@ document.addEventListener('pointerout',ev=>{if(ev.pointerType==='touch')return;c
 document.addEventListener('pointerdown',ev=>{if(hoverRole&&!ev.target.closest('.neis-role-menu'))clearRole();});
 document.addEventListener('keydown',ev=>{const menu=ev.target.closest('.neis-role-menu');if(ev.key==='Escape'&&hoverRole){ev.preventDefault();clearRole(Boolean(menu));return;}const target=ev.target.closest('.neis-role-row [data-do="role"]');if(target&&ev.key==='ArrowDown'){ev.preventDefault();showRole(target.dataset.value,true);$('#neis-mega .neis-menu-group button')?.focus();}});
 document.addEventListener('focusout',ev=>{if(ev.target.closest('.neis-role-menu')&&hoverRole&&ev.relatedTarget&&!ev.relatedTarget.closest('.neis-role-menu')&&!ev.relatedTarget.closest('.neis-role-select'))clearRole();});
-document.addEventListener('change',ev=>{const id=ev.target.id,x=ev.target.value;if(id==='roleSelect'){if(x!=='가상고등학교')actions.role(x);return;}if(id==='program'){program=x;return;}if(id==='includeFilter'){includeFilter=x;applyStudentFilter();return;}if(id==='subject'){subject=x;studentId='';render();}else if(id==='basis'){basisId=x;render();}else if(id==='room'){room=Number(x);render();}else if(id==='student'){studentId=x;render();}else if(id==='newKind'){const name=$('#basisName');if(name)name.placeholder=x==='sem'?'예: 학기말':x?'예: '+asName(x):'';}});
+document.addEventListener('change',ev=>{const id=ev.target.id,x=ev.target.value;if(id==='roleSelect'){if(x.startsWith('ds:'))return S.switchActor(x.slice(3));if(S.acting())S.switchActor('');if(x!=='가상고등학교')actions.role(x);return;}if(id==='program'){program=x;return;}if(id==='includeFilter'){includeFilter=x;applyStudentFilter();return;}if(id==='subject'){subject=x;studentId='';render();}else if(id==='basis'){basisId=x;render();}else if(id==='room'){room=Number(x);render();}else if(id==='student'){studentId=x;render();}else if(id==='newKind'){const name=$('#basisName');if(name)name.placeholder=x==='sem'?'예: 학기말':x?'예: '+asName(x):'';}});
 function applyStudentFilter(){if(view!=='students')return;document.querySelectorAll('.student-grid tbody tr[data-room]').forEach(r=>{const entered=r.querySelector('input')?.checked;r.hidden=Boolean(studentsRoom&&Number(r.dataset.room)!==studentsRoom||includeFilter==='in'&&!entered||includeFilter==='out'&&entered);});}
 function drawMenuSearch(){const q=($('#neisSearch')?.value??'').trim().replace(/\s/g,'').toLowerCase();const records=Object.entries(names).filter(([k,n])=>k!=='home'&&viewVisible(k)&&[n,tabName(tabId(k)),stepNames[k],paths[k],extraScreens.get(k)?.group].filter(Boolean).some(t=>t.replace(/\s/g,'').toLowerCase().includes(q)));const dst=$('#neisSearchResults');if(dst)dst.innerHTML=table(['업무','이동'],records.map(([id,n])=>[e(n),btn('열기','menuExact','',false,id)]),'검색 결과가 없습니다.');}
 document.addEventListener('input',ev=>{if(ev.target.id==='neisSearch')drawMenuSearch();});
@@ -2292,19 +2308,19 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
 (function registerAdminSimulation() {
   'use strict';
 
-  const roles = { division: '업무분장설정업무', home: '학급담임', course: '교과담임', planning: '부서장(교무기획부)' };
-  const people = { teacherA: '연습교원 A', teacherB: '연습교원 B', teacherC: '연습교원 C', teacherD: '연습교원 D' };
+  const roles = { club:'동아리담임', division: '업무분장설정업무', home: '학급담임', course: '교과담임', planning: '부서장(교무기획부)' };
+  const people = { teacherA:'연습교원 A',teacherB:'연습교원 B',teacherC:'연습교원 C',teacherD:'연습교원 D',tempA:'임시교원 A',tempB:'임시교원 B',tempC:'임시교원 C',tempD:'임시교원 D' };
   const menus = { attendance: '학적 › 출결관리', grades: '성적 › 성적처리', records: '학생부 › 학교생활기록부', curriculum: '교육과정 › 편제및과목개설관리' };
-  const kinds = { class: '학년·반 자료', subject: '교과목 자료', duty: '업무 자료' };
+  const kinds = { club:'동아리활동 자료', class: '학년·반 자료', subject: '교과목 자료', duty: '업무 자료' };
   const scopes = {
-    class1: { kind: 'class', name: '1학년 1반' },
+    club1:{kind:'club',name:'독서동아리'},club2:{kind:'club',name:'과학탐구반'},class1: { kind: 'class', name: '1학년 1반' },
     class2: { kind: 'class', name: '1학년 2반' },
     kor: { kind: 'subject', name: '1학년 공통국어1' },
     math: { kind: 'subject', name: '1학년 공통수학1' },
     grade: { kind: 'duty', name: '1학년 성적 자료' },
     course: { kind: 'duty', name: '1학년 수강 편성 자료' }
   };
-  const scopeChoices = Object.fromEntries(Object.entries(scopes).map(([id, scope]) => [id, `${kinds[scope.kind]} › ${scope.name}`]));
+  Object.assign(dsBridge,{menus,scopes});const scopeChoices = Object.fromEntries(Object.entries(scopes).map(([id, scope]) => [id, `${kinds[scope.kind]} › ${scope.name}`]));
   const statuses = { draft: '임시저장', pending: '승인대기', approved: '승인완료' };
   const subjects = { kor1: '공통국어1', math1: '공통수학1' };
   const samples = [
@@ -2326,11 +2342,11 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
   const selectedDuty = (work = dutyState()) => work.rows.find(row => row.id === work.selected);
 
   function dutyScreen() {
-    const work = dutyState(), selected = selectedDuty(work), locked = Boolean(selected && selected.status !== 'draft');
+    const work={...dutyState(),rows:dutyState().rows.filter(x=>!x.year)}, selected = selectedDuty(work), locked = Boolean(selected && selected.status !== 'draft');
     const editor = filterBox('가상 업무분장 입력',
       fieldSelect('업무 역할', 'adminSimDutyRole', roles, selected?.role, locked) +
       fieldSelect('담당 교원', 'adminSimDutyPerson', people, selected?.person, locked) +
-      fieldSelect('메뉴 권한', 'adminSimDutyMenu', menus, selected?.menu, locked) +
+      fieldSelect('메뉴 권한', 'adminSimDutyMenu',Object.fromEntries(Object.entries(menus).filter(([k])=>!k.startsWith('ds:'))), selected?.menu, locked) +
       fieldSelect('자료권한 범위', 'adminSimDutyScope', scopeChoices, selected?.scope, locked) +
       field('실습 메모 (선택)', input('adminSimDutyNote', selected?.note, `type="text" maxlength="100"${locked ? ' disabled' : ''}`)));
     const editorStatus = !selected ? '신규 작성: 가상 역할, 교원, 메뉴 권한, 자료권한 범위를 선택하세요.' : locked
@@ -2400,7 +2416,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
   }
 
   const listDutySource=(db=read())=>[...samples,...dutyState(db).rows];
-  describeDuty=(id,db)=>{const row=listDutySource(db).find(x=>x.id===id);return row?{person:row.person,menu:menus[row.menu],scope:scopes[row.scope].name}:null;};
+  describeDuty=(id,db)=>{const row=listDutySource(db).find(x=>x.id===id);return row?{person:row.person,menu:(row.year?row.year+'학년도 ':'')+menus[row.menu],scope:scopes[row.scope].name}:null;};
   function listApproval(db = read()) {
     const { query, overrides } = approvalState(db);
     if (!query) return [];
@@ -2419,7 +2435,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
       btn('조회', 'adminSimApprovalQuery', 'primary'));
     const rows = matches.map(row => [
       ck(`adminSimApproval-${row.id}`, false, false, `${people[row.person]} ${scopes[row.scope].name} 선택`),
-      e(people[row.person]), e(roles[row.role]), e(kinds[scopes[row.scope].kind]), e(scopes[row.scope].name), e(menus[row.menu]), e(row.source), statusPill(row.status)
+      e(people[row.person]), e(roles[row.role]), e(kinds[scopes[row.scope].kind]), e(scopes[row.scope].name), e(menus[row.menu]), e(row.year?row.year+' '+row.source:row.source), statusPill(row.status)
     ]);
     return banner + mk('자료권한 조회 조건', filters + line(query?.linkedId?'승인사항에서 연 요청 1건입니다. 같은 조건의 전체 자료를 보려면 조회를 누르세요.':'권한 종류, 승인 상태, 가상 교원을 선택하거나 전체로 조회할 수 있습니다.')) +
       mk(`교무자료권한 목록${query ? ` (${matches.length}건)` : ''}`,
@@ -5691,7 +5707,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
   let courseMode = 'curPlan';
   function combinedCourse() {
     const panels = {curPlan:'편제·시수',curOpen:'과목개설',curCourseTeacher:'교과담당교사'};
-    return mk('편제 및 과목개설',line(`${panels[courseMode]} 작업 중`),Object.entries(panels).map(([id,label]) =>
+    return mk('편제 및 과목개설',line(`${panels[courseMode]} 작업 중`)+nav('duty','학교업무분장설정')+btn('사용자별 메뉴 확인','dsPreview'),Object.entries(panels).map(([id,label]) =>
       btn(label,'cv2CourseMode',id === courseMode ? 'primary' : '',false,id)).join('')) +
       editorScreen(courseMode,configs[courseMode]);
   }
@@ -10912,7 +10928,7 @@ const labMenuReference = {
   const correctionKinds = { note: '세부능력 및 특기사항', achievement: '성취도', raw: '원점수' };
   const guestModes = { trust: ['타교 위탁 수강', 'gc3TrustClasses', 'gc3TrustAttendance'], joint: ['타교 공동교육과정', 'gc3JointClasses', 'gc3JointAttendance'] };
   const guestTitles = { stars:'별빛 공방반', paper:'종이로봇 실습반', cloud:'구름 관찰반', moon:'달기지 탐구반', sound:'소리 실험반', map:'상상지도 제작반' };
-  const teacher = x => /^teacher[A-D]$/.test(x ?? '') ? `연습교원 ${x.at(-1)}` : x;
+  const teacher = x => /^teacher[A-D]$/.test(x ?? '') ? `연습교원 ${x.at(-1)}` : /^temp[A-D]$/.test(x??'')?`임시교원 ${x.at(-1)}`:x;
   const list = x => Array.isArray(x) ? x : [];
   const entries = x => Object.entries(x ?? {});
   const values = x => Object.values(x ?? {});
@@ -11306,7 +11322,7 @@ const labMenuReference = {
       if (t.academicRecordOps) for (const k of ['recordPhase', 'corrVisible', 'corrVisibleReason']) delete t.academicRecordOps[k];
     },
     external: t => resetBuckets(t, 'transfer', 'delegate', 'externalGradesManualV5'),
-    duties: t => { if (t.adminSim) { delete t.adminSim.duty; delete t.adminSim.approval; } }
+    duties: t => { if (t.adminSim) { delete t.adminSim.duty; delete t.adminSim.approval; delete t.adminSim.schoolDuty; S.resetWork(); } }
   };
 
   const domainName = key => key === 'all' ? '전체 자료' : domains[key][0];
@@ -14845,7 +14861,7 @@ register('xStaffPoints','청렴교육 이수와 캠페인 참여 실적을 확�
   return found.map(([id,p])=>open(id,['인사','복무'].includes(k)?p.area+' · '+p.group:p.title)).join('');
  };
  groupsByRole['개발도구']=[['실습관리','전체 업무','실행 검사','관리자 실습','교재 연습']];
- const listAudits=()=>{const roles=Object.entries(groupsByRole).flatMap(([role,groups])=>groups.flatMap(([a,...gs])=>gs.map(g=>[role,a,g]))),leaves=Object.values(navTrees).flatMap(rows=>rows.flatMap(([, ...v])=>v)),basic=X.basicNames(),ids=Object.keys(names).filter(k=>k!=='home');return [['등록 화면',ids.length,ids.filter(k=>typeof screens[k]!=='function')],['개인설정',P.pages.size,P.menu.flatMap(([,v])=>[v].flat()).filter(k=>!P.pages.has(k)||typeof screens[k]!=='function')],['역할별 경로',roles.length,roles.filter(([,a,g])=>!roleTarget(a,g)).map(x=>x.join(' › '))],['왼쪽 하위 메뉴',leaves.length,leaves.filter(([,id])=>typeof screens[id]!=='function').map(([n])=>n)],['승인사항 기본 메뉴',basic.length,basic.filter(k=>!X.basic(k)||Array.from(X.basic(k).matchAll(/data-value="([^"]+)"/g)).some(m=>!screens[m[1]]))]];};X.check=listAudits;
+ const listAudits=()=>{const roles=Object.entries(groupsByRole).flatMap(([role,groups])=>groups.flatMap(([a,...gs])=>gs.map(g=>[role,a,g]))),leaves=Object.values(navTrees).flatMap(rows=>rows.flatMap(([, ...v])=>v)),basic=X.basicNames(),ids=Object.keys(names).filter(k=>k!=='home');return [['등록 화면',ids.length,ids.filter(k=>typeof screens[k]!=='function')],['학교업무분장관리',Object.keys(S.titles).length,Object.keys(S.titles).filter(k=>typeof screens[k]!=='function'||!S.tree().includes('data-value="'+k+'"'))],['개인설정',P.pages.size,P.menu.flatMap(([,v])=>[v].flat()).filter(k=>!P.pages.has(k)||typeof screens[k]!=='function')],['역할별 경로',roles.length,roles.filter(([,a,g])=>!roleTarget(a,g)).map(x=>x.join(' › '))],['왼쪽 하위 메뉴',leaves.length,leaves.filter(([,id])=>typeof screens[id]!=='function').map(([n])=>n)],['승인사항 기본 메뉴',basic.length,basic.filter(k=>!X.basic(k)||Array.from(X.basic(k).matchAll(/data-value="([^"]+)"/g)).some(m=>!screens[m[1]]))]];};X.check=listAudits;
  Object.assign(actions,{
   xAudit:()=>{result=listAudits();render()},xQuery:()=>{screenQuery={area:val('xArea'),kind:val('xKind'),q:val('xQ').trim()};render()},xReset:()=>{screenQuery={};render()},xPage:n=>{screenQuery.start=Math.max(0,(screenQuery.start||0)+Number(n));render()},
   xRefresh:()=>{syncSent();render();toast('저장 자료로 현황을 다시 집계했습니다.')},
@@ -15358,6 +15374,453 @@ const P=(()=>{
  });document.addEventListener('change',ev=>{if(view==='psAuth'&&['psUseFrom','psUseTo'].includes(ev.target.id))get(id)[ev.target.id==='psUseFrom'?'from':'to']=ev.target.value});
 })();
 
+// School duty practice. No remote API or authentication data is used.
+const S=(()=>{
+ const titles={dsManager:'학교업무분장관리담당자지정',duty:'학교업무분장설정',dsStandard:'담임업무기준관리',dsOwner:'메뉴별학교업무분장소유자조회',dsStats:'학교업무분장변경통계현황',dsPurge:'학교업무분장변경이력삭제관리',dsTemp:'발령전 임시교원 등록',dsHandover:'임시교원권한이양'};
+ const headings={dsManager:'학교업무분장관리 담당자 지정',duty:'학교업무분장 설정',dsOwner:'메뉴별 업무분장 소유자 조회',dsStats:'업무분장 변경 통계 현황',dsPurge:'학교업무분장 변경 이력삭제관리',dsTemp:'발령전임시교원등록'};
+ const permanent={teacherA:'연습교원 A',teacherB:'연습교원 B',teacherC:'연습교원 C',teacherD:'연습교원 D'};
+ const seed=()=>[{id:'D01',name:'교육과정부',head:'teacherC',desc:'교육과정 편성 및 교과 운영',unit:'교육과정',order:1,active:true,jobs:[{id:'W01',name:'교육과정 편성',desc:'편제와 교과목 개설',users:['teacherA'],order:1,active:true,menus:['curPlan','curTeacherReport','enrollment','courseEnrollment']},{id:'W02',name:'학급담임 편성',desc:'학급 및 담임교사 배정',users:['teacherB'],order:2,active:true,menus:['curHomeroom']}]},{id:'D02',name:'교무기획부',head:'teacherD',desc:'학적, 출결 및 성적 관리',unit:'성적',order:2,active:true,jobs:[{id:'W03',name:'평가 관리',desc:'성적 산출 및 마감',users:['teacherB'],menus:['basis','calc','close'],active:true,order:1}]},{id:'D03',name:'학생생활부',head:'teacherB',desc:'학생 생활 및 출결',unit:'학적',order:3,active:true,jobs:[{id:'W04',name:'출결 관리',desc:'학기 출결',users:['teacherA'],menus:['attendance'],active:true,order:1}]}];
+ const blank=()=>({years:{2025:{depts:seed()},2026:{depts:seed()}},display:'2026',managers:['teacherA'],standards:{home:['attendance'],course:['curPlan'],club:[]},temps:{},logs:[{id:'L0',at:'2020-02-01 09:00:00',year:'2020',kind:'부서',op:'등록',dept:'가상 예시부',job:'',person:'teacherA',item:'보존기간 종료 예시'}],next:1});
+ const read=()=>T().adminSim?.schoolDuty||blank(),rows=()=>T().adminSim?.duty?.rows||[];
+ const people=()=>({...permanent,...Object.fromEntries(Object.entries(read().temps).map(([id,p])=>[id,p.name]))});
+ const write=(fn,msg)=>save(t=>{const db=t.adminSim??={},r=db.duty??={next:1,selected:'',rows:[]};fn(db.schoolDuty??=blank(),r.rows);if(!r.rows.some(x=>x.id===r.selected))r.selected=''},msg||'가상 업무분장을 저장했습니다.');
+ const log=(db,row)=>db.logs.push({id:'L'+(db.next++),at:X.today()+' '+new Date().toTimeString().slice(0,8),dept:'',job:'',person:'',item:'',...row});
+ const catalog=()=>Object.keys(screens).filter(id=>id!=='home'&&names[id]&&!titles[id]&&!['실습관리','개인설정','관리자'].includes(viewArea(id))).map(id=>({id,name:names[id],area:viewArea(id),group:extraScreens.get(id)?.group||paths[id]||'성적처리'})).sort((a,b)=>(a.area==='교육과정'?0:1)-(b.area==='교육과정'?0:1)||a.area.localeCompare(b.area,'ko'));
+ const page=(id,draw)=>{const name=titles[id];names[id]=name;help[id]=['5–7',name+' · 실습용 자료만 사용합니다. 학년도와 조회 조건을 확인한 후 작업하세요.'];registerExtra(id,'학교업무분장','학교업무분장관리',name,{training:true,subjectFree:true});screens[id]=()=>`<div class="ds-page">${draw()}</div>`};
+ const tree=()=>`<aside class="neis-tree ds-tree" aria-label="왼쪽 업무 메뉴"><nav class="neis-tree-scroll"><details data-tree="학교업무분장관리" open><summary>학교업무분장관리</summary>${Object.entries(titles).map(([id,label])=>`<button type="button" data-do="menuExact" data-value="${id}" class="tree-leaf${id===view?' current':''}"${view===id?' aria-current="page"':''}>${label}</button>`).join('')}</details></nav></aside>`;
+ const legacy=screens.duty;
+ function workbook(headers,rows){
+  const enc=new TextEncoder(),bytes=s=>enc.encode(s),str=x=>e(String(x??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')),ns='http://schemas.openxmlformats.org/',doc=ns+'officeDocument/2006/relationships',rel=ns+'package/2006/relationships',main=ns+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const cols=headers.map((h,i)=>`<col min="${i+1}" max="${i+1}" width="${Math.min(50,Math.max(14,...[h,...rows.map(r=>r[i])].map(x=>String(x??'').length*2+3)))}" customWidth="1"/>`).join('');
+  const data=[headers,...rows].map((r,i)=>`<row r="${i+1}" ht="21" customHeight="1">${r.map(v=>`<c t="inlineStr" s="${i?0:1}"><is><t xml:space="preserve">${str(v)}</t></is></c>`).join('')}</row>`).join('');
+  const files={'[Content_Types].xml':`<Types xmlns="${ns}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${mime}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${mime}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${mime}styles+xml"/></Types>`, '_rels/.rels':`<Relationships xmlns="${rel}"><Relationship Id="rId1" Type="${doc}/officeDocument" Target="xl/workbook.xml"/></Relationships>`, 'xl/workbook.xml':`<workbook xmlns="${main}" xmlns:r="${doc}"><sheets><sheet name="가상 업무분장" sheetId="1" r:id="rId1"/></sheets></workbook>`, 'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${rel}"><Relationship Id="rId1" Type="${doc}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${doc}/styles" Target="styles.xml"/></Relationships>`, 'xl/styles.xml':`<styleSheet xmlns="${main}"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF23416C"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFill="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`,'xl/worksheets/sheet1.xml':`<worksheet xmlns="${main}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${data}</sheetData><autoFilter ref="A1:${String.fromCharCode(64+headers.length)}${rows.length+1}"/></worksheet>`};
+  const out=[],center=[],short=n=>[n&255,n>>>8&255],long=n=>[...short(n),...short(n>>>16)];let offset=0;
+  for(const [file,xml] of Object.entries(files)){const name=bytes(file),b=bytes(xml);let c=-1;for(const v of b){c^=v;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}const common=[20,0,0,0,0,0,0,0,33,0,...long(~c),...long(b.length),...long(b.length),...short(name.length),0,0],head=new Uint8Array([80,75,3,4,...common,...name]);out.push(head,b);center.push(80,75,1,2,20,0,...common,0,0,0,0,0,0,0,0,0,0,...long(offset),...name);offset+=head.length+b.length}
+  const count=Object.keys(files).length;return [...out,new Uint8Array(center),new Uint8Array([80,75,5,6,0,0,0,0,...short(count),...short(count),...long(center.length),...long(offset),0,0])];
+ }
+ function excel(title,headers,rows){const file=new Blob(workbook(headers,rows),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='실습_'+title+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('가상 자료 '+rows.length+'건을 내려받습니다.')}
+ return {read,write,rows,log,permanent,people,catalog,page,tree,legacy,titles,headings,seed,workbook,excel,scopes:dsBridge.scopes};
+})();
+
+;(()=>{
+ const steps=['처음으로','부서 관리 (부서장 지정)','업무관리 (부서원 편성)','업무관리 (메뉴, 자료권한 관리)'],empty='데이터를 조회해 주십시오.',kinds={class:'학년반',subject:'교과목',club:'동아리활동'},states={draft:'임시저장',pending:'승인대기',approved:'승인완료'};
+ const b=(name,cmd,v='',off=false,cls='')=>btn(name,'ds'+cmd,cls,off,v),bar=h=>`<div class="ds-bar">${h}</div>`,note=h=>`<p class="ds-note">${e(h)}</p>`,pick=(n,id,obj,k)=>field(n,sel(id,options(obj,k))),close=()=>$('#modal').close(),pair=a=>Object.fromEntries(a),fmt=a=>a.map(id=>S.people()[id]||id).join(', '),wrap=h=>`<div class="ds-pop">${h}</div>`,pop=(title,h)=>modal(title,wrap(h)),yn={Y:'사용',N:'미사용'};
+ const u={step:1,year:'2026',ran:false,dept:'',size:0,help:true,hide:false,compact:false,sort:'order',rev:1,q:'',filter:'',legacy:false};
+ const byOrder=(a,b)=>(a.order-b.order)||a.id.localeCompare(b.id),list=(db=S.read(),yr=u.year)=>db.years[yr]?.depts||[],dept=(db=S.read())=>list(db).find(x=>x.id===u.dept),jobs=(db=S.read())=>dept(db)?.jobs||[],byId=(id,db=S.read())=>jobs(db).find(x=>x.id===id),rows=(id,all=S.rows())=>all.filter(x=>x.year===u.year&&x.dept===u.dept&&(!id||id===x.job)),keyOf=(a,k)=>k==='head'?fmt([a.head]):String(a[k]??''),visible=arr=>arr.filter(a=>[a.name,a.desc,a.id,a.unit,fmt(a.users||[a.head]),...(a.menus||[]).map(k=>names[k])].join(' ').toLowerCase().includes(u.q.toLowerCase())).sort((a,b)=>u.rev*(u.sort==='order'?byOrder(a,b):keyOf(a,u.sort).localeCompare(keyOf(b,u.sort),'ko'))),depList=()=>list().filter(a=>!u.filter||[a.id,a.name].join(' ').includes(u.filter)).sort(byOrder);
+ const activePeople=()=>pair(Object.entries(S.people()).filter(([id])=>{const p=S.read().temps[id];return !p||p.from<=X.today()&&X.today()<=p.to}));
+ const validYear=y=>{D(/^\d{4}$/.test(y)&&+y>=2000&&+y<=2099,'학년도는 2000~2099 범위로 입력하세요.');return y};
+ function ready(stage){D(view==='duty'&&u.ran&&(!stage||u.step===stage),'해당 단계에서 먼저 조회하세요.');if(!u.hide&&document.getElementById&&controlById('dsYear'))D(val('dsYear')===u.year,'학년도 변경 후 다시 조회하세요.');if(stage>=2)D(dept(),'부서를 선택하세요.')}
+ function load(y){const same=u.year===y;u.year=validYear(y);u.ran=true;u.dept=(same&&dept()?.id)||list().slice().sort(byOrder)[0]?.id||'';u.q=u.filter='';u.sort='order';u.rev=1;u.hide=false;edit=null;access=null;u.legacy=false}
+ const log=(db,d,j,op,kind,person='',item='')=>S.log(db,{year:u.year,dept:d?.name||'',job:j?.name||'',op,kind,person,item});
+ const tools=(name,n,cmds='',sub='')=>`<div class="ds-tools"><h2>${name}</h2><span>Total ${n}</span>${iconBtn(name+' 필터 등','dsFilter','gear',sub||'main')}<div class="ds-cmd">${cmds}</div></div>`;
+ const sort=(n,k)=>b(n+(u.sort===k?u.rev>0?' ▴':' ▾':''),'Sort',k,false,'link');
+ const all=()=>ck('dsAll',false,!u.ran,'전체 선택'),choose=x=>ck('dsSel'+x.id,false,false,x.name+' 선택'),selected=()=>visible(u.step===1?list():jobs()).filter(x=>check('dsSel'+x.id));
+ const typeLabel=()=>u.step===1?'부서':'업무';let edit=null,access=null,confirmTask=null;
+ function confirm(title,text,fn){confirmTask=fn;pop(title,note(text)+b('확인','Confirm','',false,'primary'))}
+ function begin(){return `<div class="ds-start"><div>${b('튜토리얼','Tutorial')}${b('동영상 가이드','Guide')}</div><div class="ds-pair"><button type="button" data-do="dsStep" data-value="1"><strong>우리학교 업무분장<br>처음부터 설정하기</strong>${ico('user')}<span>부서와 부서장을 지정하고, 담당자와 메뉴를 직접 편성합니다.</span></button><button type="button" data-do="dsImport"><strong>학교업무분장 예시<br>가져와서 설정하기</strong>${ico('copy')}<span>업무분장 예시나 지난 학년도의 부서와 업무를 가져옵니다.</span></button></div></div>`}
+ function top(){return `<div class="ds-steps" aria-label="학교업무분장 설정 단계">${steps.map((name,i)=>`<button type="button" aria-label="${name}" ${u.step===i?'aria-current="step"':''} data-do="dsStep" data-value="${i}"><svg width="25" height="28" viewBox="0 0 26 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h12l5 5v17H4zM16 2v6h5M8 12h9M8 16h7M8 20h5"/><circle cx="19" cy="22" r="5" fill="white"/><path d="${['M16 22h6m-3-3v6','M17 24l5-5','M16 22l2 2 4-5','M22 25l3 3'][i]}"/></svg><span>${name.replace(' (','<br>(')}</span></button>`).join('')}</div>`}
+ function query(){return `<div class="ds-query"><label><strong>*학년도</strong>${input('dsYear',u.year,'type="number" min="2000" max="2099" aria-label="학년도" required')}</label><em>메뉴표시학년도 : ${e(S.read().display)}</em><button type="button" data-do="dsQuery" class="button primary" aria-label="조회">${ico('search')}조회</button></div><div class="ds-help">${u.help&&!hideInstruction.has(view)?`<div>*학년도 : 현재 담당자가 설정하고자 하는 학교업무분장의 대상 학년도를 나타냅니다.<br>*메뉴표시학년도 : 교직원이 접속했을 때 상단에 표시되는 메뉴가 어느 학년도의 학교업무분장을 기준으로 하는지 나타냅니다. 학교정보의 교무학년도 설정에 따라 달라집니다.<br>　예) 학년도: 2027 / 메뉴표시학년도: 2026 → 2027학년도 업무분장을 설정하는 동안 2026학년도 메뉴가 표시됩니다.${u.step!==3?'<br>*[학교업무분장관리 &gt; 발령전 임시교원 등록]에서 사용자가져오기로 등록한 사용자의 사용기간은 등록일부터 6개월입니다.':''}</div>`:''}<button type="button" data-do="dsHelp" aria-label="도움말토글 ${u.help?'닫기':'열기'}">${u.help?'▲':'▼'}</button></div>`}
+ const plus=off=>iconBtn('입력창축소','dsSize','−','-1','ds-sz').replace('<button ',off?'<button disabled ':'<button ')+iconBtn('입력창확대','dsSize','+','1','ds-sz').replace('<button ',off?'<button disabled ':'<button ');
+ const commands=off=>b('행추가','New','',off)+b('저장','Save','',off)+b('삭제','Delete','',off,'danger');
+ function editor(){const isDep=u.step===1;if(!edit)return '';const t=edit;
+ return `<div class="ds-editor">${bar(`<b>${isDep?'부서':'업무'}${t.id?' 수정':' 추가'}</b>`+field(isDep?'부서명':'업무명',input('dsName',t.name,'maxlength="50" autocomplete="off"'))+field(isDep?'소관업무':'업무설명',input('dsDesc',t.desc,'maxlength="100"'))+field('정렬순서',input('dsOrder',t.order,'type="number" min="1" max="999"'))+pick('사용여부','dsActive',yn,t.active?'Y':'N'))}${bar((isDep?pick('부서장','dsHead',{'':'미지정',...activePeople()},t.head)+pick('단위업무','dsUnit',pair([...new Set(['교육과정','교무','학적','성적','학생부','학생생활','학교관리',...S.catalog().map(m=>m.area)])].map(n=>[n,n])),t.unit):'<b>사용자명</b>'+Object.entries(activePeople()).map(([id,n])=>`<label>${ck('dsUser'+id,t.users.includes(id),false,n)} ${e(n)}</label>`).join(''))+b('입력 취소','Cancel'))}</div>`}
+ function deptGrid(){const items=u.ran?visible(list()):[],off=!u.ran;return tools('부서',items.length,b('메뉴목록내려받기','Excel','menu',off)+b('메뉴표시학년도변경','Display','',off)+plus(off)+b('교장·교감업무생성','Principals','',off)+b('부서복사','Copy','',off)+commands(off))+editor()+table([all(),'순번',sort('부서코드','id'),sort('부서명','name'),sort('소관업무','desc'),sort('부서장','head'),'단위업무',sort('정렬순서','order'),'사용여부'],items.map((d,i)=>[choose(d),i+1,e(d.id),b(d.name,'Edit',d.id,false,'link'),e(d.desc),b(fmt([d.head])||'지정','Edit',d.id,false,'link'),e(d.unit),d.order,d.active?'사용':'미사용']),!u.ran?empty:'등록된 부서가 없습니다. 행추가 또는 처음으로에서 시작하세요.',()=>'', 'ds-grid')+(u.ran?note('부서명이나 부서장을 누르면 수정할 수 있습니다. 행추가 후 입력하고 저장하세요. 실제 교직원 정보는 입력하지 마세요.'):'')}
+ function workGrid(){const isWork=u.step===2,ds=u.ran?depList():[],off=!dept()||!u.ran,arr=off?[]:visible(jobs());
+ const left=tools('부서',ds.length,'','dept')+table(['부서코드','부서명',isWork?'업무/사용자수':'메뉴등록건수'],ds.map(d=>[e(d.id),b(d.name,'Dept',d.id,false,d.id===u.dept?'primary':'link'),isWork?d.jobs.length+'/'+new Set(d.jobs.flatMap(j=>j.users)).size:d.jobs.reduce((s,x)=>s+x.menus.length,0)]),empty,i=>ds[i].id===u.dept?'class="ds-current"':'','ds-grid');
+ const actions=input('dsSearch',u.q,'aria-label="메뉴찾기" placeholder="메뉴찾기" maxlength="60"')+iconBtn('부서업무 검색','dsSearch','search')+(isWork?b('메뉴목록내려받기','Excel','menu')+b('업무목록내려받기','Excel','job')+b('사용자권한삭제','RemoveUser')+plus(off)+b('업무 복사·이동','Copy','',off)+commands(off):b('엑셀다운로드','Excel','rights',off)+b('교무자료권한승인관리','Approval','',off));
+ const cells=isWork?arr.map(j=>[choose(j),e(j.id),b(j.name,'Edit',j.id,false,'link'),e(j.desc),b(fmt(j.users)||'지정','Edit',j.id,false,'link'),j.order,j.active?'사용':'미사용']):arr.map(j=>[e(j.id),e(j.name),e(fmt(j.users)),b('관리','Menu',j.id),j.menus.length,...Object.keys(kinds).map(k=>b('관리 ('+rows(j.id).filter(r=>S.scopes[r.scope]?.kind===k).length+')','Right',j.id+'|'+k,!j.active||!dept().active||!j.users.length||!j.menus.length))]);
+ const h=isWork?[all(),sort('업무코드','id'),sort('업무명','name'),'업무설명','사용자명',sort('정렬순서','order'),'사용여부']:['업무코드','업무명','사용자명','업무 메뉴 관리','메뉴 등록 건수','학년반 자료권한','교과목 자료권한','동아리활동 자료권한'];
+ return `<div class="ds-work"><section>${left}</section><section>${tools('업무',arr.length,actions)}${editor()}${table(h,cells,!u.ran?empty:'해당 업무가 없습니다.',()=>'', 'ds-grid')}${!isWork&&u.ran?note('업무 메뉴를 먼저 등록한 뒤 사용자별 자료권한을 설정하세요. 왼쪽에서 부서를 바꿀 수 있습니다.')+rightsList():''}</section></div>`}
+ S.page('duty',()=>`<div class="ds-main ${u.compact?'ds-small':''}" style="--ds-factor:${1+u.size*.1}">${top()+(u.step&&!u.hide?query():'')}${!u.step?begin():u.step===1?deptGrid():workGrid()}${S.rows().some(x=>!x.year)?`<details open><summary>기존 실습 사례 · 업무분장 승인 요청</summary>${S.legacy()}</details>`:''}</div>`);
+ S.headTools=()=>iconBtn('입력 글자 작게','dsSize','A','-1')+iconBtn('입력 글자 크게','dsSize','A','1');S.fold=()=>b(u.compact?'확대':'축소','Compact')+(u.step?b(u.hide?'조회표시':'조회숨김','Hide'):'');
+ function fresh(){ready();const dep=u.step===1,arr=dep?list():jobs();return {id:'',name:'',desc:'',active:true,order:Math.max(0,...arr.map(x=>x.order))+1,...(dep?{unit:'교육과정',head:'',jobs:[]}:{users:[],menus:[]})}}
+ function ensureIdle(){D(!edit,'입력 중인 행을 저장하거나 입력 취소하세요.')}
+ function nextId(arr,p){let i=1;while(arr.some(x=>x.id===p+String(i).padStart(2,'0')))i++;return p+String(i).padStart(2,'0')}
+ function saveRow(){ready(u.step);D(edit,'행추가 또는 수정할 이름을 선택하세요.');const dep=u.step===1,x={...edit,name:val('dsName').trim(),desc:val('dsDesc').trim(),order:+val('dsOrder'),active:val('dsActive')==='Y'};
+ D(x.name&&x.name.length<=50&&x.desc.length<=100,'이름을 입력하고 글자 수를 확인하세요.');D(Number.isInteger(x.order)&&x.order>0&&x.order<1000,'정렬순서는 1~999 사이 정수입니다.');if(dep){x.unit=val('dsUnit');x.head=val('dsHead');D(x.unit&&(!x.head||activePeople()[x.head]),'부서장과 단위업무를 확인하세요.')}else x.users=Object.keys(activePeople()).filter(id=>check('dsUser'+id));
+ S.write((db,rs)=>{db.years[u.year]??={depts:[]};const a=dep?list(db):jobs(db),prev=a.find(t=>t.id===x.id);D(!x.id||prev,'다시 조회하세요.');D(!a.some(t=>t!==prev&&t.name===x.name),'같은 이름이 이미 있습니다.');
+ if(prev){const tied=rs.filter(r=>r.year===u.year&&(dep?r.dept===x.id:r.dept===u.dept&&r.job===x.id));D(!tied.length||x.active&&(dep||tied.every(r=>x.users.includes(r.person))),'연결된 자료권한을 먼저 해제하세요.');a[a.indexOf(prev)]=x}else{x.id=nextId(dep?a:list(db).flatMap(d=>d.jobs),dep?'D':'W');a.push(x)}
+ const d=dep?x:dept(db);log(db,d,dep?null:x,prev?'변경':'등록',dep?'부서':'업무',x.head||'',x.name);if(!dep)for(const id of new Set([...(prev?.users||[]),...x.users]))if(Boolean(prev?.users.includes(id))!==x.users.includes(id))logAssigned(db,d,{...x,users:[id]},u.year,x.users.includes(id)?'등록':'삭제');edit=null;u.q='';if(dep)u.dept=x.id;
+ },typeLabel()+' 저장을 완료했습니다.')}
+ function remove(){ready(u.step);ensureIdle();const dep=u.step===1,ids=selected().map(x=>x.id);D(ids.length,'삭제할 행을 선택하세요.');confirm(typeLabel()+' 삭제',ids.length+'개를 삭제하시겠습니까? 연결된 업무나 자료권한이 있으면 삭제할 수 없습니다.',()=>S.write((db,rs)=>{const a=dep?list(db):jobs(db),targets=a.filter(x=>ids.includes(x.id));D(targets.length===ids.length,'다시 조회하세요.');for(const x of targets){D(!dep||!x.jobs.length,'부서의 업무를 먼저 이동하거나 삭제하세요.');D(!rs.some(r=>r.year===u.year&&(dep?r.dept===x.id:r.dept===u.dept&&r.job===x.id)),'연결된 자료권한을 먼저 해제하세요.');if(!dep)logAssigned(db,dept(db),x,u.year,'삭제');log(db,dep?x:dept(db),dep?null:x,'삭제',typeLabel(),x.head||'',x.name);a.splice(a.indexOf(x),1)}if(dep)u.dept=a[0]?.id||'';close()}))}
+ let transfer=[],importSource='sample',importYear='',importReady=false,filterType='';
+ function logAssigned(db,d,j,y,action){for(const p of j.users){S.log(db,{year:y,dept:d.name,job:j.name,op:action,kind:'부서원',person:p,item:j.name});for(const id of j.menus)S.log(db,{year:y,dept:d.name,job:j.name,op:action,kind:'메뉴',person:p,item:names[id]})}}
+ function copy(){ready(u.step);ensureIdle();const selRows=selected(),dep=u.step===1;transfer=selRows.map(r=>r.id);D(transfer.length,'복사할 행을 선택하세요.');pop(dep?'부서복사':'업무 복사·이동',note(selRows.map(x=>x.name).join(', '))+bar((dep?field('대상 학년도',input('dsTargetYear',u.year,'type="number" min="2000" max="2099"')):pick('작업','dsOp',{copy:'복사',move:'이동'},'copy')+pick('대상 부서','dsTarget',pair(list().map(d=>[d.id,d.name])),u.dept))+`<label>${ck('dsWithUsers',false,false,'사용자 포함')} 사용자 포함</label>`)+note('자료권한과 승인 이력은 복제되지 않습니다. 이동 시 소속만 변경합니다.')+b('적용','CopyOk','',false,'primary'))}
+ function copyOk(){const dep=u.step===1,y=dep?validYear(val('dsTargetYear')):u.year,dest=val('dsTarget'),move=!dep&&val('dsOp')==='move',users=check('dsWithUsers')||move;D(transfer.length&&$('#modal').open,'다시 선택하세요.');S.write((db,rs)=>{const a=dep?list(db):jobs(db),items=a.filter(x=>transfer.includes(x.id));D(items.length===transfer.length,'다시 조회하세요.');db.years[y]??={depts:[]};const destD=list(db,y).find(x=>x.id===dest),to=dep?list(db,y):destD?.jobs;D(to&&(!move||dest!==u.dept),'다른 대상 부서를 선택하세요.');
+ for(const src of items){const x=structuredClone(src);if(!move){x.id=nextId(dep?to:list(db,y).flatMap(d=>d.jobs),dep?'D':'W');if(dep){if(!users)x.head='';const used=list(db,y).flatMap(d=>d.jobs);for(const j of x.jobs){j.id=nextId(used,'W');used.push(j);if(!users)j.users=[]}}else if(!users)x.users=[];let i=1;while(to.some(t=>t.name===x.name))x.name=src.name+' (복사 '+(i++)+')'}else{D(!to.some(t=>t.name===x.name),'대상 부서에 같은 업무명이 있습니다.');for(const r of rows(x.id,rs)){D(r.status==='draft','승인 요청을 먼저 취소하세요.');r.dept=dest}a.splice(a.indexOf(src),1)}x.order=to.length+1;to.push(x);for(const j of dep?x.jobs:[x])logAssigned(db,dep?x:destD,j,y,move?'이동':'등록');S.log(db,{year:y,dept:dep?x.name:destD.name,job:dep?'':x.name,op:move?'이동':'복사',kind:dep?'부서':'업무',item:src.name})}close();transfer=[];load(y);if(!dep)u.dept=dest},'복사·이동을 완료했습니다.')}
+ function importer(){const prev=importSource==='last',ys=Object.keys(S.read().years).filter(y=>+y<+u.year).sort().reverse(),src=prev?list(S.read(),importYear):S.seed();pop('업무분장 가져오기',bar(['학교업무분장예시','지난학년도 학교업무분장'].map((n,i)=>`<label><input type="radio" name="dsImport" value="${i?'last':'sample'}" ${Boolean(i)===prev?'checked':''}>${n}</label>`).join('')+(prev?pick('학년도','dsOldYear',{'':'전체',...pair(ys.map(y=>[y,y]))},importYear):'')+b('조회','ImportQuery','',false,'primary'))+note((prev?'지난학년도 학교업무분장':'학교업무분장예시')+' 적용학년도 : '+u.year)+ (prev?table(['선택','학년도'],importReady?ys.filter(y=>!importYear||y===importYear).map(y=>[`<input type="radio" name="dsPrev" id="dsPrev${y}" aria-label="${y}학년도" ${y===importYear?'checked':''}>`,y]):[],empty):table(['세부업무','메뉴그룹','메뉴명'],importReady?src.flatMap(d=>d.jobs.flatMap(j=>j.menus.map(id=>[e(j.name),e(extraScreens.get(id)?.group||viewArea(id)),e(names[id])]))):[],empty))+note('선택한 학년도의 부서와 업무 구성을 가져옵니다. 기존 구성은 확인 후 교체하며 승인 자료는 가져오지 않습니다.')+b('저장','ImportSave','',!importReady,'primary'))}
+ function applyImport(){D(importReady,'먼저 조회하세요.');const y=Object.keys(S.read().years).find(y=>+y<+u.year&&check('dsPrev'+y)&&(!importYear||y===importYear));D(importSource==='sample'||y,'가져올 학년도를 선택하세요.');const src=importSource==='sample'?S.seed():structuredClone(list(S.read(),y));D(src.length,'가져올 부서가 없습니다.');confirm('업무분장 가져오기',u.year+'학년도 부서 구성을 '+src.length+'개 부서로 교체할까요?',()=>S.write((db,rs)=>{D(!rs.some(x=>x.year===u.year),'기존 자료권한이 있는 학년도는 교체할 수 없습니다.');db.years[u.year]={depts:src};for(const d of src){log(db,d,null,'등록','부서',d.head,'가져오기');for(const j of d.jobs)logAssigned(db,d,j,u.year,'등록')}close();u.step=1;u.ran=true;u.dept=src[0].id;u.q=u.filter=''},'부서와 업무를 가져왔습니다.'))}
+ function principals(){ready(1);ensureIdle();confirm('교장·교감업무생성',u.year+'학년도 교장·교감 부서와 두 업무를 생성할까요?',()=>S.write(db=>{db.years[u.year]??={depts:[]};const ds=list(db);D(!ds.some(d=>d.name==='교장·교감'||d.principal),'이미 생성한 교장·교감 업무가 있습니다.');const d={id:nextId(ds,'D'),principal:true,name:'교장·교감',desc:'교무 총괄',head:'',order:ds.length+1,active:true,unit:'학교관리',jobs:[]};ds.push(d);for(const n of ['교장','교감'])d.jobs.push({id:nextId(ds.flatMap(v=>v.jobs),'W'),name:n,desc:'교무 업무 확인',users:[],menus:['curPlan','attendance','close'],active:true,order:d.jobs.length+1});log(db,d,null,'등록','부서','','교장·교감업무생성');u.q='';close()}))}
+ function removeUser(){ready(2);ensureIdle();pop('사용자권한삭제',pick('사용자명','dsDropPerson',{'':'선택',...S.people()},'')+note('대상 학년도 전체 부서에서 선택한 사용자의 업무 배정과 임시저장 권한을 삭제합니다.')+b('삭제','Drop'))}
+ function drop(){const p=val('dsDropPerson');D(S.people()[p],'사용자를 선택하세요.');confirm('사용자권한삭제',S.people()[p]+'의 부서원 편성과 자료권한을 삭제할까요?',()=>S.write((db,rs)=>{const target=r=>r.year===u.year&&r.person===p;D(!rs.some(x=>target(x)&&x.status!=='draft'),'승인된 권한 또는 승인 요청을 먼저 취소하세요.');let n=0;for(const d of list(db))for(const j of d.jobs)if(j.users.includes(p)){n++;j.users=j.users.filter(x=>x!==p);log(db,d,j,'삭제','부서원',p)}D(n,'편성된 업무가 없습니다.');for(let i=rs.length-1;i>=0;i--)if(target(rs[i]))rs.splice(i,1);close()}))}
+ function download(kind){ready();const ds=list(),all=ds.flatMap(d=>d.jobs.map(j=>[d,j]));if(kind==='menu')return S.excel(u.year+'_메뉴목록',['부서명','업무명','영역','메뉴그룹','메뉴ID','메뉴명'],all.flatMap(([d,j])=>j.menus.map(k=>[d.name,j.name,viewArea(k),extraScreens.get(k)?.group||paths[k],k,names[k]])));if(kind==='job')return S.excel(u.year+'_업무목록',['부서코드','부서명','업무코드','업무명','업무설명','사용자명','정렬순서','사용여부'],all.map(([d,j])=>[d.id,d.name,j.id,j.name,j.desc,fmt(j.users),j.order,j.active?'사용':'미사용']));return S.excel(u.year+'_메뉴자료권한',['부서','업무','사용자명','메뉴명','자료권한','상태'],all.flatMap(([d,j])=>j.users.flatMap(p=>j.menus.flatMap(k=>{const r=S.rows().filter(x=>x.year===u.year&&x.job===j.id&&x.dept===d.id&&x.person===p&&x.screen===k);return (r.length?r:[null]).map(x=>[d.name,j.name,fmt([p]),names[k],x?S.scopes[x.scope].name:'',x?states[x.status]:'메뉴 등록'])}))))}
+ let menu=null;
+ const jobGuard=(id)=>{ready(3);const j=byId(id);D(j,'업무를 선택하세요.');return j};
+ function drawMenu(){const j=jobGuard(menu.id),catalog=S.catalog(),areas=[...new Set(catalog.map(m=>m.area))],match=m=>(!menu.area||m.area===menu.area)&&[m.area,m.group,m.name,m.id].join(' ').toLowerCase().includes(menu.q.toLowerCase());menu.visible=catalog.filter(m=>match(m)&&!menu.items.includes(m.id));
+ const side=(arr,left)=>table(['선택','세부업무','메뉴그룹','메뉴명'],arr.map(m=>[ck('dsM'+m.id,false,false,m.name+' 선택'),e(m.area),e(m.group),e(m.name)]));
+ pop('업무 메뉴 관리 · '+j.name,bar(pick('업무영역','dsArea',{'':'전체',...pair(areas.map(n=>[n,n]))},menu.area)+field('메뉴찾기',input('dsMenuQ',menu.q,'maxlength="60"'))+b('검색','MenuFind')+pick('담임업무기준','dsStd',{home:'학급담임',course:'교과담임',club:'동아리담임'},'home')+b('기준 가져오기','MenuStd'))+`<div class="ds-pair">${mk('편성 대상 업무',side(menu.visible,true),b('추가','MenuMove','add'))}${mk('현재 편성 업무 · '+menu.items.length,side(catalog.filter(m=>menu.items.includes(m.id))),b('반환','MenuMove','remove'))}</div>`+note('등록한 메뉴는 해당 업무의 부서원에게 표시됩니다. 자료권한은 별도로 승인받습니다.')+bar(b('초기화','Menu',j.id)+b('저장','MenuSave','',false,'primary')))}
+ function saveMenus(){const j=jobGuard(menu.id);D(!rows(j.id).some(x=>!menu.items.includes(x.screen)),'연결된 자료권한을 먼저 삭제하세요.');S.write(db=>{const t=byId(j.id,db);for(const k of new Set([...t.menus,...menu.items]))if(t.menus.includes(k)!==menu.items.includes(k))for(const p of t.users.length?t.users:[''])log(db,dept(db),t,menu.items.includes(k)?'등록':'삭제','메뉴',p,names[k]);t.menus=[...menu.items];close();menu=null},'업무 메뉴를 저장했습니다.')}
+ function rightsList(id,k){const items=rows(id).filter(r=>!k||S.scopes[r.scope]?.kind===k);return mk('자료권한 · '+items.length+'건',table(['사용자명','메뉴명','자료 범위','상태','처리'],items.map(r=>[e(fmt([r.person])),e(names[r.screen]),e(S.scopes[r.scope]?.name),pill(states[r.status],r.status==='approved'?'ok':'warn'),r.status==='draft'?b('승인요청','Submit',r.id,false,'primary')+b('삭제','Revoke',r.id):r.status==='pending'?b('요청 취소','Recall',r.id):b('승인 내역','Approval',r.id)]),'등록된 자료권한이 없습니다.'),!id?b('메뉴별 권한 확인','Preview'):'')}
+ function drawRight(){const {id,k}=access,j=jobGuard(id);D(dept().active&&j.active&&j.users.length&&j.menus.length,'사용 중인 부서와 업무의 사용자, 메뉴를 먼저 등록하세요.');pop(kinds[k]+' 자료권한 · '+j.name,bar(pick('사용자명','dsPerson',pair(j.users.map(p=>[p,S.people()[p]])),access.p)+pick('업무 메뉴','dsScreen',pair(j.menus.map(m=>[m,names[m]])),access.m))+bar(Object.entries(S.scopes).filter(([,s])=>s.kind===k).map(([v,s])=>`<label>${ck('dsScope'+v,false,false,s.name)} ${e(s.name)}</label>`).join('')+b('저장','RightSave','',false,'primary'))+note('필요한 범위를 체크해 저장한 뒤 승인요청을 누르세요. 교무자료권한승인관리에서 승인하거나 취소할 수 있습니다.')+rightsList(id,k))}
+ function saveRight(){const {id,k}=access,j=jobGuard(id),p=val('dsPerson'),m=val('dsScreen'),sc=Object.keys(S.scopes).filter(v=>S.scopes[v].kind===k&&check('dsScope'+v));D(sc.length,'등록할 자료 범위를 선택하세요.');D(j.active&&dept().active&&j.users.includes(p)&&activePeople()[p]&&j.menus.includes(m),'사용자와 메뉴를 확인하세요.');S.write((db,rs)=>{for(const scope of sc){D(!rs.some(r=>r.year===u.year&&r.person===p&&r.screen===m&&r.scope===scope),'같은 사용자·메뉴·자료 범위의 권한이 있습니다.');const row={id:'ds-'+db.next++,year:u.year,dept:u.dept,job:id,person:p,screen:m,scope,role:({class:'home',subject:'course',club:'club'})[k],menu:'ds:'+m,status:'draft',note:u.year+' '+dept().name+' / '+j.name};rs.push(row);log(db,dept(db),byId(id,db),'등록',kinds[k],p,names[m]+' · '+S.scopes[scope].name)}},'자료권한을 임시저장했습니다.');Object.assign(access,{p,m});drawRight()}
+ function change(id,from,to){ready(3);const dialog=$('#modal').open;S.write((db,rs)=>{const r=rows(null,rs).find(x=>x.id===id);D(r&&r.status===from,'권한 상태를 다시 확인하세요.');const j=byId(r.job,db);D(j,'업무를 다시 조회하세요.');if(to==='pending')D(activePeople()[r.person]&&j.users.includes(r.person)&&j.menus.includes(r.screen),'배정이 유효하지 않습니다.');if(to)r.status=to;else rs.splice(rs.indexOf(r),1);log(db,dept(db),j,to==='pending'?'승인요청':to?'회수':'삭제',kinds[S.scopes[r.scope].kind],r.person,names[r.screen]+' · '+S.scopes[r.scope].name)},to==='pending'?'교무자료권한승인관리와 상신함으로 보냈습니다.':to?'승인 요청을 취소했습니다.':'임시저장 권한을 삭제했습니다.');if(dialog&&access)drawRight()}
+ function preview(p='teacherA'){const db=S.read(),y=db.display;const data=list(db,y).filter(d=>d.active).flatMap(d=>d.jobs.filter(j=>j.active&&j.users.includes(p)).flatMap(j=>j.menus.map(m=>[e(d.name),e(j.name),e(viewArea(m)),btn(names[m],'catalogOpen','link',false,m),e(S.rows().filter(r=>r.year===y&&r.job===j.id&&r.person===p&&r.screen===m&&r.status==='approved').map(r=>S.scopes[r.scope].name).join(', ')||'메뉴만')])));pop('메뉴표시학년도 '+y+' · 사용자별 메뉴',bar(pick('사용자명','dsWho',S.people(),p)+b('조회','PreviewFind')+b('이 사용자로 메뉴 보기','ActAs','',false,'primary'))+table(['부서','업무','영역','메뉴명','승인된 자료권한'],data)+note('메뉴명을 누르면 해당 실습 화면을 엽니다. 미리보기는 연습용이며 실습판 전체 메뉴를 제한하지 않습니다.'))}
+ const guideSteps=['부서 관리에서 학년도를 조회합니다.','행추가로 부서와 부서장을 저장합니다.','부서원 편성에서 왼쪽 부서를 선택하고 업무와 담당자를 저장합니다.','업무 메뉴 관리에서 필요한 교육과정 메뉴를 추가하고 저장합니다.','학년반·교과목·동아리활동 자료권한을 저장하고 승인요청을 누릅니다.','교무자료권한승인관리에서 해당 건을 조회하고 모의 승인합니다.'];let guideTimer;
+ function guide(i=0){clearTimeout(guideTimer);pop('동영상 가이드 · 실습 시연',note('원본 영상이 아닌 가상 화면 설명입니다. '+(i+1)+' / 6')+`<div class="ds-demo">${top()}<h3>${guideSteps[i]}</h3></div>`+bar(b('이전','Guide',i-1,!i)+b('일시정지','Pause')+b('다음','Guide',i+1,i===5)+b('다시 보기','Guide','0')));if(i<5)guideTimer=setTimeout(()=>{if($('#modal').open&&$('.ds-demo'))guide(i+1)},3600)}
+ Object.assign(actions,{
+ dsStep:i=>{ensureIdle();D(steps[i],'업무 단계를 확인하세요.');if($('#modal')?.open)close();if(u.step!==+i){if(u.step&&!u.hide&&val('dsYear'))u.year=validYear(val('dsYear'));u.step=+i;u.ran=false;u.q=u.filter='';u.hide=false;access=null;}render()},dsQuery:()=>{ensureIdle();load(val('dsYear'));render()},dsDept:id=>{ensureIdle();D(list().some(d=>d.id===id),'부서를 확인하세요.');u.dept=id;u.q='';access=null;render()},
+ dsHide:()=>{if(!u.hide&&u.step&&val('dsYear')!==u.year){ensureIdle();u.year=validYear(val('dsYear'));u.ran=false;u.dept=''}u.hide=!u.hide;render()},dsCompact:()=>{u.compact=!u.compact;render()},dsHelp:()=>{if(hideInstruction.has(view)){hideInstruction.delete(view);u.help=true}else u.help=!u.help;render()},dsSize:i=>{u.size=Math.max(-2,Math.min(3,u.size+Number(i)));render()},
+ dsSort:k=>{ensureIdle();u.rev=u.sort===k?-u.rev:1;u.sort=k;render()},dsSearch:()=>{ready();ensureIdle();u.q=val('dsSearch').trim();render()},dsFilter:k=>{ensureIdle();filterType=k;pop('필터/찾기 등',bar(field('검색어',input('dsFilterQ',k==='dept'?u.filter:u.q,'maxlength="60"'))+b('찾기','FilterApply')+b('초기화','FilterClear')))},dsFilterApply:()=>{u[filterType==='dept'?'filter':'q']=val('dsFilterQ').trim();close();render()},dsFilterClear:()=>{u.q=u.filter='';close();render()},
+ dsNew:()=>{ready(u.step);ensureIdle();edit=fresh();render();controlById('dsName')?.focus?.()},dsEdit:id=>{ready(u.step);ensureIdle();const t=(u.step===1?list():jobs()).find(x=>x.id===id);D(t,'다시 조회하세요.');edit=structuredClone(t);render()},dsCancel:()=>{edit=null;render()},dsSave:saveRow,dsDelete:remove,dsConfirm:()=>{D(confirmTask&&$('#modal').open,'다시 확인하세요.');confirmTask();confirmTask=null},
+ dsPrincipals:principals,dsDisplay:()=>{ready(1);ensureIdle();D(list().length,'부서가 등록된 학년도를 조회하세요.');confirm('메뉴표시학년도변경',S.read().display+' → '+u.year+'학년도의 메뉴를 표시할까요?',()=>S.write(db=>{db.display=u.year;close()},'메뉴표시학년도를 변경했습니다.'))},dsCopy:copy,dsCopyOk:copyOk,dsRemoveUser:removeUser,dsDrop:drop,dsExcel:download,
+ dsImport:()=>{importSource='sample';importYear='';importReady=false;importer()},dsImportQuery:()=>{importYear=val('dsOldYear');importReady=true;importer()},dsImportSave:applyImport,dsTutorial:()=>pop('업무분장 튜토리얼','<ol>'+guideSteps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+b('부서 관리부터 시작','Step',1)),dsGuide:i=>guide(+i||0),dsPause:()=>clearTimeout(guideTimer),
+ dsMenu:id=>{const j=jobGuard(id);menu={id,area:'',q:'',items:[...j.menus]};drawMenu()},dsMenuFind:()=>{menu.area=val('dsArea');menu.q=val('dsMenuQ').trim();drawMenu()},dsMenuStd:()=>{menu.items=[...new Set([...menu.items,...S.read().standards[val('dsStd')]])];drawMenu()},dsMenuMove:k=>{const add=k==='add',ids=(add?menu.visible.map(m=>m.id):menu.items).filter(v=>check('dsM'+v));D(ids.length,'메뉴를 선택하세요.');menu.items=add?[...new Set([...menu.items,...ids])]:menu.items.filter(v=>!ids.includes(v));drawMenu()},dsMenuSave:saveMenus,
+ dsRight:v=>{const [id,k]=v.split('|');D(kinds[k],'자료권한 구분을 확인하세요.');access={id,k};drawRight()},dsRightSave:saveRight,dsSubmit:id=>change(id,'draft','pending'),dsRecall:id=>change(id,'pending','draft'),dsRevoke:id=>change(id,'draft',null),dsApproval:id=>{const r=rows().find(x=>x.id===id);close();if(r)actions.openLinkedDuty(r.person,id);else if(T().adminSim?.approval?.query?.linkedId)save(t=>{t.adminSim.approval.query=null},'조회 조건을 초기화했습니다.');go('dataApproval')},dsPreview:()=>preview(),dsPreviewFind:()=>preview(val('dsWho'))
+ });
+ document.addEventListener('change',ev=>{const n=ev.target;if(view!=='duty')return;if(n.name==='dsImport'){importSource=n.value;importReady=false;importYear='';importer()}if(n.id==='dsAll')for(const item of visible(u.step===1?list():jobs())){const c=controlById('dsSel'+item.id);if(c)c.checked=n.checked}});
+ document.addEventListener('input',ev=>{const c=ev.target;if(view!=='duty'||!edit)return;const keys={dsName:'name',dsDesc:'desc',dsOrder:'order',dsHead:'head',dsUnit:'unit'};if(keys[c.id])edit[keys[c.id]]=c.value;if(c.id==='dsActive')edit.active=c.value==='Y';if(c.id?.startsWith('dsUser'))edit.users=Object.keys(activePeople()).filter(p=>check('dsUser'+p))});
+ document.addEventListener('keydown',ev=>{if(view!=='duty'||ev.isComposing||ev.key!=='Enter')return;const a={dsYear:'dsQuery',dsSearch:'dsSearch',dsMenuQ:'dsMenuFind',dsFilterQ:'dsFilterApply'}[ev.target.id];if(a){ev.preventDefault();try{actions[a]()}catch(err){toast(err.message,true)}}});
+ S.resetWork=()=>{edit=access=menu=null;Object.assign(u,{step:1,ran:false,q:'',filter:'',hide:false,year:'2026',dept:''})};
+})();
+
+;(function(){
+  'use strict';
+  const school='가상고등학교', perm=()=>Object.keys(S.permanent);
+  const bar=s=>`<div class="ds-bar">${s}</div>`, pair=(l,r)=>`<div class="ds-pair"><div>${l}</div><div>${r}</div></div>`;
+  const note=s=>`<p class="ds-note">${s}</p>`, query=(label,id,value)=>field(label,input(id,value,'maxlength="40" autocomplete="off"'));
+  const text=id=>val(id).trim().slice(0,40), matches=(s,q)=>s.toLowerCase().includes(q.toLowerCase());
+  function picked(ids,prefix){
+    const result=ids.filter(id=>check(prefix+id));
+    D(result.length,'처리할 행을 선택하세요.');return result;
+  }
+  const one=(ids,prefix)=>{const xs=picked(ids,prefix);D(xs.length===1,'한 명만 선택하세요.');return xs[0]};
+  const rowCheck=(prefix,id,name)=>ck(prefix+id,false,false,name+' 선택');
+  const changed=()=>{render();toast('변경 사항을 반영하려면 저장하세요.')};
+
+  // Manager edits stay local until Save; searches never become part of the school data.
+  let mName='',mSchool='',managerEdit=null,mRan=false;
+  const managers=()=>managerEdit??S.read().managers;
+  const candidates=()=>perm().filter(id=>matches(S.permanent[id],mName)&&matches(school,mSchool)&&!managers().includes(id));
+  function managerTable(ids,prefix){
+    return table(['선택','사용자ID','성명','구분','직위','소속조직명'],ids.map(id=>[
+      rowCheck(prefix,id,S.permanent[id]),e(id),e(S.permanent[id]),'교원','교사',school
+    ]));
+  }
+  S.page('dsManager',()=>mk('조회 조건',bar(query('사용자성명','dstMName',mName)+field('학교명',sel('dstMSchool',o(school,school,school)))+btn('조회','dstMSearch','primary')))+
+    mk('사용자목록',managerTable(mRan?candidates():[],'dstMA'),btn('지정','dstMAssign','',!mRan))+
+    mk('관리담당자목록',managerTable(mRan?managers():[],'dstMR')+(managerEdit?note('저장 전 변경 사항이 있습니다.') : ''),btn('해제','dstMRemove','',!mRan)+btn('저장','dstMSave','primary',!mRan)));
+  Object.assign(actions,{
+    dstMSearch(){mRan=true;mName=text('dstMName');mSchool=text('dstMSchool');render()},
+    dstMAssign(){managerEdit=[...managers(),...picked(candidates(),'dstMA')];changed()},
+    dstMRemove(){const ids=picked(managers(),'dstMR');managerEdit=managers().filter(id=>!ids.includes(id));changed()},
+    dstMSave(){
+      const ids=[...new Set(managers())];D(ids.every(id=>perm().includes(id)),'가상 교원만 지정하세요.');
+      S.write(db=>{for(const p of new Set([...db.managers,...ids]))if(db.managers.includes(p)!==ids.includes(p))S.log(db,{year:db.display,kind:'담당자',op:ids.includes(p)?'등록':'삭제',person:p,item:'학교업무분장관리담당자'});db.managers=ids;managerEdit=null},'관리담당자를 저장했습니다.');
+    }
+  });
+
+  const types={home:'학급담임',course:'교과담임',club:'동아리담임'};
+  let type='home',needle='',expanded=true,standardEdit=null,standardRan=false;
+  const assigned=()=>standardEdit??S.read().standards[type];
+  const available=()=>S.catalog().filter(m=>!assigned().includes(m.id)&&matches([m.area,m.group,m.name].join(' '),needle));
+  const current=()=>S.catalog().filter(m=>assigned().includes(m.id));
+  function tree(){
+    const areas=new Map();
+    for(const m of available()){
+      if(!areas.has(m.area))areas.set(m.area,new Map());
+      const groups=areas.get(m.area);
+      if(!groups.has(m.group))groups.set(m.group,[]);
+      groups.get(m.group).push(`<div><label>${rowCheck('dstSA',m.id,m.name)} ${e(m.name)}</label></div>`);
+    }
+    const branch=(label,content)=>`<details${expanded?' open':''}><summary>${e(label)}</summary><div style="padding-left:1em">${content}</div></details>`;
+    return [...areas].map(([area,groups])=>branch(area,[...groups].map(([name,list])=>branch(name,list.join(''))).join(''))).join('')||note('조회된 편성 대상 업무가 없습니다.');
+  }
+  S.page('dsStandard',()=>mk('조회 조건',bar(field('학년도',input('dstYear','2026','readonly'))+field('담임구분',sel('dstType',options(types,type)))+btn('조회','dstSQuery','primary'))+
+    note('담임구분을 바꾼 뒤 조회하면 해당 기준을 불러옵니다. 저장하지 않은 편성은 취소됩니다.'))+
+    pair(mk('편성 대상 업무',bar(query('메뉴명','dstNeedle',needle)+btn('메뉴찾기','dstSFind'))+bar(btn('전체펼치기','dstSOpen')+btn('전체접기','dstSClose'))+`<div class="ds-panel">${standardRan?tree():note('데이터를 조회해 주십시오.')}</div>`,btn('추가','dstSAdd')),
+      mk('현재 편성 업무 · '+types[type],table(['선택','영역','그룹','메뉴명'],(standardRan?current():[]).map(m=>[rowCheck('dstSR',m.id,m.name),e(m.area),e(m.group),e(m.name)]))+(standardEdit?note('저장 전 변경 사항이 있습니다.') : ''),btn('반환','dstSReturn')+btn('초기화','dstSReset')+btn('저장','dstSSave','primary'))));
+  Object.assign(actions,{
+    dstSQuery(){const key=val('dstType');D(Object.hasOwn(types,key),'담임구분을 선택하세요.');type=key;standardRan=true;standardEdit=null;needle='';expanded=true;render()},
+    dstSFind(){standardRan=true;needle=text('dstNeedle');expanded=true;render()},dstSOpen(){expanded=true;render()},dstSClose(){expanded=false;render()},
+    dstSAdd(){standardEdit=[...assigned(),...picked(available().map(m=>m.id),'dstSA')];changed()},
+    dstSReturn(){const ids=picked(current().map(m=>m.id),'dstSR');standardEdit=assigned().filter(id=>!ids.includes(id));changed()},
+    dstSReset(){standardRan=true;standardEdit=[];changed()},
+    dstSSave(){const ids=[...new Set(assigned())];D(ids.every(id=>S.catalog().some(m=>m.id===id)),'편성할 메뉴를 확인하세요.');
+      S.write(db=>{db.standards[type]=ids;standardEdit=null},'담임업무기준을 저장했습니다.')}
+  });
+
+  const pool=Object.fromEntries([...('ABCD')].map(letter=>['temp'+letter,'임시교원 '+letter]));
+  const number=id=>'SIM-T-'+id.slice(-1), unused=()=>Object.keys(pool).filter(id=>!Object.hasOwn(S.read().temps,id));
+  const columns=['권한조직','사용자고유번호','성명','사용자ID','소속','구분','등록일','유효기한'];
+  function expiry(from){
+    // Clamp month-end registrations to the last day of the sixth month.
+    const [y,m,d]=from.split('-').map(Number),last=new Date(Date.UTC(y,m+6,0));
+    last.setUTCDate(Math.min(d,last.getUTCDate()));return last.toISOString().slice(0,10);
+  }
+  const values=(id,t)=>[school,number(id),pool[id],id,school,'임시교원',t.from,t.to];
+  let tempQuery='',candidate='';
+  const registered=q=>Object.keys(S.read().temps).filter(id=>Object.hasOwn(pool,id)&&matches(pool[id],q));
+  const tempRows=()=>{const temps=S.read().temps;return registered(tempQuery).map(id=>values(id,temps[id]))};
+  function tempScreen(){
+    const from=X.today(),to=expiry(from),rows=tempRows();
+    return mk('조회 조건',bar(query('사용자명','dstTName',tempQuery)+btn('조회','dstTSearch','primary'))+
+      note('가상 인물만 등록할 수 있습니다. 임시교원 권한은 등록일부터 6개월간 유효합니다.'))+
+      mk('등록현황',table(['선택',...columns],rows.map(r=>[rowCheck('dstTDel',r[3],r[2]),...r.map(e)])),
+        btn('엑셀다운로드','dstTExcel')+btn('사용자가져오기','dstTImport')+btn('임시교원등록','dstTNew')+btn('삭제','dstTDelete'))+
+      (candidate?mk('임시교원등록',bar(field('성명 / 사용자ID',sel('dstTPerson',options(Object.fromEntries(unused().map(id=>[id,pool[id]+' / '+id])),candidate)))+field('권한조직',school)+field('등록일',from)+field('유효기한',to)),btn('저장','dstTSave','primary')):'');
+  }
+  S.page('dsTemp',tempScreen);
+  function duties(db,id){
+    const found=[];
+    for(const [year,yearData] of Object.entries(db.years))for(const dept of yearData.depts){
+      if(dept.head===id)found.push({year,dept});
+      for(const job of dept.jobs)if(job.users.includes(id))found.push({year,dept,job});
+    }
+    return found;
+  }
+  Object.assign(actions,{
+    dstTSearch(){tempQuery=text('dstTName');candidate='';render()},
+    dstTExcel(){S.excel('임시교원 등록현황',columns,tempRows())},
+    dstTImport(){modal('사용자가져오기',table(['사용자고유번호','성명','사용자ID','소속','선택'],unused().map(id=>[number(id),pool[id],id,school,btn('가져오기','dstTPick','',false,id)]),'등록 가능한 가상 사용자가 없습니다.'))},
+    dstTPick(id){D($('#modal').open&&unused().includes(id),'등록 가능한 사용자를 선택하세요.');candidate=id;$('#modal').close();render()},
+    dstTNew(){D(unused().length,'모든 가상 교원을 등록했습니다.');candidate=unused()[0];render()},
+    dstTSave(){
+      const id=val('dstTPerson'),from=X.today();D(candidate&&unused().includes(id),'등록 가능한 임시교원을 선택하세요.');
+      S.write(db=>{D(!Object.hasOwn(db.temps,id),'이미 등록한 사용자입니다.');
+        db.temps[id]={name:pool[id],from,to:expiry(from),org:school,uid:number(id)};
+        candidate='';tempQuery='';
+      },'임시교원을 등록했습니다.');
+    },
+    dstTDelete(){
+      const ids=picked(registered(tempQuery),'dstTDel');
+      S.write((db,rows)=>{
+        for(const id of ids)D(!duties(db,id).length&&!db.managers.includes(id)&&!rows.some(r=>r.person===id),'사용 중인 임시교원입니다. 업무분장과 권한을 먼저 인계하세요.');
+        for(const id of ids)delete db.temps[id];
+        candidate='';
+      },'임시교원 등록을 삭제했습니다.');
+    }
+  });
+
+  let sourceQuery='',targetName='',targetId='',transfer=null;
+  const recipients=()=>perm().filter(id=>matches(id,targetId)&&matches(S.permanent[id],targetName));
+  S.page('dsHandover',()=>{
+    const db=S.read();
+    return pair(mk('임시교원 조회',bar(query('사용자명','dstHSource',sourceQuery)+btn('조회','dstHLeft','primary'))+
+      table(['선택','성명','사용자ID','유효기한','담당 건수'],registered(sourceQuery).map(id=>[rowCheck('dstHFrom',id,pool[id]),pool[id],id,e(db.temps[id].to),duties(db,id).length]))),
+      mk('사용자 조회',bar(query('사용자명','dstHName',targetName)+query('사용자ID','dstHId',targetId)+btn('조회','dstHRight','primary'))+
+      table(['선택','성명','사용자ID','소속'],recipients().map(id=>[rowCheck('dstHTo',id,S.permanent[id]),e(S.permanent[id]),e(id),school]))))+
+      bar(btn('업무분장 인계','dstHReview','primary'))+note('양쪽에서 한 명씩 선택하세요. 모든 학년도의 부서장, 담당 업무, 임시저장 권한 요청을 함께 인계합니다. 승인대기·승인완료 건은 먼저 취소하세요.');
+  });
+  function plan(db,rows,from,to){
+    D(Object.hasOwn(pool,from)&&Object.hasOwn(db.temps,from)&&perm().includes(to),'인계 대상자를 다시 조회하세요.');
+    const tasks=duties(db,from),requests=rows.filter(r=>r.person===from);
+    D(tasks.length||requests.length,'인계할 업무분장이 없습니다.');
+    D(requests.every(r=>r.status==='draft'),'승인대기·승인완료 요청은 취소 후 인계하세요.');
+    const key=r=>JSON.stringify([r.year,r.dept,r.job,r.menu,r.scope,r.screen]);
+    const existing=new Set(rows.filter(r=>r.person===to).map(key));
+    for(const request of requests){D(!existing.has(key(request)),'인수자의 기존 권한 요청과 중복됩니다.');existing.add(key(request))}
+    const detail=tasks.map(({year,dept,job})=>[year,dept.name,job?job.name:'부서장']);
+    return {tasks,requests,detail,signature:JSON.stringify([from,to,detail,requests])};
+  }
+  Object.assign(actions,{
+    dstHLeft(){
+      const keep=recipients().filter(id=>check('dstHTo'+id));
+      sourceQuery=text('dstHSource');transfer=null;render();
+      for(const id of keep)$('#dstHTo'+id).checked=true;
+    },
+    dstHRight(){
+      const keep=registered(sourceQuery).filter(id=>check('dstHFrom'+id));
+      targetName=text('dstHName');targetId=text('dstHId');transfer=null;render();
+      for(const id of keep)$('#dstHFrom'+id).checked=true;
+    },
+    dstHReview(){
+      transfer=null;
+      const from=one(registered(sourceQuery),'dstHFrom'),to=one(recipients(),'dstHTo');
+      const {detail,requests,signature}=plan(S.read(),S.rows(),from,to);
+      transfer={from,to,signature};
+      modal('업무분장 인계 확인',note(`${pool[from]} → ${e(S.permanent[to])} · 업무 ${detail.length}건, 임시저장 권한 요청 ${requests.length}건을 인계하시겠습니까?`)+
+        (detail.length?table(['학년도','부서','담당'],detail.map(r=>r.map(e))):'')+btn('인계 확인','dstHConfirm','primary'));
+    },
+    dstHConfirm(){
+      D(transfer&&$('#modal').open&&view==='dsHandover','업무분장 인계 대상을 먼저 확인하세요.');
+      const {from,to,signature}=transfer;
+      S.write((db,rows)=>{
+        const next=plan(db,rows,from,to);D(next.signature===signature,'인계할 업무가 변경되었습니다. 다시 조회하세요.');
+        for(const {year,dept,job} of next.tasks){
+          if(job)job.users=[...new Set(job.users.map(id=>id===from?to:id))];else dept.head=to;
+          S.log(db,{op:'인계',kind:job?'부서원':'부서장',year,dept:dept.name,job:job?.name||'',person:to,item:pool[from]+' → '+S.permanent[to]});
+        }
+        for(const r of next.requests)r.person=to;
+      },'업무분장 인계를 완료했습니다.');
+      transfer=null;$('#modal').close();
+    }
+  });
+})();
+
+(()=>{
+ 'use strict';
+ const bar=h=>`<div class="ds-bar">${h}</div>`, note=h=>`<p class="ds-note">${e(h)}</p>`;
+ const pick=(label,id,items,v)=>field(label,sel(id,options(items,v)));
+ const matches=(s,q)=>String(s??'').toLowerCase().includes(q.toLowerCase());
+ const people=()=>Object.entries(S.people()).map(([id,name])=>({id,name}));
+ const yearList=()=>[...new Set([...Object.keys(S.read().years),...S.read().logs.map(l=>l.year),S.read().display].filter(Boolean))].sort().reverse();
+ const yearField=(id,y,all=false)=>pick('학년도',id,{...Object.fromEntries(yearList().map(x=>[x,x])),...(all?{'':'전체'}:{})},y);
+ const radio=(id,label,byId)=>['명','ID'].map((s,i)=>`<label><input type="radio" name="${id}Mode" id="${id}${i?'Id':'Name'}" value="${i?'id':'name'}"${!!i===byId?' checked':''}>${label}${s}</label>`).join('')+'';
+ const search=(id,label,q)=>radio(id,label,q.byId)+input(id,q.text,`aria-label="${label} 검색" placeholder="가상 ${label} 검색"`)+btn('찾기','dsrFind','',false,id);
+ const readSearch=id=>({byId:check(id+'Id'),text:val(id).trim()});
+ const include=(q,id,name)=>matches(q.byId?id:name,q.text);
+ let lookup=null;
+ const find=id=>{
+  D(['dsrUser','dsrMenu','dsrStatUser'].includes(id),'검색 조건을 확인하세요.');
+  const menu=id==='dsrMenu',q=readSearch(id),label=menu?'메뉴':'사용자';
+  const items=(menu?S.catalog():people()).filter(x=>include(q,x.id,x.name));lookup={id,items,q};
+  modal(label+' 찾기',table([label+'명',label+'ID',menu?'업무영역':'사용자구분','선택'],items.map((x,i)=>[e(x.name),e(x.id),e(menu?x.area:Object.hasOwn(S.permanent,x.id)?'재직교원':'임시사용자'),btn('선택','dsrPick','',false,String(i))])));
+ };
+ const choose=i=>{
+  const x=lookup?.items[i];D(lookup&&Number.isInteger(+i)&&x?.id,'검색 결과를 다시 선택하세요.');
+  $('#'+lookup.id).value=lookup.q.byId?x.id:x.name;lookup=null;$('#modal').close();
+ };
+ const empty=()=>({byId:false,text:''});
+ const sorts={menu:'메뉴명',user:'사용자명',id:'사용자ID',dept:'부서명'};
+ const types={'':'전체',staff:'재직교원',temp:'임시사용자'},employed={'':'전체',yes:'예',no:'아니오'};
+ const statuses={draft:'임시저장',pending:'승인대기',approved:'승인완료'};
+ let ownerQ,ownerShown=[];
+ function owners(q){
+  const db=S.read(),names=S.people(),catalog=new Map(S.catalog().map(m=>[m.id,m.name])),list=[];
+  const depts=db.years[q.year]?.depts||[];
+  function add(d,j,person,screen,row){
+   const user=names[person]||person,menu=catalog.get(screen)||screen,staff=Object.hasOwn(S.permanent,person);
+   if(!include(q.user,person,user)||!include(q.menu,screen,menu)||q.type&&q.type!==(staff?'staff':'temp')||q.staff&&q.staff!==(staff?'yes':'no'))return;
+   list.push({user,id:person,menu,screen,dept:d?.name||row?.dept||'',job:j?.name||row?.job||'',row});
+  }
+  if(q.jobs)for(const d of depts)if(d.active!==false)for(const j of d.jobs)if(j.active!==false)for(const id of j.users)for(const screen of j.menus)add(d,j,id,screen,null);
+  if(q.rights)for(const r of S.rows())if(r.year===q.year&&r.scope){
+   const d=depts.find(x=>x.id===r.dept);add(d,d?.jobs.find(j=>j.id===r.job),r.person,r.screen||r.menu,r);
+  }
+  return list.sort((a,b)=>String(a[q.sort]).localeCompare(String(b[q.sort]),'ko')||String(a.id).localeCompare(String(b.id)));
+ }
+ const flag=(id,on,label)=>`<label>${ck(id,on,false,label)} ${label}</label>`;
+ function drawOwner(){
+  const q=ownerQ??{year:S.read().display,user:empty(),menu:empty(),type:'',staff:'',rights:true,jobs:true,sort:'menu'};
+  ownerShown=ownerQ?owners(q):[];
+  const form=bar(yearField('dsrYear',q.year)+search('dsrUser','사용자',q.user)+search('dsrMenu','메뉴',q.menu))+bar(pick('사용자구분','dsrType',types,q.type)+pick('본교재직자여부','dsrStaff',employed,q.staff)+flag('dsrRights',q.rights,'메뉴별 자료권한 포함여부')+flag('dsrJobs',q.jobs,'메뉴별 업무분장 포함여부')+pick('정렬조건','dsrSort',sorts,q.sort)+btn('조회','dsrOwnerQuery','primary'));
+  const heads=['선택','메뉴명','메뉴ID','사용자명','사용자ID','부서명','업무명','구분','자료권한','상태'];
+  const lines=ownerShown.map(({row:r,...x},i)=>[r?.status==='draft'?ck('dsrRight'+i,false,false,x.user+' '+x.menu+' 승인요청'):'',...[x.menu,x.screen,x.user,x.id,x.dept,x.job,r?'자료권한':'업무분장',r?S.scopes[r.scope]?.name||r.scope:'',r?statuses[r.status]||r.status:''].map(e)]);
+  return mk('조회 조건',form)+mk('메뉴별 소유자 · '+lines.length+'건',note('가상 재직교원은 본교 재직, 임시사용자는 미재직으로 구분합니다. 임시저장 자료권한만 선택할 수 있습니다.')+table(heads,lines,ownerQ?'조회된 자료가 없습니다.':'조건을 선택하고 조회하세요.'),btn('승인요청','dsrSubmit','primary',!ownerShown.some(x=>x.row?.status==='draft')));
+ }
+ function queryOwner(){
+  const year=val('dsrYear'),rights=check('dsrRights'),jobs=check('dsrJobs');
+  D(yearList().includes(year),'학년도를 선택하세요.');D(rights||jobs,'자료권한 또는 업무분장을 선택하세요.');
+  ownerQ={year,rights,jobs,user:readSearch('dsrUser'),menu:readSearch('dsrMenu'),type:val('dsrType'),staff:val('dsrStaff'),sort:val('dsrSort')||'menu'};render();
+ }
+ function submit(){
+  const chosen=ownerShown.filter((x,i)=>x.row?.status==='draft'&&check('dsrRight'+i));
+  D(chosen.length,'임시저장 자료권한을 선택하세요.');
+  S.write((db,rows)=>{
+   for(const x of chosen){
+    const r=rows.find(v=>v.id===x.row.id);
+    D(r&&r.status==='draft'&&r.scope&&['year','person','dept','job','screen','scope','menu'].every(k=>x.row[k]===r[k]),'임시저장 자료권한을 다시 조회하세요.');
+    r.status='pending';
+    const scope=S.scopes[r.scope],kind=({home:'학년반',class:'학년반',course:'교과목',subject:'교과목',club:'동아리활동'})[scope?.kind]||'메뉴';
+    S.log(db,{year:r.year,dept:x.dept,job:x.job,person:r.person,op:'승인요청',kind,item:x.menu+' · '+(scope?.name||r.scope)});
+   }
+  },`가상 자료권한 ${chosen.length}건을 상신함에 등록했습니다.`);
+ }
+ const tabs=['부서원편성이력','메뉴및자료권한변경이력','업무별부서원편성이력'];
+ const rights=['메뉴','학년반','교과목','동아리활동'];
+ const detailCols=['변경일시','학년도','사용자명','사용자ID','부서명','업무명','변경대상','처리','상세내용'];
+ const detailRow=(l,names)=>[l.at,l.year,names[l.person]||l.person||'',l.person,l.dept,l.job,l.kind,l.op,l.item];
+ const cells=row=>row.map(e);
+ function group(list,key){
+  const buckets=new Map();for(const l of list){const k=JSON.stringify(key(l));if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(l)}return [...buckets.values()];
+ }
+ const count=(logs,k)=>logs.filter(l=>l.kind===k).length;
+ let statQ,tab=0;
+ function stats(){
+  const names=S.people(),q=statQ;
+  const logs=q?S.read().logs.filter(l=>l.year===q.year&&include(q.user,l.person,names[l.person]||l.person)).sort((a,b)=>b.at.localeCompare(a.at)):[];
+  if(tab===1){
+   const selected=logs.filter(l=>rights.includes(l.kind));
+   return {cols:detailCols,lines:selected.map(l=>detailRow(l,names)),groups:selected.map(l=>[l])};
+  }
+  const byJob=tab===2;
+  const cols=byJob?['부서명','업무명','사용자명','사용자ID','업무변경건수','등록','삭제']:['사용자명','부서명(업무명)',...rights.map(k=>k+'건수'),'업무변경건수','등록','삭제'];
+  const groups=group(logs.filter(l=>l.person&&(l.kind==='부서원'||!byJob&&rights.includes(l.kind))),l=>byJob?[l.dept,l.job]:[l.person,l.dept,l.job]);
+  const lines=groups.map(ls=>{
+   const l=ls[0],members=ls.filter(x=>x.kind==='부서원'),ids=[...new Set(ls.map(x=>x.person))];
+   const prefix=byJob?[l.dept,l.job,ids.map(id=>names[id]||id).join(', '),ids.join(', ')]:[names[l.person]||l.person,`${l.dept||''}(${l.job||''})`,...rights.map(k=>count(ls,k))];
+   return [...prefix,members.length,...['등록','삭제'].map(op=>members.filter(x=>x.op===op).length)];
+  });return {cols,lines,groups};
+ }
+ function drawStats(){
+  const q=statQ??{year:S.read().display,user:empty()},data=stats();
+  const form=bar(yearField('dsrStatYear',q.year)+search('dsrStatUser','사용자',q.user)+btn('조회','dsrStatQuery','primary'));
+  const tools=bar(tabs.map((t,i)=>btn(t,'dsrTab',i===tab?'primary':'',false,String(i))).join(''));
+  return mk('조회 조건',form)+mk('변경 통계 · '+data.lines.length+'건',tools+table([...data.cols,'상세조회'],data.lines.map((r,i)=>[...cells(r),btn('상세조회','dsrDetail','',false,String(i))]),statQ?'조회된 자료가 없습니다.':'학년도를 선택하고 조회하세요.'),btn('엑셀다운로드','dsrStatExcel','',!data.lines.length));
+ }
+ function queryStats(){
+  const year=val('dsrStatYear');D(yearList().includes(year),'학년도를 선택하세요.');statQ={year,user:readSearch('dsrStatUser')};render();
+ }
+ function detail(i){
+  const logs=stats().groups[i],names=S.people();D(Number.isInteger(+i)&&logs?.length,'상세조회할 이력을 선택하세요.');
+  modal(tabs[tab]+' 상세조회',table(detailCols,logs.map(l=>cells(detailRow(l,names)))));
+ }
+ const exportData=(title,data)=>{D(data.lines.length,'다운로드할 자료가 없습니다.');S.excel('가상 '+title,data.cols,data.lines)};
+ const purgeKinds=['담당자','부서','업무','메뉴','부서원','학년반','교과목','동아리활동'];
+ function cutoff(){
+  const [year,m,d]=X.today().split('-').map(Number),y=year-5;
+  const last=new Date(y,m,0).getDate();return [y,String(m).padStart(2,'0'),String(Math.min(last,d)).padStart(2,'0')].join('-');
+ }
+ function expired(l,before){
+  const day=String(l.at||'').slice(0,10),date=new Date(day+'T00:00:00Z');
+  return l.id!=null&&purgeKinds.includes(l.kind)&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&Number.isFinite(+date)&&date.toISOString().slice(0,10)===day&&day<before;
+ }
+ let purgeYear='',shownGroups=[],confirmation=null;
+ function purgeData(){
+  const before=cutoff(),groups=group(S.read().logs.filter(l=>expired(l,before)&&(!purgeYear||l.year===purgeYear)),l=>l.year);
+  return {cols:['학년도',...purgeKinds.map((k,i)=>i<5?k+' 변경이력':'자료권한 '+k),'합계'],lines:groups.map(ls=>[ls[0].year,...purgeKinds.map(k=>count(ls,k)),ls.length]),groups};
+ }
+ function drawPurge(){
+  const data=purgeData();shownGroups=data.groups;confirmation=null;
+  const form=bar(yearField('dsrPurgeYear',purgeYear,true)+btn('조회','dsrPurgeQuery','primary'));
+  const total=shownGroups.reduce((n,g)=>n+g.length,0);
+  return mk('조회 조건',form+note(`5년 전 오늘(${cutoff()})보다 앞선 가상 변경 이력만 조회합니다. 기준일 당일과 이후 이력, 업무분장 원본은 삭제하지 않습니다.`))+mk(`보존기간 종료 자료 · ${total}건`,table(['선택',...data.cols],data.lines.map((r,i)=>[ck('dsrOld'+i,false,false,r[0]+'학년도 보존기간 종료 이력'),...cells(r)]),'보존기간이 종료된 가상 이력이 없습니다.'),btn('엑셀다운로드','dsrPurgeExcel','',!total)+btn('보존기간종료자료삭제','dsrPurgeAsk','danger',!total));
+ }
+ function askPurge(){
+  const groups=shownGroups.filter((g,i)=>check('dsrOld'+i)),items=groups.flat();D(items.length,'삭제할 보존기간 종료 이력을 선택하세요.');
+  confirmation=new Map(items.map(l=>[l.id,JSON.stringify(l)]));
+  modal('보존기간 종료 자료 삭제 확인',note(`${groups.map(g=>g[0].year+'학년도').join(', ')} 가상 이력 ${items.length}건을 삭제할까요? 원본은 유지되며 삭제한 이력은 복원할 수 없습니다.`)+btn('삭제 확인','dsrPurgeConfirm','danger'));
+ }
+ function confirmPurge(){
+  const pending=confirmation;D(pending?.size&&$('#modal').open,'삭제할 가상 이력을 다시 확인하세요.');confirmation=null;
+  S.write(db=>{
+   const before=cutoff(),targets=db.logs.filter(l=>pending.has(l.id));
+   D(targets.length===pending.size&&targets.every(l=>expired(l,before)&&pending.get(l.id)===JSON.stringify(l)),'이력이 변경되었습니다. 다시 조회하세요.');
+   db.logs=db.logs.filter(l=>!pending.has(l.id));
+  },`보존기간이 종료된 가상 이력 ${pending.size}건만 삭제했습니다.`);$('#modal').close();
+ }
+ Object.assign(actions,{
+  dsrFind:find,dsrPick:choose,dsrOwnerQuery:queryOwner,dsrSubmit:submit,
+  dsrStatQuery:queryStats,dsrTab:i=>{D(['0','1','2'].includes(String(i)),'통계 탭을 선택하세요.');tab=+i;render()},dsrDetail:detail,dsrStatExcel:()=>exportData(tabs[tab],stats()),
+  dsrPurgeQuery:()=>{purgeYear=val('dsrPurgeYear');confirmation=null;render()},dsrPurgeAsk:askPurge,dsrPurgeConfirm:confirmPurge,dsrPurgeExcel:()=>exportData('학교업무분장변경이력삭제관리',purgeData())
+ });
+ S.page('dsOwner',drawOwner);S.page('dsStats',drawStats);S.page('dsPurge',drawPurge);
+})();
+
+;(()=>{
+ let actor='';
+ const valid=()=>{if(actor&&!S.people()[actor])actor='';return actor};
+ const assigned=p=>{const db=S.read(),year=db.display,who=db.temps[p];if(who&&(who.from>X.today()||who.to<X.today()))return [];return (db.years[year]?.depts||[]).filter(d=>d.active).sort((a,b)=>a.order-b.order).flatMap(d=>d.jobs.filter(j=>j.active&&j.users.includes(p)).sort((a,b)=>a.order-b.order).map(j=>({d,j,year}))) };
+ S.actorOptions=()=>`<optgroup label="${e(S.read().display)}학년도 가상 사용자">${Object.entries(S.people()).map(([id,n])=>o('ds:'+id,n,valid()?'ds:'+actor:'')).join('')}</optgroup>`;
+ S.switchActor=p=>{D(!p||Object.hasOwn(S.people(),p),'가상 사용자를 선택하세요.');actor=p;roleMenu='';clearRole();render()};
+ S.acting=()=>!!valid();
+ S.staffMenu=()=>`<span class="ds-person">${e(S.read().display)} · ${e(S.people()[actor])}</span>`+btn('전체 역할로 복귀','dsEndRole')+btn('학교업무분장설정','dsReturnSetup')+assigned(actor).map(({d,j})=>btn(d.name+' · '+j.name,'dsOpenTask','',false,j.id)).join('')+(assigned(actor).length?'':'<span class="ds-person">배정된 업무가 없습니다.</span>');
+ S.scopeBar=()=>{if(!valid())return '';const groups=assigned(actor).filter(({j})=>j.menus.includes(view)),scopes=groups.flatMap(({year,d,j})=>S.rows().filter(r=>r.person===actor&&r.year===year&&r.dept===d.id&&r.job===j.id&&r.screen===view&&r.status==='approved').map(r=>S.scopes[r.scope].name));return `<p class="ds-profile">${e(S.people()[actor])} · 메뉴 미리보기 · ${groups.length?'승인된 자료권한: '+e(scopes.join(', ')||'없음'):'배정 메뉴 외 연습 화면'} · 가상 자료의 열람을 제한하지 않습니다.</p>`};
+ Object.assign(actions,{dsEndRole:()=>S.switchActor(''),dsReturnSetup:()=>{S.switchActor('');go('duty')},dsActAs:()=>{const p=val('dsWho');$('#modal').close();S.switchActor(p)},dsOpenTask:id=>{const a=assigned(actor).find(({j})=>j.id===id);D(a,'업무분장을 확인하세요.');modal(a.d.name+' · '+a.j.name,table(['업무영역','메뉴명','승인된 자료권한'],a.j.menus.map(k=>[e(viewArea(k)),btn(names[k],'catalogOpen','link',false,k),e(S.rows().filter(r=>r.year===a.year&&r.person===actor&&r.job===id&&r.screen===k&&r.status==='approved').map(r=>S.scopes[r.scope].name).join(', ')||'메뉴만')])))} });
+})();
+
+Object.assign(dsBridge.menus,Object.fromEntries(S.catalog().map(m=>['ds:'+m.id,m.area+' › '+m.name])));
+navTrees['학교업무분장']=[['학교업무분장관리',...Object.entries(S.titles).map(([key,title])=>[title,key])]];
 /* Workflow experiments. Only local fictional records, no external data. */
 (()=>{
 const gradeExample=({
