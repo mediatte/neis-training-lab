@@ -1802,6 +1802,7 @@ const blankOption=(selected='',label='선택하세요')=>o('',label,selected);
 const choice=(values,selected='')=>blankOption(selected)+options(values,selected);
 let assessmentId='mid';
 const term='2', grade=1;
+let linkedApprovals=()=>[],describeDuty=()=>null;
 let state=engine.seed(),view='home',subject='',basisId='',room=0,studentId='',transferTab='mid',guid='target',tabs=[],toastTimer;
 const blankTerm=()=>({bases:[],assess:{},entries:{},estimate:{},estimateClose:{},attendance:{},liberal:{},guidance:{},notes:{},transfer:{},delegate:{},school:{}});
 const T=()=>state.terms[term]||blankTerm(), B=()=>T().bases.find(b=>b.id===basisId), subs=()=>engine.subjects(grade), sub=()=>subs().find(s=>s.id===subject)||subs()[0], roster=()=>practiceRoster(), gk=()=>`g${grade}`, sk=(id=sub().id)=>`${gk()}-${id}`, rk=(r=room)=>`${sk()}-r${r}`;
@@ -1841,8 +1842,13 @@ const modal=(title,html,print=false)=>{const d=$('#modal'), f=d.querySelector('.
 function popupConfirm(title,message,act,value){const d=$('#modal');modal(title,`<p class="statusline">${e(message)}</p>`);d.querySelector('.modal-footer').insertAdjacentHTML('afterbegin',btn('삭제 확인',act,'danger',false,value));}
 
 
+function pruneInbox(t){
+  const read=t.inboxSim?.read;if(!read||!Object.keys(read).length)return;
+  const current=new Set(linkedApprovals(t).map(x=>x.id));
+  for(const key of Object.keys(read))if(key!=='guide'&&!current.has(key))delete read[key];
+}
 function sync(){if(subject&&!subs().some(s=>s.id===subject))subject='';if(!B())basisId=semesterBasis()?.id||T().bases[0]?.id||'';}
-function save(fn,msg='현재 실습에 저장했습니다.') { const draft=structuredClone(state); const t=draft.terms[term]??=blankTerm(); const b=t.bases.find(b=>b.id===basisId); const q=b?((b.subjects??={})[sk()]??={}):null; const f=b?((b.final??={})[gk()]??={}):null; fn(t,b,q,f); state=draft; sync(); render(); toast(msg); }
+function save(fn,msg='현재 실습에 저장했습니다.') { const draft=structuredClone(state); const t=draft.terms[term]??=blankTerm(); const b=t.bases.find(b=>b.id===basisId); const q=b?((b.subjects??={})[sk()]??={}):null; const f=b?((b.final??={})[gk()]??={}):null; fn(t,b,q,f); pruneInbox(t); state=draft; sync(); render(); toast(msg); }
 function go(id){if(!names[id])return;if(!viewVisible(id))id='home';const before=view;view=id;clearRole();history.replaceState(null,'',pagesHome()+(id==='home'?'':'#'+id));if(id!=='home'){const key=tabId(id);if(before!==id){foldQuery=false;studentsRoom=0;}workArea=viewArea(id);tabViews[key]=id;if(!tabs.includes(key))tabs.push(key);}render();if(before!==id){$('#app .neis-scroll')?.scrollTo?.(0,0);$('#app .neis-tree .tree-leaf.current')?.scrollIntoView?.({block:'nearest'});}}
 
 
@@ -2116,15 +2122,25 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
 
 
 (() => {
-  const inboxKinds=['상신함','미결/협조함','공람함','예결함','기결함','반려함','메시지함'];
+  const inboxKinds=['상신함','마감함','미결/협조함','공람함','예결함','기결함','반려함','메시지함'];
   const boxes=()=>T().inboxSim??{};
   const noticeRows=[['2026-12-01','2026학년도 고등학교 학기말 교무업무 실습 안내','정기시험·수행평가 입력과 마감, 성적산출, 세특 및 학생부 반영을 가상 자료로 연습합니다.'],['2026-12-01','가상 자료만 이용','실습 중에는 실제 학교 및 학생 정보를 입력하지 마세요. 페이지를 새로 열면 기록이 초기화됩니다.']];
   let noticeQuery='', inboxKind='상신함';
-  function documents(){const rows=[];for(const b of T().bases){const f=fin(b);if(f.requested||f.approval||f.published){rows.push({id:'basis-'+b.id,basis:b.id,title:b.name+(sem(b)?' 학기말 성적일람표':' 정기시험 서비스 반영'),kind:f.approval||f.published?'기결함':'상신함',detail:f.approval?'성적산출마감관리에서 모의 결재를 완료했습니다.':f.published?'학생/학부모서비스에 모의 반영했습니다.':'학기말 성적일람표가 승인요청되었습니다. 관련 업무에서 모의 결재 또는 상신취소를 실습하세요.',view:'close'});}}if(ad().lock||ad().approval){rows.push({id:'attendance',title:'과목별 출결 전체마감',kind:ad().approval?'기결함':'상신함',detail:'과목별 출결과 마감 상태를 확인합니다.',view:'attendance'});}return rows;}
+  // Inbox and admin are projections of the same stored work, never independent copies.
+  const documents = () => linkedApprovals(T());
   function openedNotice(i){const notice=noticeRows[Number(i)];if(!notice)return;modal('학교일지/전달사항',`<p class="statusline"><strong>${e(notice[1])}</strong> · ${e(notice[0])}</p><p class="statusline">${e(notice[2])}</p>`);}
   const showNotice=(query)=>{const normalized=query.trim().toLowerCase();return table(['순번','제목','날짜'],noticeRows.map((n,i)=>[n,i]).filter(([n])=>n[1].toLowerCase().includes(normalized)).map(([n,i])=>[i+1,btn(n[1],'homeNoticeOpen','link',false,i),n[0]]),'조건에 맞는 전달사항이 없습니다.');};
-  function showInbox(value=inboxKind){inboxKind=inboxKinds.includes(value)?value:inboxKinds[0];const entry=documents().filter(o=>o.kind===inboxKind);const templateRows=inboxKind==='메시지함'?[['연수 안내','읽기 전',{id:'guide'}]]:entry.map(o=>[o.title,o.kind,o]);modal('기본메뉴 및 승인사항',`<div class="filter">${inboxKinds.map(x=>btn(x,'homeInbox',x===inboxKind?'primary':'',false,x)).join('')}${btn('승인사항 새로고침','homeInbox','',false,inboxKind)}</div>${table(['제목','상태','작업'],templateRows.map(([name,status,o])=>[e(name),e(boxes().read?.[o.id]?'확인함':status),btn('상세 보기','homeInboxDetail','',false,o.id)]),'해당 보관함에 문서가 없습니다.') }<p class="statusline">학기말 성적을 승인요청하거나 출결을 마감하면 모의 문서가 표시됩니다. 실제 결재 문서나 메시지는 전송하지 않습니다.</p><div class="filter">${btn('교무자료권한승인관리','menuExact','',false,'dataApproval')}${btn('학교업무분장설정','menuExact','',false,'duty')}</div>`);}
-  Object.assign(actions,{homeInbox:showInbox,homeInboxBasis:id=>{D(T().bases.some(b=>b.id===id),'관련 산출기준을 다시 확인하세요.');basisId=id;$('#modal')?.close();go('close');},homeInboxDetail:id=>{const doc=documents().find(o=>o.id===id);if(!doc&&id!=='guide')return;modal(doc?.title??'연수 안내',`<p class="statusline">${e(doc?.detail??'현재 탭에서 가상 데이터를 사용해 실습합니다.')}</p><div class="filter">${btn('확인 처리','homeInboxRead','primary',false,id)}${doc?btn('관련 업무 열기',doc.basis?'homeInboxBasis':'menuExact','',false,doc.basis??doc.view):''}</div>`);},homeInboxRead:id=>{if(id!=='guide'&&!documents().some(o=>o.id===id))return;save(t=>{const b=t.inboxSim??={};(b.read??={})[id]=true;},'모의 문서를 확인했습니다.');showInbox();},homeNoticeOpen:openedNotice,homeNoticeQuery:()=>{noticeQuery=val('homeNoticeQuery');const node=$('#home-notice-grid');if(node)node.innerHTML=showNotice(noticeQuery);},homeCalendarDay:value=>{modal('월간일정',`<p class="statusline">${e(value)} · 가상학교 일정</p>${table(['구분','내용'],[[dayCategory(value),dayText(value)]])}`);}});
+  function showInbox(value=inboxKind){inboxKind=inboxKinds.includes(value)?value:inboxKinds[0];const entry=documents().filter(o=>o.kind===inboxKind);const templateRows=inboxKind==='메시지함'?[['연수 안내','읽기 전',{id:'guide'}]]:entry.map(o=>[o.title,o.kind,o]);modal('기본메뉴 및 승인사항',`<div class="filter">${inboxKinds.map(x=>btn(x,'homeInbox',x===inboxKind?'primary':'',false,x)).join('')}${btn('승인사항 새로고침','homeInbox','',false,inboxKind)}</div>${table(['제목','상태','작업'],templateRows.map(([name,status,o])=>[e(name),e([o.status||status,boxes().read?.[o.id]?'확인함':''].filter(Boolean).join(' · ')),btn('상세 보기','homeInboxDetail','',false,o.id)]),'해당 보관함에 문서가 없습니다.') }<p class="statusline">마감만 한 건은 마감함, 승인 요청은 상신함, 승인이나 반영이 끝난 건은 기결함에서 확인하세요. 모의 결재이며 외부로 전송하지 않습니다.</p><div class="filter">${btn('교무자료권한승인관리','menuExact','',false,'dataApproval')}${btn('학교업무분장설정','menuExact','',false,'duty')}</div>`);}
+  Object.assign(actions,{homeInbox:showInbox,openLinkedApproval:id=>{
+    const doc=documents().find(x=>x.id===id);
+    D(doc&&Object.hasOwn(screens,doc.view),'승인사항을 다시 조회하세요.');
+    if(doc.basis)basisId=doc.basis;
+    if(doc.course&&subs().some(s=>s.id===doc.course))subject=doc.course;
+    if(doc.exam)actions.selectLinkedExam(doc.exam);
+    if(doc.person)actions.openLinkedDuty(doc.person,doc.rowId);
+    if(!viewVisible(doc.view))trainingMode=false;
+    $('#modal').close();go(doc.view);
+  },homeInboxBasis:id=>{D(T().bases.some(b=>b.id===id),'관련 산출기준을 다시 확인하세요.');basisId=id;$('#modal')?.close();go('close');},homeInboxDetail:id=>{const doc=documents().find(o=>o.id===id);if(!doc&&id!=='guide')return;modal(doc?.title??'연수 안내',`<p class="statusline">${e(doc?.detail??'현재 탭에서 가상 데이터를 사용해 실습합니다.')}</p><div class="filter">${btn('확인 처리','homeInboxRead','primary',false,id)}${doc&&Object.hasOwn(screens,doc.view)?btn('관련 업무 열기','openLinkedApproval','',false,id):''}</div>`);},homeInboxRead:id=>{if(id!=='guide'&&!documents().some(o=>o.id===id))return;save(t=>{const b=t.inboxSim??={};(b.read??={})[id]=true;},'모의 문서를 확인했습니다.');showInbox();},homeNoticeOpen:openedNotice,homeNoticeQuery:()=>{noticeQuery=val('homeNoticeQuery');const node=$('#home-notice-grid');if(node)node.innerHTML=showNotice(noticeQuery);},homeCalendarDay:value=>{modal('월간일정',`<p class="statusline">${e(value)} · 가상학교 일정</p>${table(['구분','내용'],[[dayCategory(value),dayText(value)]])}`);}});
   function dayCategory(v){const n=new Date(v+'T12:00:00');return n.getDay()===6?'학사일정':'연수';}
   function dayText(v){const n=new Date(v+'T12:00:00');return n.getDay()===6?'토요휴업일':v==='2026-12-02'?'나이스 교무업무 연수':'등록된 일정이 없습니다.';}
   window.labHomeNotice=()=>`<div class="filter">${field('제목',input('homeNoticeQuery',noticeQuery,'placeholder="전달사항 제목 검색"'))}${btn('조회','homeNoticeQuery','primary')}</div><div id="home-notice-grid">${showNotice(noticeQuery)}</div>`;
@@ -2241,12 +2257,14 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
     }, message);
   }
 
+  const listDutySource=(db=read())=>[...samples,...dutyState(db).rows];
+  describeDuty=(id,db)=>{const row=listDutySource(db).find(x=>x.id===id);return row?{person:row.person,menu:menus[row.menu],scope:scopes[row.scope].name}:null;};
   function listApproval(db = read()) {
     const { query, overrides } = approvalState(db);
     if (!query) return [];
     return [...samples.map(row => ({ ...row, status: overrides[row.id] ?? row.status, source: '연습 예시' })),
       ...dutyState(db).rows.filter(row => row.status !== 'draft').map(row => ({ ...row, source: '업무분장 요청' }))]
-      .filter(row => (!query.kind || scopes[row.scope].kind === query.kind) &&
+      .filter(row => (!query.linkedId || query.linkedId === row.id) && (!query.kind || scopes[row.scope].kind === query.kind) &&
         (!query.status || row.status === query.status) && (!query.person || row.person === query.person));
   }
 
@@ -2261,7 +2279,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
       ck(`adminSimApproval-${row.id}`, false, false, `${people[row.person]} ${scopes[row.scope].name} 선택`),
       e(people[row.person]), e(roles[row.role]), e(kinds[scopes[row.scope].kind]), e(scopes[row.scope].name), e(menus[row.menu]), e(row.source), statusPill(row.status)
     ]);
-    return banner + mk('자료권한 조회 조건', filters + line('권한 종류, 승인 상태, 가상 교원을 선택하거나 전체로 조회할 수 있습니다.')) +
+    return banner + mk('자료권한 조회 조건', filters + line(query?.linkedId?'승인사항에서 연 요청 1건입니다. 같은 조건의 전체 자료를 보려면 조회를 누르세요.':'권한 종류, 승인 상태, 가상 교원을 선택하거나 전체로 조회할 수 있습니다.')) +
       mk(`교무자료권한 목록${query ? ` (${matches.length}건)` : ''}`,
         table(['선택', '가상 교원', '역할', '권한 종류', '자료 범위', '메뉴 권한', '출처', '상태'], rows,
           query ? '선택한 조회 조건과 일치하는 건이 없습니다.' : '조건을 선택한 뒤 [조회]를 누르세요.') +
@@ -2522,6 +2540,11 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
     adminSimDutyUnsubmit: () => moveDutyStatus('pending', 'draft', '모의 승인 요청을 취소했습니다. 다시 수정할 수 있습니다.'),
     adminSimDutyApprove: () => moveDutyStatus('pending', 'approved', '가상 업무분장을 모의 승인했습니다.'),
     adminSimDutyUnapprove: () => moveDutyStatus('approved', 'pending', '모의 승인을 취소했습니다.'),
+    openLinkedDuty: (person,id) => {
+      const row=listDutySource().find(x=>x.person===person&&x.id===id);
+      D(row,'권한 자료가 바뀌었습니다. 다시 조회하세요.');
+      update(db=>{(db.approval??=approvalState(db)).query={kind:scopes[row.scope].kind,status:'',person,linkedId:id};},'연결된 교원의 권한을 조회했습니다.');
+    },
     adminSimApprovalQuery: () => {
       const query = readApprovalQuery();
       return update(db => { (db.approval ??= approvalState(db)).query = query; }, '가상 자료권한을 조회했습니다.');
@@ -4341,6 +4364,11 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
     assessmentV2Approve: () => businessAction('approve'),
     assessmentV2Recall: () => businessAction('recall'),
     assessmentV2Revoke: () => businessAction('revoke'),
+    selectLinkedExam: id => {
+      const mode=modeOf(id), s=scopeFor(mode,subject,id);
+      assessmentId=id; if(mode===regular)rounds.set(s.key,id);
+      allCourses.delete(mode); clearLoaded();
+    },
     assessmentV2AllCourses: () => { const { mode } = current('close'); if (allCourses.has(mode)) allCourses.delete(mode); else allCourses.add(mode); render(); },
     assessmentV2SelectCourse: course => { const s = current('close'); scopeFor(s.mode, course, s.id); clearLoaded(); subject = course; rounds.set(sk(course), s.id); render(); },
     assessmentV2Go: target => {
@@ -9865,7 +9893,7 @@ document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis
     const draft = structuredClone(data());
     edit(draft);
     const t = state.terms[term] ??= blankTerm();
-    t.agencyTransferV4 = draft;
+    t.agencyTransferV4 = draft; pruneInbox(t);
     render();
     toast(message);
   }
@@ -10640,8 +10668,10 @@ const labMenuReference = {
     const add = (key, kind, title, scope, status, detail, date = '', target = '', facts = [], grid = null) => {
       data[key].push({ key, kind, title, scope, status, detail, date: rowDate(date), target, facts, grid });
     };
-    const approval = (kind, title, scope, status, date, target) => {
-      if (status) add('approvals', kind, title, scope, status, '', date, target);
+    const approval = (kind, title, scope, status, date, target, link={}) => {
+      if (!status) return;
+      add('approvals', kind, title, scope, status, link.detail||'', date, target);
+      data.approvals.at(-1).link=link;
     };
     for (const b of list(t.bases)) {
       const group = basisKinds[b.kind] ?? '산출기준';
@@ -10653,7 +10683,7 @@ const labMenuReference = {
         add('grades', '과목 성적산출', b.name, course(c), status, `산출 ${itemCount(q.result?.rows)}명 · 인정점 ${itemCount(q.points)}건`, '', 'calc', [],
           q.result ? ['산출 내역', ['가상 학생', '원점수', '성취도', '석차', '석차등급'], list(q.result.rows).map(r => [learner(r.id), r.raw, r.achievement, r.rank, r.rankGrade])] : null);
       }
-      for (const f of values(b.final)) approval('성적산출', b.name, group, stateOf(f), f.approval || f.published, 'close');
+      for (const f of values(b.final)) approval('성적산출', b.name, group, stateOf(f), f.approval || f.published || f.requested, 'close',{basis:b.id});
     }
     for (const c of new Set([...Object.keys(t.entries ?? {}), ...Object.keys(t.assess ?? {}), ...Object.keys(t.assessmentV2 ?? {})])) {
       for (const a of new Set([...Object.keys(t.entries?.[c] ?? {}), ...Object.keys(t.assess?.[c] ?? {}), ...Object.keys(t.assessmentV2?.[c] ?? {})])) {
@@ -10663,7 +10693,7 @@ const labMenuReference = {
         const date = check === 3 ? setup?.approvalCompleted : check === 2 ? setup?.approvalRequested : '';
         add('grades', '고사·영역', assessment(a), course(c), status, info.join(' · '), date, 'assessment', [],
           ['저장 점수·결시', ['가상 학생', '점수', '결시명칭'], entries(inputs).map(([s, x]) => [learner(s), x?.score, x?.reason])]);
-        if (check >= 1) approval('고사·영역', assessment(a), course(c), status, date, 'assessment');
+        if (check >= 1) approval('고사·영역', assessment(a), course(c), status, date, a==='pr'?'performanceClose':'regularClose',{course:c.replace(/^g\d+-/,''),exam:a});
       }
     }
     for (const [c, rounds] of entries(t.answerSim)) for (const [a, x] of entries(rounds)) {
@@ -10718,7 +10748,7 @@ const labMenuReference = {
       for (const r of values(g.corrections)) {
         const title = correctionKinds[r.item] ?? '정정 항목', scope = `${learner(r.sid)} · ${course(r.cid)}`;
         add('records', '학생부 정정', title, scope, lifeStates[r.phase] ?? '저장', `연습-${r.id}${t.academicRecordOps?.corrVisible?.[r.id] ? ' · 모의 공개' : ''}`, r.updated, 'recordCorrection', [['정정 전', r.before], ['정정 후', r.after], ['사유', r.reason]]);
-        if (['submitted', 'approved', 'applied'].includes(r.phase)) approval('학생부 정정', title, scope, lifeStates[r.phase], r.updated, 'recordCorrection');
+        if (['submitted', 'approved', 'applied'].includes(r.phase)) approval('학생부 정정', title, scope, lifeStates[r.phase], r.updated, 'recordCorrection',{rowId:r.id});
       }
     }
     for (const [g, x] of entries(t.attendance)) {
@@ -10728,8 +10758,8 @@ const labMenuReference = {
         add('attendance', '학기 출결', course(crs ?? key), roomCode ? `${roomCode}반` : '', '강의실 마감', '', '', 'attendance');
       }
       for (const [r, on] of entries(x.libRooms)) if (on) add('attendance', '학기 출결', '진로와 직업', `${r}반`, '강의실 마감', '', '', 'attendance');
-      if (stateOf(x)) add('attendance', '학기 출결', '학년 전체 출결', `${g.slice(1)}학년`, stateOf(x), '', x.approval, 'attendance');
-      approval('출결', '학년 전체 출결', `${g.slice(1)}학년`, stateOf(x), x.approval, 'attendance');
+      if (stateOf(x)) add('attendance', '학기 출결', '학년 전체 출결', `${g.slice(1)}학년`, stateOf(x), '', x.approval||x.requested, 'attendance');
+      approval('출결', '학년 전체 출결', `${g.slice(1)}학년`, stateOf(x), x.approval||x.requested, 'attendance');
     }
     for (const [s, x] of entries(t.academicRecordOps?.follow)) add('attendance', '미인정결석 확인', learner(s), '', '저장', x, '', 'missingAttendance');
     for (const [key, [kind, target]] of entries({ placements: ['위탁·현장실습 출결', 'labPlacementAttendance'], joints: ['공동교육과정 출결', 'labJointAttendance'] })) {
@@ -10743,7 +10773,7 @@ const labMenuReference = {
     }
     for (const [g, x] of entries(t.guidance)) {
       for (const [k, v] of entries(x)) if (v && typeof v === 'object' && v.ids) add('grades', '최소성취수준 보장지도', course(k), '', v.lock ? '과목 마감' : v.credited ? '학점 모의 반영' : '대상 저장', `대상 ${itemCount(v.ids)}명 · 추가학습 ${v.hours ?? 0}시간`, v.credited, 'guidance');
-      approval('보장지도', '학년 전체 마감', `${g.slice(1)}학년`, stateOf(x), x.approval, 'guidance');
+      approval('보장지도', '학년 전체 마감', `${g.slice(1)}학년`, stateOf(x), x.approval||x.requested, 'guidance');
     }
     const curricular = {
       plans: '편제·학점', openings: '과목 개설', classTeachers: '교과 담당', homerooms: '학급 담임', events: '학사일정',
@@ -10766,7 +10796,7 @@ const labMenuReference = {
       const v = x.values ?? {}, title = v.activity ?? v.award ?? v.book ?? v.context ?? kind;
       const target = f === 'creative' ? ({ club: 'creativeClub', volunteer: 'creativeVolunteer', career: 'creativeCareer' }[v.kind] ?? defaultView) : defaultView;
       add('life', kind, title || kind, learner(x.sid), lifeStates[x.phase] ?? '저장', v.hours != null ? `${v.hours}시간` : (v.basis ?? v.author ?? ''), v.day, target);
-      if (['requested', 'approved', 'completed'].includes(x.phase)) approval(kind, title || kind, learner(x.sid), lifeStates[x.phase], x.updated, target);
+      if (['requested', 'approved', 'completed'].includes(x.phase)) approval(kind, title || kind, learner(x.sid), lifeStates[x.phase], x.updated, target,{rowId:x.id});
     }
     const ops = { transfers: ['전입 접수·배정', 'ao2TransferIntake'], interruptions: ['학업중단', 'ao2Interruption'], placements: ['위탁·현장실습', 'ao2Placement'], joints: ['공동교육과정', 'ao2JointCourse'] };
     for (const [k, [kind, target]] of entries(ops)) for (const x of list(t.academicOpsV2?.[k])) add('life', kind, learner(x.person), x.room ? `${x.room}반` : '', opsStates[x.state] ?? '저장', '', x.effective ?? x.start, target);
@@ -10793,7 +10823,7 @@ const labMenuReference = {
       const status = ({ registered:'등록 · 입력 대기', draft:'자료 작성', applied:'모의 반영', complete:'이수', incomplete:'미이수', pending:'검토 대기', reviewed:'확인 완료', approved:'모의 승인', denied:'모의 반려' })[x.state] ?? (key === 'codes' ? x.active ? '사용 중' : '사용 중지' : '등록');
       const detail = x.code ?? (x.hours != null ? `${x.hours}시간` : '');
       add('life', kind, title, '', status, detail, x.date, target);
-      if (key === 'career' || key === 'parent') approval(kind, title, '', status, '', target);
+      if (key === 'career' || key === 'parent') approval(kind, title, '', status, '', target,{rowId:rid});
     }
     for (const group of values(t.recordStepsV3)) for (const [target, x] of entries(group)) {
       const kind = names[target] ?? '별도 학생부 정정';
@@ -10842,16 +10872,17 @@ const labMenuReference = {
       add('external','공동교육과정','가상 타교수강생',scope,status,x.course,date,'eg5JointRegistration');
       if(x.status==='requested')approval('공동교육과정','가상 타교수강생',scope,status,date,'eg5JointRegistration');
     }
+    const dutyLink=rowId=>{const d=describeDuty(rowId,t.adminSim);return d?{rowId,person:d.person,detail:d.menu+' · '+d.scope}:{};};
     for (const x of list(t.adminSim?.duty?.rows)) {
       const role = ({ division: '업무분장', home: '학급담임', course: '교과담임', planning: '교무기획' })[x.role] ?? '가상 분장';
       const status = ({ draft:'임시저장', pending:'모의 승인대기', approved:'모의 승인' })[x.status] ?? '저장';
       add('duties', '업무분장', role, teacher(x.person), status, x.note, '', 'duty');
-      if (x.status !== 'draft') approval('교무자료권한', role, teacher(x.person), status, '', 'dataApproval');
+      if (x.status !== 'draft') approval('교무자료권한', role, teacher(x.person), status, '', 'dataApproval',dutyLink(x.id));
     }
     for (const [sample, k] of entries(t.adminSim?.approval?.overrides)) {
       const status = k === 'approved' ? '모의 승인' : '승인대기';
       add('duties', '권한 예시 변경', sample, '', status, '', '', 'dataApproval');
-      approval('교무자료권한', sample, '가상 권한 예시', status, '', 'dataApproval');
+      approval('교무자료권한', sample, '가상 권한 예시', status, '', 'dataApproval',dutyLink(sample));
     }
     // Extended practice buckets remain separate from active attendance and grades.
     const schoolReflectNames={history:'학년반이력',identity:'인적·학적사항',attendance:'출결상황',award:'수상경력',qualifications:'자격증',creative:'창의적체험활동',academic:'교과학습발달상황',reading:'독서활동상황',behavior:'행동특성 및 종합의견',note:'세부능력 및 특기사항'};
@@ -10892,7 +10923,7 @@ const labMenuReference = {
     for (const r of list(agencyTransfer?.agency?.requests)) {
       const phase = agencyStatus[r.status] ?? '저장';
       add('agency','모의 자료제공 요청',r.id,r.template ? `연습 유형 ${r.template}` : '',phase,'외부 전송 없음',r.updatedAt ?? r.at,'agencyDataStatus');
-      if (['approved','recorded'].includes(r.status)) approval('모의 자료제공 요청',r.id,'독립 가상 요청',phase,r.updatedAt ?? r.at,'agencyDataPreApproval');
+      if (Object.hasOwn(agencyStatus,r.status)) approval('모의 자료제공 요청',r.id,'독립 가상 요청',phase,r.updatedAt ?? r.at,'agencyDataPreApproval');
     }
     // Independent extensions may append explicit saved records; do not enumerate defaults.
     globalThis.neisManualAdminAddV5?.(t, add);
@@ -10998,12 +11029,32 @@ const labMenuReference = {
   const phasesOf = rows => [...new Set(rows.map(x => x.status).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko'));
   const normalize = s => asText(s).normalize('NFKC').replace(/\s/g, '').toLocaleLowerCase('ko');
   const matches = (rows, key, q) => rows.filter(x => (!key || x.status === key) && (!q || [domainName(x.key), x.kind, x.title, x.scope, x.status, x.detail, x.date].some(s => normalize(s).includes(q))));
-  const gotoSource = x => x.target && Object.hasOwn(screens, x.target) && viewVisible(x.target) ? btn('관련 업무 열기', 'menuExact', '', false, x.target) : '';
+  const gotoSource=x=>{
+    if(!x.target||!Object.hasOwn(screens,x.target))return '';
+    return x.key==='approvals'?btn('관련 업무 열기','openLinkedApproval','',false,toDocument(x).id)
+      :btn('관련 업무 열기','catalogOpen','',false,x.target);
+  };
   const statusPill = s => pill(s || '미기록', /모의 (승인|결재완료|반영)|검증 완료/.test(s) && !/대기|요청/.test(s) ? 'ok' : /대기|요청/.test(s) ? 'warn' : '');
   const scopeButton = (key, n) => btn(`${domainName(key)} ${n.toLocaleString('ko')}건`, 'labAdminDomain', key === domain ? 'primary' : '', false, key)
     .replace('type="button"', `type="button" aria-pressed="${key === domain}"`);
   const checkedView = () => D(view === id, '관리자 실습 화면에서 다시 실행하세요.');
 
+  // A close alone is not a submission. A recalled request is no longer in the sent box.
+  const boxFor=status=>{
+    if(['마감','교과 마감','업무 마감 · 결재대기','마감 · 결재대기'].includes(status))return '마감함';
+    if(['모의 반려','반려'].includes(status))return '반려함';
+    if(['모의 승인요청','모의 승인요청 중','모의 승인대기','승인대기','모의 확인요청','신청 대기','검토 중','검토 대기','확인 완료','모의 상신'].includes(status))return '상신함';
+    if(['모의 승인','모의 결재완료','모의 서비스 반영','모의 승인 기록','모의 전출처리 완료','모의 반영','모의 적용'].includes(status))return '기결함';
+    return '미결/협조함';
+  };
+  const toDocument=x=>{
+    const {link,kind,title,scope,status,date,target}=x;
+    const id=JSON.stringify([target,kind,link.basis||link.rowId||'',title,scope,status,date]);
+    return {...link,id,view:target,kind:boxFor(status),status,
+      title:[kind,title,scope,link.detail].filter(Boolean).join(' · '),
+      detail:[status,date,names[target],link.detail].filter(Boolean).join(' · ')};
+  };
+  linkedApprovals=t=>collect(t).approvals.map(toDocument);
   function adminScreen() {
     const data = collect(T()), all = domainRows(data, 'all'), rows = domainRows(data, domain), phases = phasesOf(rows);
     if (phase && !phases.includes(phase)) phase = '';
@@ -11011,10 +11062,10 @@ const labMenuReference = {
     const maxPage = Math.max(0, Math.ceil(found.length / pageSize) - 1);
     page = Math.max(0, Math.min(page, maxPage));
     visible = found.slice(page * pageSize, (page + 1) * pageSize);
-    const scope = '<p class="hint"><strong>공개 가상 실습 · 로그인이나 관리자 권한 확인 없음</strong><br>이 페이지의 자료는 지금 열린 탭에만 있습니다. 새로고침하거나 탭을 닫으면 입력이 초기화됩니다. 실제 학생·교원 정보를 입력하지 마세요.</p>';
+    const scope = '<p class="hint"><strong>공개 가상 실습 · 로그인이나 관리자 권한 확인 없음</strong> · v5 연동판 · <a href="./v4.html#labAdmin" target="_blank" rel="noopener">v4 원본 비교</a> (새 탭, 자료 별도)<br>이 페이지의 자료는 지금 열린 탭에만 있습니다. 새로고침하거나 탭을 닫으면 입력이 초기화됩니다. 실제 학생·교원 정보를 입력하지 마세요.</p>';
     const summary = mk('현재 탭의 실습 자료', line(`${grade}학년 ${term}학기 · 각 버튼의 숫자는 분야별 목록 행 수입니다. 모의 결재는 같은 자료에서 가져온 별도 집계이므로 전체 자료 수에 포함하지 않습니다.`)
       + `<div class="filter" role="group" aria-label="자료 분야">${scopeButton('all', all.length)}${Object.keys(domains).map(k => scopeButton(k, data[k].length)).join('')}</div>`
-      + line('아직 저장하지 않았거나 화면에만 표시된 기본 예시는 집계하지 않습니다. 교육과정의 저장본에 기본 항목이 포함된 경우 함께 표시합니다.'));
+      + btn('승인사항 열기','homeInbox','',false,'상신함') + line('아직 저장하지 않았거나 화면에만 표시된 기본 예시는 집계하지 않습니다. 교육과정의 저장본에 기본 항목이 포함된 경우 함께 표시합니다.'));
     const filters = `<div class="filter" role="group" aria-label="자료 검색 조건">${field('처리 상태', sel('lab-admin-phase', o('', '전체 상태', phase) + phases.map(s => o(s, s, phase)).join('')))}${field('검색어', input('lab-admin-query', query, 'type="search" maxlength="80" autocomplete="off" placeholder="자료명, 대상, 과목 등"'), 'grow')}${btn('조회', 'labAdminFilter', 'primary')}${btn('검색 조건 초기화', 'labAdminFilterReset')}</div>`;
     const shown = `<p class="statusline" role="status">${e(domainName(domain))}: 전체 ${rows.length.toLocaleString('ko')}건 · 조회 ${found.length.toLocaleString('ko')}건${found.length ? ` · ${page + 1}/${maxPage + 1}쪽` : ''}</p>`;
     const listing = table(['분야·구분', '자료명 · 대상', '상태', '요약', '일자', '보기'], visible.map((x, i) => [
