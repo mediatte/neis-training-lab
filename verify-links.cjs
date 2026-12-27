@@ -16,7 +16,7 @@ vm.runInContext(app+'\n;globalThis.testAPI={blankTerm,linkedApprovals,pruneInbox
 const {blankTerm,linkedApprovals:docs,pruneInbox,screens,names}=ctx.testAPI;
 const {collect,cleaners,domainRows}=ctx.testAdmin;
 const t=blankTerm(), saved=()=>domainRows(collect(t),'all');
-assert.equal(Object.keys(screens).filter(k=>k!=='home'&&Object.hasOwn(names,k)).length,189);
+assert.equal(Object.keys(screens).filter(k=>k!=='home'&&Object.hasOwn(names,k)).length,196);
 assert.equal(saved().length,0);
 function expectBoxes(...kinds){
   const found=docs(t);
@@ -46,4 +46,17 @@ duty.status='approved';expectBoxes('기결함','상신함');cleaners.duties(t);e
 t.agencyTransferV4={agency:{requests:['pending','review','approved','recorded','rejected'].map((status,i)=>({status,id:'sample-'+i}))}};
 expectBoxes('상신함','상신함','기결함','기결함','반려함');cleaners.agency(t);expectBoxes();
 assert.equal(saved().length,0);
-console.log('OK: v4 SHA, 189 screens, attendance, guidance, grading, permissions, agency, read state and clear');
+console.log('OK: v4 SHA, 196 screens, attendance, guidance, grading, permissions, agency, read state and clear');
+// Repeat submission -> completion -> cancellation -> resubmission using the live sent query.
+const ac=app.replace('function tableBody()', 'globalThis.apQA={result,ui,list,all};function tableBody()');
+el.classList={toggle:noop};const box=vm.createContext({setTimeout:noop,clearTimeout:noop,structuredClone,URL,URLSearchParams,TextEncoder,TextDecoder,document:{...el,querySelector:()=>el,body:el,head:el,createElement:()=>({...el})},location:{search:'?case=linked',hash:'',pathname:'/'},history:{replaceState:noop},addEventListener:noop});box.window=box;
+vm.runInContext(scripts[0],box);vm.runInContext(ac+`\n;render=()=>syncSent();globalThis.qa={T,actions,goTo:k=>{view=k;syncSent()},cancel:()=>save((t,b,q,r)=>{delete r.approval;})};`,box);
+const qa=box.qa, {result,ui,list}=box.apQA;
+qa.goTo('apSent');ui().ran=true;const sent=key=>{ui().q.status=key;return result()};
+assert.equal(sent('전체').length,6); assert.equal(sent('진행중').length,0);
+qa.actions.gradeRequestApproval();qa.actions.agv5AttRequest();assert.equal(sent('진행중').length,2);
+const when=sent('진행중').find(x=>x.view==='close').time;qa.actions.approval();assert.equal(sent('전체').length,8);
+assert.equal(sent('기결').filter(x=>x.view==='close').length,1);assert.equal(list('기결함').length,7);
+qa.cancel();assert.equal(sent('기결취소')[0].time,when);assert.equal(sent('전체').length,8);
+qa.actions.gradeRequestApproval();assert.equal(sent('전체').length,9);qa.actions.gradeRecallRequest();qa.actions.agv5AttRecall();assert.equal(sent('전체').length,7);assert.equal(sent('진행중').length,0);
+console.log('OK: sent history, cursor date, distinct resubmission, attendance, completion, cancellation, recall');
