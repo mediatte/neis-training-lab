@@ -11892,7 +11892,14 @@ const labMenuReference = {
       const f = estFin(); D(f.lock, '학기별마감을 먼저 완료하세요.');
       D(!gradeLocks(), '학기말 성적의 과목 또는 전체 마감을 먼저 취소하세요.');
       D(f.approval || !gradePending(semesterBasis()), '결재 중인 정기시험 추정분할점수를 먼저 처리하세요.');
-      return save(t => { t.estimateClose[gk()].approval = f.approval ? '' : stamp(); }, '학기말 추정분할점수 모의 결재 상태를 저장했습니다.');
+      return save(t => {
+        t.estimateClose[gk()].approval = f.approval ? '' : stamp();
+        // Only copies imported from this grade's withdrawn decision become invalid.
+        if(f.approval) for(const b of t.bases.filter(b=>sem(b))) for(const c of subs()) {
+          const key=sk(c.id),q=b.subjects?.[key];
+          if(q?.cutSource==='estimated' && t.estimate[key]?.basisId===b.id)wipe(q,'thresholds','cutMinimum','cutSource','result');
+        }
+      }, f.approval?'승인을 취소했습니다. 가져온 추정점수와 그 산출 결과는 초기화됩니다. 재승인 후 다시 가져오세요.':'학기말 추정분할점수 모의 결재 상태를 저장했습니다.');
     },
     estimatePrint: mode => {
       const b = view === 'estimatedClose' ? semesterBasis() : B();
