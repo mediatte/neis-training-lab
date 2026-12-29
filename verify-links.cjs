@@ -48,7 +48,10 @@ vm.runInContext(`{
  D(RD.all.some(x=>x.a.r==='부서장(test)'&&x.title==='성적파일올리기'&&x.id==='plc4')&&RD.all.some(x=>x.title==='성적파일올리기'&&x.id==='gradeUpload'),'동명 성적파일 메뉴 구분');
  D(RD.all.filter(x=>x.a.r==='업무분장설정업무').every(x=>S.titles[x.id]),'학교업무분장');
  D(RdForms.descriptors.size===701&&Object.keys(RAW_MENU.spec).length===929,'화면별 업무 정의');
- D([...RdForms.descriptors.values()].every(d=>{const u=RdForms.stateOf(d);const rows=RdForms.rowsOf(d,u);return rows.length===4&&rows.every(r=>{RdHr.validate(d,r.c);return !Object.values(r.c).some(v=>/NaN|Infinity|undefined/.test(String(v)))})}),'인사 가상 자료');
+ // 생성 전·오류 없음은 0건, 요약은 실제 대상 수, 나머지는 가상 자료 4명이다.
+ const hrProjected={"rd1_4_3_1":2,"rd1_4_3_5":1,"rd1_4_4_1":1,"rd1_4_4_2":1,"rd1_4_4_3":1,"rd1_4_4_4":1,"rd1_4_4_5":2,"rd2_1_4_3":1,"rd2_1_5_1":1,"rd2_1_5_2":1,"rd2_1_6_0":1,"rd3_4_5_8":1,"rd3_4_5_9":1,"rd3_4_6_2":1,"rd3_4_6_3":0,"rd3_4_6_4":2,"rd3_4_7_0":1,"rd3_4_7_1":1,"rd3_4_7_2":0,"rd3_10_1_0":1,"rd3_10_1_1":0,"rd3_11_1_0":1,"rd3_11_1_1":0};
+ D(Object.keys(hrProjected).every(id=>RdForms.descriptors.has(id)&&RdPro.plugins.get(id).name==='recordHr'),'원장 집계 대상');
+ D([...RdForms.descriptors.values()].every(d=>{const u=RdForms.stateOf(d);const rows=RdForms.rowsOf(d,u);return rows.length===(hrProjected[d.id]??4)&&rows.every(r=>{RdHr.validate(d,r.c);return !Object.values(r.c).some(v=>/NaN|Infinity|undefined/.test(String(v)))})}),'인사 가상 자료');
  const old=trainingMode;trainingMode=true;
  D(roles.filter(r=>trainingRoles.has(r)).length===4&&!viewVisible('rd1_1_1_5')&&viewVisible('duty'),'연수 메뉴');trainingMode=old;
 }`,ctx);
