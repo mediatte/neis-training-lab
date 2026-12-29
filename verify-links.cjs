@@ -16,7 +16,24 @@ vm.runInContext(app+'\n;globalThis.testAPI={blankTerm,linkedApprovals,pruneInbox
 const {blankTerm,linkedApprovals:docs,pruneInbox,screens,names}=ctx.testAPI;
 const {collect,cleaners,domainRows}=ctx.testAdmin;
 const t=blankTerm(), saved=()=>domainRows(collect(t),'all');
-assert.equal(Object.keys(screens).filter(k=>k!=='home'&&Object.hasOwn(names,k)).length,269);
+assert.equal(Object.keys(screens).filter(k=>k!=='home'&&Object.hasOwn(names,k)).length,1198);
+// Verify the menu by role and ordinal. Equal titles do not necessarily open the same screen.
+vm.runInContext(`{
+ const roles=['시스템관리','교원인사','지방공무원인사','교육공무직등인사','업무분장설정업무','학급담임','교과담임','교장·교감','부서장(test)','개발도구'];
+ const counts=[11,251,143,310,8,111,46,75,271,1];
+ D(JSON.stringify(roles)===JSON.stringify(topMenus.flat())&&JSON.stringify(RD.roles)===JSON.stringify(roles),'상단 역할 순서');
+ D(RD.all.length===1284&&RD.all.filter(x=>x.a.direct).length===57,'기본 메뉴 포함 업무 경로');
+ D(roles.every((r,i)=>RD.all.filter(x=>x.a.r===r).length===counts[i]),'역할별 업무 수');
+ D(RD.all.filter(x=>x.limited==='미열림').length===4&&RD.all.filter(x=>x.limited==='제한').length===8,'관찰 제한 안내');
+ D(RD.check()[2].length===0&&X.check().every(x=>!x[2].length),'연결 오류');
+ D(RD.all.every((x,i)=>i===x.no&&typeof screens[x.id]==='function'&&names[x.id]),'연결 경로 확인');
+ D(RD.all.some(x=>x.a.r==='부서장(test)'&&x.title==='성적파일올리기'&&x.id==='plc4')&&RD.all.some(x=>x.title==='성적파일올리기'&&x.id==='gradeUpload'),'동명 성적파일 메뉴 구분');
+ D(RD.all.filter(x=>x.a.r==='업무분장설정업무').every(x=>S.titles[x.id]),'학교업무분장');
+ D(RdForms.descriptors.size===701&&Object.keys(RAW_MENU.spec).length===929,'화면별 업무 정의');
+ D([...RdForms.descriptors.values()].every(d=>{const u=RdForms.stateOf(d);const rows=RdForms.rowsOf(d,u);return rows.length===4&&rows.every(r=>{RdHr.validate(d,r.c);return !Object.values(r.c).some(v=>/NaN|Infinity|undefined/.test(String(v)))})}),'인사 가상 자료');
+ const old=trainingMode;trainingMode=true;
+ D(roles.filter(r=>trainingRoles.has(r)).length===4&&!viewVisible('rd1_1_1_5')&&viewVisible('duty'),'연수 메뉴');trainingMode=old;
+}`,ctx);
 assert.equal(saved().length,0);
 function expectBoxes(...kinds){
   const found=docs(t);
@@ -46,7 +63,7 @@ duty.status='approved';expectBoxes('기결함','상신함');cleaners.duties(t);e
 t.agencyTransferV4={agency:{requests:['pending','review','approved','recorded','rejected'].map((status,i)=>({status,id:'sample-'+i}))}};
 expectBoxes('상신함','상신함','기결함','기결함','반려함');cleaners.agency(t);expectBoxes();
 assert.equal(saved().length,0);
-console.log('OK: v4 SHA, 269 screens, attendance, guidance, grading, permissions, agency, read state and clear');
+console.log('OK: v4 SHA, 1198 screens, attendance, guidance, grading, permissions, agency, read state and clear');
 // Repeat submission -> completion -> cancellation -> resubmission using the live sent query.
 const ac=app.replace('function tableBody()', 'globalThis.apQA={result,ui,list,all};function tableBody()');
 el.classList={toggle:noop};const box=vm.createContext({setTimeout:noop,clearTimeout:noop,structuredClone,URL,URLSearchParams,TextEncoder,TextDecoder,document:{...el,querySelector:()=>el,body:el,head:el,createElement:()=>({...el})},location:{search:'?case=linked',hash:'',pathname:'/'},history:{replaceState:noop},addEventListener:noop});box.window=box;
