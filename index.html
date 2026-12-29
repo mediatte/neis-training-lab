@@ -1712,6 +1712,8 @@ body:has(.neis-role-menu.expanded) #lab-context-tooltip{display:none!important}
 .neis-ui .rd-query-scope .field.required>span:first-child::before,.neis-ui .neis-data .field.rd-need>span:first-child::before{content:'*';color:#a42240;margin-right:2px}.neis-ui .rd-query-scope .field.required>span,.neis-ui .field.rd-need>span{color:#a42240}.neis-ui .sf-grid-v4:not(.sf-manager-grid) table{min-width:850px}.sf-grid-v4:not(.sf-manager-grid) .sf-name-col{width:16%}.sf-grid-v4:not(.sf-manager-grid) .sf-description-col{width:20%}.sf-grid-v4:not(.sf-manager-grid) .sf-card-col{width:14%}.sf-grid-v4:not(.sf-manager-grid) .sf-other-col{width:16%}.sf-grid-v4 .sf-track-col{width:13%}.sf-grid-v4 .sf-dept-col{width:15%}
 
 </style><style>
+#ex-panel .rt-h .rt-route{font-weight:700;font-size:12px;display:inline-block;padding:2px 8px;background:#e1effb;border-radius:4px;color:#16466c;letter-spacing:.2px;vertical-align:2px;margin-right:3px}
+#ex-panel .rt-log .rt-explain{border:1px solid #d2e6e3;margin:7px 0;background:#f6fbfa}#ex-panel .rt-log .rt-explain>summary{color:#00615e;background:#e7f4f2}#ex-panel .rt-log .rt-explain>div{padding:1px 9px 8px;color:#1b3e55}#ex-panel .rt-log .rt-explain dl{grid-template-columns:68px 1fr}#ex-panel .rt-log .rt-explain small.rt-src{font-size:11px}
 #ex-panel .rt-data{color:#19344c;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}#ex-panel .rt-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}#ex-panel .rt-h h3{font-size:18px}#ex-panel .rt-h span{color:#326483;font-size:13px}#ex-panel .rt-columns{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:20px}#ex-panel .rt-columns h4{margin:10px 0;color:#203956;font-size:15px}#ex-panel .rt-data small{font-size:12px;color:#536c82;font-weight:400}#ex-panel .rt-columns .rt-item{border:1px solid #dae3ed;background:#fff;border-radius:7px;margin:0 0 7px;overflow:hidden;padding:0}#ex-panel .rt-item summary{cursor:pointer;font-size:14px;font-weight:650;color:#193b5f;padding:10px 12px}#ex-panel .rt-item summary small{float:right;font-size:11px;max-width:48%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#ex-panel .rt-item[open] summary{background:#eff6fc}#ex-panel .rt-log[open] summary{background:#eff8f6}#ex-panel .rt-item summary:hover{background:#eaf3ff}#ex-panel .rt-item>div{padding:5px 13px 9px}#ex-panel .rt-item dl{display:grid;grid-template-columns:74px 1fr;gap:6px;margin:10px 0;font-size:13px}#ex-panel .rt-item dt{font-weight:600;color:#355979}#ex-panel .rt-item dd{margin:0}#ex-panel .rt-pill{display:inline-block;background:#e2f4ee;color:#165f52;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;margin-right:7px}#ex-panel .rt-pill.wait{background:#fff0da;color:#864807}#ex-panel .rt-src{display:block;border-top:1px dotted #ccd8e4;padding-top:6px;font-family:inherit}#ex-panel .rt-empty{padding:18px;background:#f2f6fa;color:#495e74} @media(max-width:790px){#ex-panel .rt-columns{grid-template-columns:minmax(0,1fr);gap:6px}#ex-panel .rt-columns>div:last-child{grid-row:1}}@media(max-width:860px){.neis-top-actions>.rt-link-trigger{display:none!important}}
 
 #ex-panel #rtRelQuery{width:100%;height:36px;padding:6px 12px;margin:0 0 10px;border:1px solid #bccfdf;border-radius:6px;color:#18405e;background:#fbfdff;font-size:13px}#ex-panel .rt-fields{font-size:12px;color:#476681;border:0;background:#f7fafc;padding:2px 5px;margin-bottom:7px}#ex-panel .rt-fields>summary{font-size:12px;padding:5px 8px;color:#486383}#ex-panel .rt-fields>p{padding:4px 8px}#ex-panel .rt-data [hidden]{display:none!important}#ex-panel .rt-data .rt-log>summary small{margin-left:7px}
@@ -4417,7 +4419,8 @@ const rtExamFlow = (() => {
     return [r + '반', `${count}/${people.length}`, phaseFor(s) > 0 ? pill('교과 마감', 'ok') : pill(count === people.length ? '입력 완료' : '미입력', 'warn')];
   });
   function marksView(mode, s = scopeFor(mode)) {
-    const b = termData(s), lock = editLock(s), upper = downstreamLock(s), phase = phaseFor(s), issue = phase <= 0 ? closeBlock(s) : '';
+    /* wave4-wexam */
+    const b = termData(s), lock = editLock(s) || (view === 'assessment' && mode === regular ? rtExamFlow.inputLock(s.course, s.id) : ''), upper = downstreamLock(s), phase = phaseFor(s), issue = phase <= 0 ? closeBlock(s) : '';
     const records = entries(s), off = !!lock;
     const gradeFields = table(['성명', '반', '점수', '결시명칭'], s.pupils.map((p, i) => {
       const r = records[p.id], reason = r?.reason ?? '';
@@ -4552,6 +4555,7 @@ const rtExamFlow = (() => {
   }
   function saveScores() {
     const s = current('marks'); assertOpen(s);
+    if (s.mode === regular) { const issue = rtExamFlow.inputLock(s.course, s.id); D(!issue, issue); }
     const records = {}, max = configuredMax(s);
     for (const [i, p] of s.pupils.entries()) {
       const raw = val(`score-${s.id}-${i}`).trim(), reason = val(`reason-${s.id}-${i}`);
@@ -7211,8 +7215,11 @@ const rtExamFlow = (() => {
   function sort(a,z){return !a.awardNumber-!z.awardNumber||cmp(a,z);}
   function show(c,heading){
    const tab=mode(),main=tab==='main',blocked=sealed()||!allowed(),list=forms();
+   /* wave4-waward */
+   const picker=main&&!blocked?controlById(ns+'Pick'):null;
+   const chosen=picker?.options?.length===list.length&&list.every((f,i)=>picker.options[i].value===f.prefix)?picker.value:list.at(-1)?.prefix;
    const bar=filter(Object.entries(tabs).map(([k,label])=>b(label,'Tab',k,k===tab,k===tab?'primary':'')).join(''));
-   const setting=main?filter(field('상장번호형식',sel(ns+'Pick',list.length?list.map(x=>o(x.prefix,x.last===9999?x.prefix+' · 소진':format(x.prefix,x.last+1),list.at(-1).prefix)).join(''):o('','등록된 형식 없음','')))+b('상장번호형식 추가 버튼','Add','',blocked))+status(note)+status(sealed()?'학생부 잠금 중에는 번호를 변경할 수 없습니다.':'다음 발급 번호를 선택한 뒤 모의 승인 건에서 발급하세요. 승인 취소 전에는 발급을 먼저 취소하세요.'):status(tab==='print'?'발급된 가상 상장만 미리 봅니다. 실제 인쇄나 파일 저장은 하지 않습니다.':'조회 전용입니다. 변경은 수상대장관리 탭에서 진행하세요.');
+   const setting=main?filter(field('상장번호형식',sel(ns+'Pick',list.length?list.map(x=>o(x.prefix,x.last===9999?x.prefix+' · 소진':format(x.prefix,x.last+1),chosen)).join(''):o('','등록된 형식 없음','')))+b('상장번호형식 추가 버튼','Add','',blocked))+status(note)+status(sealed()?'학생부 잠금 중에는 번호를 변경할 수 없습니다.':'다음 발급 번호를 선택한 뒤 모의 승인 건에서 발급하세요. 승인 취소 전에는 발급을 먼저 취소하세요.'):status(tab==='print'?'발급된 가상 상장만 미리 봅니다. 실제 인쇄나 파일 저장은 하지 않습니다.':'조회 전용입니다. 변경은 수상대장관리 탭에서 진행하세요.');
    return mk('수상대장관리',bar+setting)+heading+(c.q?(main?editorCard(c)+studentsGrid(c):'')+grid(c):status('조회 후 수상대장 목록을 확인하세요.'));
   }
   const awardList=c=>matchingRows(c).filter(r=>mode()!=='print'||r.phase==='approved'&&r.awardNumber);
@@ -12709,6 +12716,8 @@ let rtmanualplus;
   }
   rtmanualplus=(function performanceApproval(){
   'use strict';
+  /* wave4-wperf */
+  const hasReason=s=>typeof s==='string'&&/[^\s\p{Default_Ignorable_Code_Point}\p{Cc}\p{Cf}]/u.test(s);
   const active=()=>term==='2'&&(grade===1||grade===2);
   const flow=id=>courseData(id).performanceFlow;
   const json=JSON.stringify;
@@ -12764,7 +12773,7 @@ let rtmanualplus;
   function undo(v){
     const id=subject;undoReady(id);
     D(v===stampKey(id)&&$('#modal')?.open&&$('#modal-content')?.querySelector('[data-do="rtmanualplusUndo"]')?.dataset.value===v,'취소할 과목과 마감을 다시 확인하세요.');
-    const why=val('rtmanualplusReason').trim();D(why&&why.length<=200&&/[^\s\u200b-\u200f\u2060\ufeff]/u.test(why),'마감취소 사유를 직접 입력하세요. 실습 기준 1~200자입니다.');
+    const why=val('rtmanualplusReason').trim();D(why&&why.length<=200&&hasReason(why),'마감취소 사유를 직접 입력하세요. 실습 기준 1~200자입니다.');
     $('#modal').close();change(id,(f,p)=>{f.phase='open';delete f.seal;delete f.rejection;add(f,p,'마감취소',why);},'마감취소 사유를 저장했습니다. 하한은 유지되며 새로 마감·상신해야 합니다.');
   }
   Object.assign(actions,{rtmanualplusClose:close,rtmanualplusSubmit:()=>{check(subject);D(busy(subject),'저장한 하한을 먼저 마감하세요.');same(subject);submit(subject);},rtmanualplusAsk:ask,rtmanualplusUndo:undo});
@@ -12784,7 +12793,7 @@ let rtmanualplus;
     const lock=reason(id);D(!lock,lock);
     if(cmd==='resend')return submit(id);
     if(cmd==='accept')D(valid(id)&&f.seal===seal(id),'마감 이후 영역 또는 하한이 바뀌었습니다. 회수 후 다시 마감하세요.');
-    if(cmd==='reject')D(why?.trim()&&why.length<=100,'반려 사유를 입력하세요.');
+    if(cmd==='reject')D(hasReason(why)&&why.length<=100,'반려 사유를 입력하세요.');
     const action={cancel:'기결문서취소',accept:'결재완료',recall:'회수',reject:'반려'}[cmd];
     return change(id,(x,p)=>{x.phase=cmd==='accept'?'approved':cmd==='reject'?'rejected':'closed';if(cmd==='reject')x.rejection=why;add(x,p,action,cmd==='reject'?why:'');},'수행평가 추정분할점수 '+action+' 처리했습니다. 수행평가 마감은 유지됩니다.');
   }
@@ -15199,7 +15208,7 @@ Object.assign(actions,{
  if(rows[0].linked&&rows[0].view==='close'&&a==='cancel')return linked(rows[0],a);
  waiting={a,view,ids:rows.map(d=>d.id)};const label=actionsFor[a][0];modal(label,`<p>${rows.map(d=>e(d.title)+(a==='accept'&&d.psQueue?.length?' · '+e(d.actor)+' '+e(d.psQueue[d.psAt].kind)+(hasNext(d)?' 확인 후 '+e(d.psQueue[d.psAt+1].name)+'에게 이관':' (최종 단계)'):'')).join('<br>')}</p><p>${rows.length}건을 ${label} 처리합니다. 이 탭의 가상 자료에만 적용됩니다.</p>${a==='reject'?'<label>반려 사유 <input id="apReason" maxlength="100"></label>':''}${btn(label+' 확인','apConfirm','primary',false,a)}`)},
  apConfirm:a=>{D(waiting&&waiting.a===a&&waiting.view===view&&$('#modal').open&&$('#modal').querySelector('[data-do="apConfirm"]')?.dataset.value===a,'대상을 다시 선택하세요.');const rows=waiting.ids.map(find);for(const d of rows){D(d,'문서가 바뀌었습니다. 다시 조회하세요.');allowed(a,d)}const reason=a==='reject'?val('apReason').trim():'';D(a!=='reject'||reason,'반려 사유를 입력하세요.');waiting=null;$('#modal').close();if(rows[0].linked){const d=rows[0];if(a==='accept'&&hasNext(d)){advance(d);P.record(view,'다음 결재자 이관');render();return toast('다음 처리자: '+d.actor)}return linked(d,a,reason);}
- const ids=rows.map(d=>d.id),label=actionsFor[a][0];write(g=>{for(const d of g.rows.filter(x=>ids.includes(x.id))){if(a==='accept'&&hasNext(d)){advance(d);continue}if(a==='delete')d.deleted=true;else if(a==='read')d.read=true;else{d.status=actionsFor[a][2];d.kind=a==='accept'?'기결함':a==='reject'?'반려함':'상신함';if(a==='reject')d.reason=reason;if(a==='resend'){d.reason='';d.date=localDay();Object.assign(d,route(d));d.routeHere=true}if(a==='recall')d.removed=true}(d.history??=[]).push(localDay()+' · '+label+(reason?' · '+reason:''))}},`${rows.length}건 ${label} 처리했습니다.`)}
+ const ids=rows.map(d=>d.id),label=actionsFor[a][0];write(g=>{for(const d of g.rows.filter(x=>ids.includes(x.id))){if(a==='accept'&&hasNext(d)){advance(d);continue}if(a==='delete')d.deleted=true;else if(a==='read')d.read=true;else{d.status=actionsFor[a][2];d.kind=a==='accept'?'기결함':a==='reject'?'반려함':'상신함';if(a==='reject')d.reason=reason;if(a==='resend'){d.reason='';d.date=localDay();/* wave4-wappr */d.time=new Date().toTimeString().slice(0,8);Object.assign(d,route(d));d.routeHere=true}if(a==='recall')d.removed=true}(d.history??=[]).push(localDay()+' · '+label+(reason?' · '+reason:''))}},`${rows.length}건 ${label} 처리했습니다.`)}
 });
 document.addEventListener('change',ev=>{if(!inApproval())return;const c=ev.target;if(c.id==='apAll')document.querySelectorAll('.ap-pick').forEach(x=>x.checked=c.checked);if(c.matches('.ap-pick'))$('#apAll').checked=!$('.ap-pick:not(:checked)');if(c.closest('.ap-query'))ui().draft=reads()});
 document.addEventListener('keydown',ev=>{if(inApproval()&&ev.key==='Enter'&&ev.target.id==='apName'){ev.preventDefault();$('#app .ap-find').click()}});
@@ -15725,7 +15734,7 @@ function controls(d,r){
    D(fresh(rows)&&val(p+'Stamp')===stamp(rows),'조회 결과가 변경되었습니다. 다시 조회하세요.');
    D(rows.length,'조회된 신청 내역이 없습니다.');return rows;
   }
-  function editable(id){need();D(current().Year==='2026'&&(!controlById(p+'Year')||val(p+'Year')==='2026'),'과거 학년도는 조회만 가능합니다.');if(id){const items=records(db(),current());D(fresh(items)&&items.some(x=>x.id===id)&&(!controlById(p+'Stamp')||val(p+'Stamp')===stamp(items)),'신청 내역을 다시 조회하세요.')}}
+  function editable(id){need();D(current().Year==='2026'&&(!controlById(p+'Year')||val(p+'Year')==='2026'),'과거 학년도는 조회만 가능합니다.');/* wave4-wtrip */if(id)D(checkedRows().some(x=>x.id===id),'신청 내역을 다시 조회하세요.');}
   function linkedCells(x){
    if(route()!==799)return x.cells;
    const cells=x.cells.slice();cells[8]=btn(cells[8],p+'Application','link',false,x.id);cells[9]=btn(cells[9],p+'ReportDetail','link',!x.r.report,x.id);return cells;
@@ -18164,6 +18173,15 @@ function rtfixderivedCheck(d,u,a){
  if(cmd==='view'){if(!pick.length||pick.length>1)return preview(d,u,pick.length?pick:list,action);return dialog(d,u,pick[0],'view',action)}
  if(cmd==='verify'){const errors=[];let i=0;for(const r of list){i++;try{if(d.p)RdHr.validate(d,r.c);D(Object.values(r.c).some(x=>String(x).trim()),'빈 행')}catch(err){errors.push([i,e(err.message)])}}return modal(action, X.line(`가상 자료 ${list.length}건 중 ${errors.length}건 확인 필요`)+table(['행','검증 결과'],errors,'누락 또는 잘못된 형식이 없습니다.'))}
  if(cmd==='execute'||cmd==='undoExecute'){D(isDraft(d)&&s.phase==='approved','승인요청 후 미결/협조함에서 승인하세요.');}else if(!['unlock','send'].includes(cmd))editable(s);
+/* wave4-wstudy */
+ if(d.id==='rd1_10_4_4'&&cmd==='del'&&pick.length){
+  const g=RdPro.plugins.get(d.id),c=RdPro.now(g.name),b=c.store[d.role]||{};
+  for(const r of pick){
+   g.editPolicy(c,r,[],false);
+   const linked=Object.entries(b.people?.[r.id]?.reviews||{}).some(([n,q])=>q.checked||q.done||q.scores||(+n!==(b.cycle||1)&&q.memo));
+   D(!linked,'평가 점수나 다른 차수의 비고가 연결된 행은 삭제할 수 없습니다. 해당 차수에서 먼저 확인·평가를 취소하거나 비고를 정리하세요.');
+  }
+ }
  if(cmd==='add')return dialog(d,u,seed(d,s.seq||rowsOf(d,u).length,u.tab),cmd,action);
  if(cmd==='edit'||cmd==='copy')return dialog(d,u,selected(d,u,true)[0],cmd,action);
  if(cmd==='save'&&pick.length===1)return dialog(d,u,pick[0],'edit',action);
@@ -20582,7 +20600,7 @@ for(const k of Object.keys(pages))screens['he'+k]=()=>{
  const u=current=session(k);return `<div class="x6"><div class="x6-bar"><strong>보건 모의 실습</strong><span>2026학년도 · 가상 코드 전용 · 실제 판정·전송·제출 없음</span></div><div class="x6-info">기본 조건으로 조회한 예시입니다. 조건을 바꾸면 조회를 누르세요. 저장은 이 탭에서만 유지되며 새로고침하면 초기화됩니다. 절차와 선택지는 실습용이며 별도 연습과 자료를 공유하지 않습니다.</div>${queryBar(u)}${panel(u,db())}</div>`;
 };
 const writeScreens={Sample:['0_0'],Exam:['0_2','0_3','0_4'],Stats:['0_6'],Except:['1_0'],Round:['1_0'],Reflect:['1_1'],Book:['2_0','2_1','2_4'],Close:['2_6'],Transfer:['2_8'],Retract:['2_8'],AddFix:['2_9','2_11'],Fix:['2_9','2_11'],CaseSave:['3_0','3_3'],CaseDelete:['3_0'],Batch:['3_1'],BatchSave:['3_1'],Report:['3_2'],ReportUndo:['3_2'],Amend:['3_3']};
-const writeModes={Sample:['add','remove'],Exam:['set','clear'],Round:['create','ask','batch','send','undo','delete'],Reflect:['set','undo'],Book:['set','clear'],Close:['set','undo'],Transfer:['request','decide'],Report:['ask','post']};
+const writeModes={Sample:['add','remove'],Exam:['set','clear'],Round:['create','ask','batch','send','undo','delete'],Reflect:['set','undo'],Book:['set','clear'],Close:['set','undo'],Transfer:['request','decide'],Report:['ask','post','drop']};/* wave4-whealth */
 for(const [cmd,fn] of Object.entries(actionsHere))actions['heX'+cmd]=value=>{
  if(writeScreens[cmd])D(writeScreens[cmd].includes(ui().k),'해당 보건 업무에서 다시 선택하세요.');
  if(writeModes[cmd])D(writeModes[cmd].includes(value),'처리 구분을 다시 선택하세요.');
@@ -23746,6 +23764,17 @@ function project(c,rows){const a=root(c),kind=mode(c.d),fam=family(c.d);for(cons
  if(kind==='doc'){if(x.issued&&!x.userTitle)put(r,{제목:`${titles[f]} · ${x.issued.code} · ${calcText(z,f)}`,기안일자:x.issued.date});continue;}
  if(kind==='appList'||kind==='apply'){if(x.form)put(r,{진행상태:x.form.status,신청일자:x.form.date,결재상태:state(x.form.phase),결재번호:x.form.ref,결재일자:x.form.approved,비고내용:x.form.why,마감여부:yes(b.closed)});if(kind==='appList')continue;}
  if(kind==='reply'||kind==='ask'){if(v)put(r,{시작일자:v.from,종료일자:v.to,제외일수:v.drop,회신여부:x.reply||'미회신',경력시작일:v.from,경력종료일:v.to});continue;}
+ /* wave4-wpay */
+ if(fam==='rise'&&c.d.group==='정기승급관리'&&['calc','issue','close','report'].includes(kind)&&
+    (v||entries(a.sets||{}).some(([key,h])=>key.startsWith('rise:')&&get(h,id).data))){
+  if(kind==='issue')put(r,{현재:v?.before??''});
+  if(kind==='calc'&&(z||!x.taken||x.rtRecalc||!x.manualRate||r.stage!=='산정 조건 변경'))
+   r.stage=z?(x.notice?'승급 알림(모의)':z.stop||'산정 완료'):status(x);
+  if(!z){
+   put(r,{호봉획정일자:'',호봉:'',현호봉:'',호봉잔여월일:'',차기승급일자:'',예상호봉:'',인정개월:'',잔여개월:'',발령일:'',대상자구분:'',정기승급:'',근무년수:get(pack(a,'years'),id).calc?.after??'',처리상태:status(x)});
+   if(!v)put(r,{산정전:'',현재호봉:'',시작일자:'',종료일자:'',제외기간:'',경과개월:'',제외개월:''});
+  }
+ }
  if(!v&&!z){if(b.items&&kind==='target')put(r,{확인완료:'대기'});continue;}
  const data={차수:b.no||number(a,f),기준호봉:v.base,인정률:v.rate,인정율:v.rate,인정여부:yes(v.accepted),근무년수인정여부:yes(v.accepted),확인완료:x.taken?'완료':'대기',제외여부:yes(v.omitted),대상자제외여부:yes(v.omitted),시간제:yes(v.hours<40),퇴직일산입여부:yes(v.include),시작일자:v.from,종료일자:v.to,입사일:v.from,제외일수:v.drop,제외개월:Math.floor(v.drop/30),경력제외기간:dur(v.drop),제외기간:dur(v.drop),제외기간일수:v.drop,현재호봉:v.before,산정전:v.before,'변경전(현재)':v.before,기준일:day(a,f),승급제한기간종료일자:v.until,호봉획정필요여부:yes(!v.omitted),가져오기:x.loaded,진행상태:x.form?.status||status(x),신청일자:x.form?.date,인사기록반영여부:yes(x.reflected),처리상태:status(x)};
  if(x.form||['fix','quick','renew'].includes(f))data.신청구분=v.why;
@@ -24351,7 +24380,8 @@ function edit(c,id,adding=false,chosen='',source=null){
  const rid=adding?Math.max(c.sheet?.seq||0,0,...c.rows.map(r=>r.id))+1:id;
  const x=structuredClone(adding?seed(c,rid):get(c,rid));
  if(source){
-  x.who=[source.who[0]];x.when=source.when;x.written=source.written;x.inputLabel=source.sourceName;
+  if(source.receipt&&x.receipt&&x.who[0]!==source.who[0])D(x.receipt.ref===source.receipt.ref,'다른 전출 발령에 연결된 공동 기안입니다. 발령사항 편집에서 함께 발령 대상을 분리한 뒤 다시 연계하세요.');
+  x.who=source.receipt&&!adding?[source.who[0],...x.who.filter(w=>w!==source.who[0])]:[source.who[0]];x.when=source.when;x.written=source.written;x.inputLabel=source.sourceName;
   for(const [k,v] of Object.entries(p.fields)){if(typeof v==='string'&&v.split('|').includes(source.f[k]))x.f[k]=source.f[k]}
   if(d.title==='시도간전입'){x.receipt=source.receipt;x.f.발령전기관=source.f.전출기관||source.f.발령전기관;x.f.발령후기관=source.f.전입기관||source.f.발령후기관}
  }
@@ -24552,7 +24582,8 @@ function print(c,caption){const rows=c.pick.length?c.pick:c.list;D(rows.length,'
  modal(c.d.title+' · '+caption,line('가상 발령 예시 '+rows.length+'건 · 실무 효력이 없습니다.')+docs.join(''),true);
 }
 actions.appointSource=()=>{const c=now(),source=sources(c).find(x=>(x.choiceId||x.ref)===read('SourceKey'));D(source,'반영할 가상 자료를 다시 선택하세요.');
- const target=c.rows.find(r=>get(c,r.id).who.includes(source.who[0]));if(target)D(c.list.some(r=>r.id===target.id),'같은 대상의 기존 기안이 있습니다. 조회 조건을 조정하세요.');
+ /* wave4-worder */
+ const target=c.rows.find(r=>{const x=get(c,r.id);return x.who.includes(source.who[0])&&(!source.receipt||x.when===source.when)});if(target)D(c.list.some(r=>r.id===target.id),'같은 대상의 기존 기안이 있습니다. 조회 조건을 조정하세요.');
  edit(c,target?.id,!target,'',source);
 };
 actions.appointPrint=()=>print(now(),'발령사항 출력');
@@ -26163,7 +26194,7 @@ RdPro.add(NS,scope,{panel,before,changed,project,decision,detail});
      const shown=k==='52'?group.filter(p=>p.results[r-1]==='합격'):k==='50'?group.filter(p=>p.published?.includes(r)):group;
      h=marks(x,shown,r,l);
      if(g){tools=Array.from({length:g===1?3:1},(_,j)=>num('Score'+j,g===1?'과목'+(j+1):g+'차 점수',selected.scores[g-1]?.raw[j]??80,0)).join('');
-       if(g>1)tools+=choose('Carry','이전 성적',['해당 차수만','차수별 균등 평균'],1,0);
+       if(g>1)tools+=/* wave4-wrecruit */choose('Carry','이전 성적',['해당 차수만','차수별 균등 평균'],c.pick.length===1&&selected.scores[g-1]?.carry===false?0:1,0);
        tools+=ac('저장')+ac('기준점 판정');h+=note('저장은 선택 행에 적용합니다. 엑셀업로드는 가상 점수만 반영합니다. 기준점 판정은 응시자 전원에 적용하며 최종 동점은 응시번호순입니다. 마감 후 수정할 수 없습니다.');if(g>1)h+=note(g+'차 시험실 미배정자는 시험실배정에서 해당 차수를 선택해 배정하세요.');next=[g===1?'30':'4'+(g-2),g===3?'51':'4'+g,'53'];}
      if(k==='51'){h+=note('마감된 합격자를 확인하면 온라인 발표에 반영됩니다. 문자전송은 이력만 남기며 실제 발송되지 않습니다.');next=['50','52','60'];}
      if(k==='L10'){tools=choose('Verify','자격',['보류','적격'],1,0)+ac('저장');next=['L01','L11'];}
@@ -30424,7 +30455,7 @@ on('Work',A,()=>{latestDaily();const s=q().from,m={'':'정상 근무',...reasons
 function projected(s,changes,exams){if(!openDay(s))return [];const a=new Map(week().filter(r=>r.day===dow(s)).map(r=>[r.room+'_'+r.period,{...r,date:s}]));for(const r of [...changes,...exams])if(r.date===s){const k=r.room+'_'+r.period;if(r.kind==='cancel')a.delete(k);else a.set(k,r)}return [...a.values()]}
 function issues(rs,dutyCheck=true){const a=[];for(const r of rs){const other=rs.filter(y=>y!==r&&r.period===y.period);const why=[other.some(y=>y.teacher===r.teacher)&&'교사 중복',other.some(y=>y.place===r.place)&&'강의실 중복',other.some(y=>y.room===r.room)&&'학급 중복',dutyCheck&&duty(r.teacher,r.date)].filter(Boolean);if(why.length)a.push({r,why:why.join(' · ')})}return a}
 function validate(changes,exams,affected){for(const s of new Set(affected.map(r=>r.date))){const errors=issues(projected(s,changes,exams),false);D(!errors.length,`${s} ${errors[0]?.r.period}교시 ${errors[0]?.why} · 배정을 확인하세요.`)}}
-on('Overlap',[A,M],()=>{const t=get('Sub',choices),sel=selectedLessons(false),ds=dates(q().from,q().to),rs=ds.flatMap(active).map(r=>t&&sel.some(y=>key(y)===key(r))?{...r,teacher:t}:r);const problems=ds.flatMap(s=>issues(rs.filter(r=>r.date===s)));modal('겹침교사조회',line(`수업 ${rs.length}건 · 겹침/근무 변동 ${problems.length}건`+(t&&sel.length?' · 선택한 대체교사 가정':''))+display(['일자','교시','교사','학급','강의실','확인 사항'],problems.map(({r,why})=>[r.date,r.period,who(r.teacher),room(r.room),place(r.place),why])))});
+on('Overlap',[A,M],()=>{const t=get('Sub',choices),sel=selectedLessons(false),ds=dates(q().from,q().to),rs=ds.flatMap(active);/* wave4-wplan */if(t)for(const r of sel){const i=rs.findIndex(y=>key(y)===key(r));rs[i<0?rs.length:i]={...r,teacher:t}}const problems=ds.flatMap(s=>issues(rs.filter(r=>r.date===s)));modal('겹침교사조회',line(`수업 ${rs.length}건 · 겹침/근무 변동 ${problems.length}건`+(t&&sel.length?' · 선택한 대체교사 가정':''))+display(['일자','교시','교사','학급','강의실','확인 사항'],problems.map(({r,why})=>[r.date,r.period,who(r.teacher),room(r.room),place(r.place),why])))});
 function badMakeup(c){const base=original(c);return !base||!openDay(c.date)||db().exams.some(y=>key(c)===key(y))||(c.kind==='cancel'?!!(c.teacher||c.course||c.place):c.kind!=='substitute'||!has(staff,c.teacher)||c.teacher===base.teacher||c.course!==base.course||!has(places(),c.place)||unavailable(c.teacher,c))}
 function badChanges(x){const enrolled=x.dept&&curriculumPractice.rtplanRoster().attends;return db().changes.filter(c=>c.kind!=='replace'&&inQuery(c,x)&&(!x.dept||X.students.some(s=>s.dept===x.dept&&enrolled(s,original(c)||c)))&&(!x.teacher||[c.teacher,original(c)?.teacher].includes(x.teacher))&&badMakeup(c))}
 function applyChanges(remove,put,msg){const ids=remove.map(r=>r.id);D(!ids.some(id=>locked(id)),'결재 자료는 먼저 회수하세요.');const rows=db().changes.filter(r=>!ids.includes(r.id));
@@ -30434,7 +30465,7 @@ function latestDaily(){const x=q();D(x.from===v('Date')&&x.mode===v('Mode')&&(vi
 on('Batch',[A,M],op=>{latestDaily();D(['apply','errors',view===A?'event':'remove'].includes(op),'작업을 확인하세요.');const errors=op==='errors',sel=errors?badChanges(q()):selectedLessons(),remove=errors?sel:sel.map(exception).filter(Boolean),put=[];
  D(sel.length,'조회 기간에 삭제할 오류 결보강이 없습니다.');D(remove.every(r=>!locked(r.id)),'결재 자료가 포함되어 있습니다.');const t=op==='apply'?get('Sub',choices):'',why=reasons[get('Reason',reasons)];
  if(!errors)for(const r of sel){const c=exception(r),src=original(r),ev=db().events.find(a=>a.kind==='event'&&during(r.date,a));D(op!=='event'||ev,'선택한 모든 수업에 학교행사 일정이 있어야 합니다.');D(op!=='remove'||c?.kind==='substitute','대체교사가 있는 수업만 선택하세요.');D(!t||t!==src.teacher&&!unavailable(t,r),'원래 교사 또는 근무 불가 교사는 대체할 수 없습니다.');
- put.push({id:c?.id,date:r.date,room:r.room,period:r.period,kind:t?'substitute':'cancel',course:t?src.course:'',teacher:t,place:t?src.place:'',reason:op==='event'?'행사 · '+ev.title:op==='remove'?c.reason:why})}
+ put.push({id:c?.id,date:r.date,room:r.room,period:r.period,kind:t?'substitute':'cancel',course:t?src.course:'',teacher:t,place:t?r.place:'',reason:op==='event'?'행사 · '+ev.title:op==='remove'?c.reason:why})}
  const title=errors?'오류결보강삭제':op==='remove'?'대체교사삭제 · 휴강으로 변경':op==='event'?'행사처리 · 정규 수업 휴강':'일괄변경';
  dialog(title,display(['일자','교시','학급','처리','사유'],(errors?remove:put).map(c=>[c.date,c.period,room(c.room),errors?'변경 삭제':c.teacher?who(c.teacher):'휴강',c.reason])),[['확인',()=>applyChanges(remove,put,title+' '+sel.length+'건을 반영했습니다.'),errors?'danger':'primary']]);},true);
 // Journal snapshots are immutable during review. Removing a log entry only hides it from the work list.
@@ -30965,12 +30996,21 @@ function values(id,src,basicSearch=false){
  if(id===U)q.ThisYear=check(fid('ThisYear'));return q;
 }
 const match=(s,q)=>(!q.Class||q.Class===classKey(s))&&(!q.Track||q.Track===s.track)&&(!q.Dept||q.Dept===s.dept)&&(!q.Room||q.Room===String(s.room))&&(!q.name||[s.name,s.id,s.no,number(s)].some(x=>x.toLowerCase().includes(q.name)));
-const inRange=(x,q)=>x>=q.Start&&x<=q.End, list=(src,q)=>(reports.includes(view)&&src==='class'?rtstudent.live().map(x=>({...x,sex:'숨김'})):people(src)).filter(s=>match(s,q)), current=(id,src)=>{const q=query(id,src);D(JSON.stringify(q)===JSON.stringify(values(id,src,id===Q&&readUI(id,src).basicSearch)),'조건을 변경했습니다. 다시 조회하세요.');return q;};
+const inRange=(x,q)=>x>=q.Start&&x<=q.End, list=(src,q)=>{
+ const found=(reports.includes(view)&&src==='class'?rtstudent.live().map(x=>({...x,sex:'숨김'})):people(src)).filter(s=>match(s,q));
+ if(view===Q&&q.Mode==='개인별'){
+  const saved=readUI(Q,src);
+  if(q===saved.q&&(found.length!==1||found[0].id!==saved.personalId))return [];
+ }
+ return found;
+}, current=(id,src)=>{const q=query(id,src);D(JSON.stringify(q)===JSON.stringify(values(id,src,id===Q&&readUI(id,src).basicSearch)),'조건을 변경했습니다. 다시 조회하세요.');return q;};
 const localQuery=actions.rrQuery,localClear=actions.rrClear,localPrint=actions.rrPrint;
 function submitLookup(x,src,basicSearch=false){
  D(x===key(view,src),'명렬을 다시 확인하세요.');const q=values(view,src,basicSearch);
- if(view===Q&&q.Mode==='개인별')D(q.name&&list(src,q).length===1,'한 학생의 가상 성명 또는 번호로 조회하세요.');
- patch(view,src,view===Q?{q,basicSearch}:{q});
+ /* wave4-wstu */
+ const personal=view===Q&&q.Mode==='개인별'?list(src,q):null;
+ if(personal)D(q.name&&personal.length===1,'한 학생의 가상 성명 또는 번호로 조회하세요.');
+ patch(view,src,view===Q?{q,basicSearch,personalId:personal?.[0].id}:{q});
  if(view===Q)return localQuery();if(reports.includes(view))return actions.rrQuery();render();
 }
 act('Query',[...reports,...ba],submitLookup);
@@ -30988,6 +31028,7 @@ const isQuery=(id,src)=>!!readUI(id,src).q;
 const reportHeaders={[V]:['순번','변동일자','학년','학과','반','번호','성명','성별','변동구분','이동사유'],[U]:['학적구분','학적변동구분','변동일자','학년','학과','반','번호','성명','우편번호','주소'],[Q]:['반','번호','성명','학과','사진','부전공','세부전공','상세'],[R]:['학년','반','번호','성명','비고']};
 function report(id,q){const ps=list('class',q), data=[];
  if(id===R){const h=reportHeaders[id],row=s=>[grade,s.room,number(s),s.name,school(s).findLast(x=>x.state)?.state||''];const a=ps.map(row);return {title:q.Title,h,a,html:q.Layout==='세로'?rows(h,a):rows([...h,...h],Array.from({length:Math.ceil(a.length/2)},(_,i)=>[...a[2*i],...(a[2*i+1]||Array(5).fill(''))]))};}
+ if(id===Q&&q.Mode==='개인별'&&!ps.length)return {title:'학생자료종합검색',a:ps,html:line('개인별 조회 대상이 달라졌습니다. 학생과 조건을 확인하고 다시 조회하세요.')};
  if(id===Q){const html=table(reportHeaders[id],ps.map(s=>[e(s.room),e(number(s)),e(s.name),e(s.dept),...globalThis.baShared.fields(s.id).slice(0,3),btn('상세 조회','rrDetail','link',false,s.id)]))+ (q.Item==='base'?'':ps.map(s=>'<h3>'+e(s.name)+' · '+tabs[q.Item]+'</h3>'+(q.Item==='room'?classRows(s):q.Item==='school'?schoolRows(s):addrRows(s))).join(''));return {title:'학생자료종합검색',a:ps,html};}
  for(const s of ps){const hist=school(s), last=hist.findLast(x=>x.state), state=last.state, active=hist.filter(x=>x.type!=='입학'&&(x.state||x.stage==='반영'));
   if(id===V){let at=s.entry?s:{...engine.students(grade).find(x=>x.id===s.id),no:s.id.slice(-2)};for(const r of hist){if(r.room&&r.stage==='반영')at=r.room;const p=r.room||at;if(inRange(r.day,q)&&(!q.Move||q.Move===r.type))data.push([r.day,grade,p.dept,p.room,p.no??s.no,s.name,s.sex,r.type,r.why+' · '+r.stage]);}}
@@ -31260,6 +31301,8 @@ const rtmonthatt=(function monthControls(){
   function move(m,r,date){
     D(months.includes(m)&&rooms.includes(r),'조회할 월과 반을 선택하세요.');
     const f=dform(),target=date||(month(f)===m?f.date:timetable().slots.find(x=>x.room===r&&month(x)===m)?.date||m+'-01');
+    /* wave4-wmonth */
+    if(canDaily()&&!blockDay(f,slotsOn(f)))D(!rtfinalcreative(f,pupils(f.room))?.changes(),'자율·자치활동의 변경 내용을 먼저 저장하세요.');
     if(target===f.date&&r===f.room)return render();
     return save(t=>{((t.attendance[gk()]??={}).manualV5??={}).dailyFilter={date:target,room:r};},'일일출결과 월출결의 조회 조건을 변경했습니다.');
   }
@@ -36800,24 +36843,36 @@ document.addEventListener?.('input',event=>{const f=event.target;if(f?.id!=='rtR
  let count=0;for(const el of box.querySelectorAll('.rt-options .rt-item')){el.hidden=!!q&&!el.textContent.replace(/\s/g,'').toLowerCase().includes(q);if(!el.hidden)count++}
  const meter=box.querySelector('.rt-count');if(meter)meter.textContent=count+'개';const none=box.querySelector('.rt-noresult');if(none)none.hidden=!!count;
 });
+/* wave4-wpanel */
 function flowPage(){
  const route=RD.route(),all=actionLibrary.ids[view]||[],no=route?.id===view?route.no:all[0];
  const d=RdForms.descriptors.get(view),u=d&&RdForms.stateOf(d),context=(d?.tabs?.[u?.tab]||'')+(u?.grid&&d?.grid?.[u.grid]?' / '+d.grid[u.grid]:'');
  const path=route?.id===view?route.path:(names[view]||'업무 화면');
+ const menuNo=(v,n)=>{const ids=actionLibrary.ids[v]||[];return ids.includes(n)?n:ids.length===1?ids[0]:null};
+ const menuTag=n=>typeof n==='number'&&n>=0?'M'+String(n+1).padStart(4,'0'):'';
+ const thisTag=menuTag(menuNo(view,route?.no));
+ const alsoTag=all.filter(n=>typeof n==='number'&&n>=1284&&menuTag(n)!==thisTag).map(menuTag).join(', ');
  const friendly={rolls:'활동 출결',rev:'자료 버전',history:'처리 이력',query:'조회 조건',days:'일별 기록',months:'월별 기록',selection:'선택 내역',classHistory:'반 변경 이력',log:'처리 이력',survey:'설문 명렬',students:'학생 명렬',records:'업무 기록',corrections:'정정대장',marks:'점수',approval:'결재 상태',roster:'대상자',requests:'요청 내역',results:'처리 결과',entries:'등록 내역',forms:'입력 서식',selected:'선택 항목'};const pretty=k=>String(k).split('.').map(v=>friendly[v]||flowNames[v]||partNames[v]||names[v]||v).join(' › ');
  const facts=(pairs)=>`<dl>${pairs.filter(p=>p[1]).map(([k,v])=>`<dt>${e(k)}</dt><dd>${e(v)}</dd>`).join('')}</dl>`;
  const opText={rdQuery:'조건에 맞는 행을 표시합니다. 다시 조회하면 행 선택이 해제됩니다.',rdClear:'이 업무의 조회 조건과 결과 표시를 초기화합니다.',rdSub:'하위 업무를 전환합니다. 선택한 탭에 맞는 업무표를 사용합니다.',rdSelectAll:'조회 결과의 행 선택만 바꿉니다.',rdGrid:'상세 표를 전환합니다. 선택한 대상은 유지됩니다.',rdFilter:'현재 결과 안에서 검색합니다.',rdDetail:'선택한 행과 연계 내용을 보여 줍니다.',rdSort:'현재 목록의 정렬 순서를 바꿉니다.',rdPageTo:'현재 목록에서 이전 또는 다음 쪽을 봅니다.'};
+ const describe=r=>facts([['읽는 자료',r[0]],['처리 결과',r[1]],['다음 화면',r[2]],['조건·취소',r[3]]])+'<small class="rt-src">처리 근거 · '+e(r[4])+'</small>';
+ const describeLog=x=>{const n=menuNo(x.v,x.n);if(n==null)return '';const r=flowFind(actionLibrary,n,x.id,x.label);if(!r)return '';return '<details class="rt-fields rt-explain"><summary>이 버튼의 자료 연결과 취소 조건</summary><div>'+describe(r)+'</div></details>'};
  const seen=new Set(),links=[];for(const b of document.querySelectorAll('main button[data-do]')){
-   const act=b.dataset.do,txt=b.textContent.trim().replace(/\s+/g,' '),label=LinkLedger.buttonName(b)||txt,key=[act,txt,b.disabled].join('|');if(seen.has(key)||/^(?:viewHelp|manual|starWork|foldQuery|closeInstruction|experiment|rtLinks|rdSort)$/.test(act))continue;seen.add(key);
-   const r=flowFind(actionLibrary,no,act,txt)||flowFind(actionLibrary,no,act,label);let detail='';
-   if(r){detail=facts([['읽는 자료',r[0]],['처리 결과',r[1]],['다음 화면',r[2]],['조건·취소',r[3]]])+`<small class="rt-src">처리 근거 · ${e(r[4])}</small>`}
+   const act=b.dataset.do,txt=b.textContent.trim().replace(/\s+/g,' '),label=(act==='rdSort'?'열 정렬 · ':'')+(LinkLedger.buttonName(b)||txt),key=[act,txt,b.disabled].join('|');if(seen.has(key)||/^(?:viewHelp|manual|starWork|foldQuery|closeInstruction|experiment|rtLinks)$/.test(act))continue;seen.add(key);
+   const jump=()=>{/* wave4-wmovehelp */
+   const dest=b.dataset.value,course=act==='cfFromLink'||act==='nav'&&['curOpen','curCourseTeacher'].includes(dest);
+   if(course){const stage=act==='cfFromLink'&&dest==='enroll'?'수강생 편성':act==='cfFromLink'&&dest==='plan'?'편제 및 시간배당':'과목 개설';return ['이동 버튼에 지정된 편성 단계','2학기 실습으로 전환하고 진행 중인 편성 입력을 초기화합니다. 등록을 실행하지 않습니다.','편제및과목개설관리 › '+stage,'이동 전 입력을 저장하세요. 다른 업무 탭으로 돌아가도 원장 자료는 남습니다.','cfFromLink · cfUI.step · curPlan']}
+   if(act==='nav'&&dest&&Object.hasOwn(names,dest))return ['연결된 메뉴와 현재 역할의 화면 접근 범위','화면 이동입니다. 이 버튼만으로 등록·승인·삭제하지 않습니다.',names[dest],'역할이나 연수 메뉴 설정에 따라 이동이 제한될 수 있습니다. 입력 중인 내용은 먼저 저장하세요.','actions.nav · go · '+dest];
+   return null};
+   const r=flowFind(actionLibrary,no,act,txt)||flowFind(actionLibrary,no,act,label)||jump();let detail='';
+   if(r){detail=describe(r)}
    else {const op=d&&['rdQuick','rdAction'].includes(act)?flowOps[RdForms.op(txt)]:null;const hint=opText[act]||op||explainControl(b);if(!hint)continue;detail=`<p>${e(hint)}</p><small class="rt-src">화면 안내 · ${e(act)}</small>`}
    links.push({act,txt,label,on:!b.disabled,known:!!r,html:`<details class="rt-item"><summary><span class="rt-pill ${b.disabled?'wait':''}">${b.disabled?'조건 필요':'사용 가능'}</span>${e(label)}<small>${e(act)}</small></summary><div>${detail}</div></details>`});
  }
- const history=LinkLedger.history.slice(0,12);const recent=history.map((x,i)=>{const title=x.changedTerm?'학기 전환':x.blocked?'조건 확인':x.changes.length&&x.changes.every(v=>/(?:filters?|query|queries|selection)$/i.test(v))?'조회 조건':x.changes.length?'상태 변경':x.moved?'화면 이동':x.dialog?'대화상자':'저장 변화 없음';const dest=x.moved&&(names[x.moved]||x.moved);return `<details class="rt-item rt-log" ${i===0?'open':''}><summary><span class="rt-pill ${x.blocked?'wait':''}">${e(title)}</span>${e(names[x.v]||x.v)} · ${e(x.label)}<small>${e(x.time)}</small></summary><div>${facts([['참조한 기능',x.read.map(pretty).join(', ')],['확인한 입력란',x.fields.length?x.fields.length+'개':''],['변경된 항목',x.changedTerm?'학기가 바뀌어 비교하지 않음':x.changes.map(pretty).join(', ')||'이 클릭에서 달라진 저장 자료 없음'],['이동한 곳',dest]])}${x.fields.length?`<details class="rt-fields"><summary>입력란 이름 보기</summary><p>${e(x.fields.join(', '))}</p></details>`:''}<small class="rt-src">${e(x.id)}${x.modal?' · 대화상자 안에서 실행':''}</small></div></details>`}).join('');
+ const history=LinkLedger.history.slice(0,12);const recent=history.map((x,i)=>{const title=x.changedTerm?'학기 전환':x.blocked?'조건 확인':x.changes.length&&x.changes.every(v=>/(?:filters?|query|queries|selection)$/i.test(v))?'조회 조건':x.changes.length?'상태 변경':x.moved?'화면 이동':x.dialog?'대화상자':'저장 변화 없음';const dest=x.moved&&(names[x.moved]||x.moved);return `<details class="rt-item rt-log" ${i===0?'open':''}><summary><span class="rt-pill ${x.blocked?'wait':''}">${e(title)}</span>${e(names[x.v]||x.v)} · ${e(x.label)}<small>${e(x.time)}</small></summary><div>${facts([['참조한 기능',x.read.map(pretty).join(', ')],['확인한 입력란',x.fields.length?x.fields.length+'개':''],['변경된 항목',x.changedTerm?'학기가 바뀌어 비교하지 않음':x.changes.map(pretty).join(', ')||'이 클릭에서 달라진 저장 자료 없음'],['이동한 곳',dest]])}${x.fields.length?`<details class="rt-fields"><summary>입력란 이름 보기</summary><p>${e(x.fields.join(', '))}</p></details>`:''}${describeLog(x)}<small class="rt-src">${e(x.id)}${x.modal?' · 대화상자 안에서 실행':''}</small></div></details>`}).join('');
  const previous=history.find(h=>h.v===view&&links.some(x=>x.act===h.id&&(x.label===h.label||x.txt===h.label)));
  const first=links.find(x=>previous&&x.act===previous.id&&(x.label===previous.label||x.txt===previous.label))||links.find(x=>x.known&&x.on)||links.find(x=>x.known)||links[0];if(first){first.html=first.html.replace('<details ','<details open ');links.splice(links.indexOf(first),1);links.unshift(first);}
- return `<section class="rt-data"><div class="rt-h"><h3>${e(typeof path==='string'?path:names[view])}</h3><span>${context?e(context)+' · ':''}현재 탭의 가상 자료</span></div><p class="ex-note">버튼을 펼치면 읽는 자료와 처리 결과를 확인할 수 있습니다. 사용 가능한 버튼도 입력값과 마감 상태에 따라 거절될 수 있습니다.</p><div class="rt-columns"><div class="rt-options"><h4>현재 화면의 버튼 <small class="rt-count" aria-live="polite">${links.length}개</small></h4><input id="rtRelQuery" type="search" aria-label="현재 버튼과 자료 검색" maxlength="70" autocomplete="off" placeholder="버튼명, 자료명, 취소 조건 검색"><p class="rt-empty rt-noresult" hidden>일치하는 버튼이 없습니다. 검색어를 지우고 다시 확인하세요.</p>${links.map(x=>x.html).join('')||'<p>상단 메뉴에서 업무를 열고 조회한 뒤 확인하세요.</p>'}</div><div><h4>최근 실행 <small>최대 12건</small></h4>${recent||'<p class="rt-empty">업무 버튼을 누른 뒤 다시 열면 변경한 자료를 확인할 수 있습니다.</p>'}<p class="ex-note">최근 실행은 이 탭에서 확인한 자료와 입력란만 표시합니다. 조회·선택 조건도 탭 상태에 포함됩니다. 입력값은 따로 기록하지 않습니다. 실제 나이스 서버 기록이 아닙니다.</p></div></div></section>`;
+ return `<section class="rt-data"><div class="rt-h"><h3>${thisTag?'<span class="rt-route">'+e(thisTag)+'</span> ':''}${e(typeof path==='string'?path:names[view])}</h3><span>${context?e(context)+' · ':''}현재 탭의 가상 자료</span></div>${alsoTag?'<p class="ex-note">같은 화면의 바로가기 경로 · '+e(alsoTag)+'</p>':''}<p class="ex-note">버튼을 펼쳐 읽는 자료와 처리 조건을 확인하세요. 확인창에서 누른 버튼은 최근 실행에서 찾을 수 있습니다. 사용 가능해도 입력값이나 마감 상태에 따라 거절될 수 있습니다.</p><div class="rt-columns"><div class="rt-options"><h4>현재 화면의 버튼 <small class="rt-count" aria-live="polite">${links.length}개</small></h4><input id="rtRelQuery" type="search" aria-label="현재 버튼과 자료 검색" maxlength="70" autocomplete="off" placeholder="버튼명, 자료명, 취소 조건 검색"><p class="rt-empty rt-noresult" hidden>일치하는 버튼이 없습니다. 검색어를 지우고 다시 확인하세요.</p>${links.map(x=>x.html).join('')||'<p>상단 메뉴에서 업무를 열고 조회한 뒤 확인하세요.</p>'}</div><div><h4>최근 실행 <small>최대 12건</small></h4>${recent||'<p class="rt-empty">업무 버튼을 누른 뒤 다시 열면 변경한 자료를 확인할 수 있습니다.</p>'}<p class="ex-note">최근 실행은 이 탭에서 확인한 자료와 입력란만 표시합니다. 조회·선택 조건도 탭 상태에 포함됩니다. 입력값은 따로 기록하지 않습니다. 실제 나이스 서버 기록이 아닙니다.</p></div></div></section>`;
 }
 
 const labButton=(txt,kind,val='',on=false)=>`<button type="button" data-lab="${kind}" data-arg="${e(val)}" class="${on?'on':''}">${e(txt)}</button>`;
