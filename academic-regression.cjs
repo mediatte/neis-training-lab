@@ -20,5 +20,5 @@ show('ba4MinorMajor');a.ba4RemoveMajor(first+':minor');assert.equal(shared().maj
 show('ba4PhotoBatch');choose('ba4-photo-'+second,false);a.ba4ClearIcons();assert.equal(shared().icons[first],undefined);assert.equal(shared().icons[second],'circle');
 show('ba4PromotionReview');pick('ba4Case','promo-a');pick('ba4Review','support');assert.throws(()=>a.ba4SaveReview(),/먼저 검토 중/);pick('ba4Review','reviewing');a.ba4SaveReview();pick('ba4Review','support');a.ba4SaveReview();a.ba4UndoReview();a.ba4UndoReview();assert.equal(original().promotionReviews['promo-a'],undefined);
 assert.equal(collect(T()).life.filter(x=>x.terminal?.startsWith('class:')).length,4);cleaners.life(T());assert.equal(shared(),undefined);assert.equal(original(),undefined);assert.doesNotMatch(show('studentSearch'),/LAB-DET-A/);
-show('omrReader');pick('sfOmrFormat','invalid');assert.throws(()=>a.sfOmrCheck(),/출력 형식/);a.print();assert.equal(printCount,1);
-console.log('OK: original roster stays separate; all 12 original basic-academic actions; per-ID lookup; invalidated preview, undo and cleanup; OMR validation and simulated print dispatch');
+show('omrReader');pick('sfOmrFormat','invalid');assert.throws(()=>a.sfOmrCheck(),/출력 형식/);a.print();assert.equal(printCount,0);assert.match(nodes['#modal-content'].innerHTML,/실습용 인쇄 미리보기/);
+console.log('OK: original roster stays separate; all 12 original basic-academic actions; per-ID lookup; invalidated preview, undo and cleanup; OMR validation and local print preview without system printing');

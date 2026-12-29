@@ -4,6 +4,11 @@ const hash = file => require('node:crypto').createHash('sha256').update(fs.readF
 assert.equal(hash('v4.html'), 'de2a967f3b9a410febe77e8d557815207fc8b53f2a064eae933dae5e63cf27a4');
 const scripts = [...fs.readFileSync('index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 assert.equal(scripts.length,2);
+const actualHTML=fs.readFileSync('index.html','utf8');
+assert.doesNotMatch(actualHTML,/\btype\s*[:=]\s*["']?file\b|\bcfEcsv\b|\bfile\.text\s*\(|\bFileReader\b|\bshowOpenFilePicker\b/i,'고정 실습 자료만 사용');
+assert.doesNotMatch(actualHTML,/\bwindow\s*\.\s*print\b|\bprint\s*\(\s*\)|\b(?:fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|postMessage\s*\()/,'시스템 인쇄 및 외부 전송 금지');
+assert.match(actualHTML,/function practicePrintPreview\(/);
+assert.match(actualHTML,/const uploadHeaders=\[\.\.\.fileHeaders,'과정\/계열','학년\/학과'\]/);
 const noop=()=>{}, el={addEventListener:noop,querySelector:()=>null,querySelectorAll:()=>[],append:noop};
 const ctx=vm.createContext({structuredClone,URL,URLSearchParams,TextEncoder,TextDecoder,
   document:{...el,querySelector:()=>el,body:el,head:el,createElement:()=>({...el})},
@@ -24,7 +29,20 @@ vm.runInContext(`{
  D(JSON.stringify(roles)===JSON.stringify(topMenus.flat())&&JSON.stringify(RD.roles)===JSON.stringify(roles),'상단 역할 순서');
  D(RD.all.length===1284&&RD.all.filter(x=>x.a.direct).length===57,'기본 메뉴 포함 업무 경로');
  D(roles.every((r,i)=>RD.all.filter(x=>x.a.r===r).length===counts[i]),'역할별 업무 수');
- D(RD.all.filter(x=>x.limited==='미열림').length===4&&RD.all.filter(x=>x.limited==='제한').length===8,'관찰 제한 안내');
+ const limits=RD.all.filter(x=>x.limited).map(x=>[x.no,x.limited]);
+ D(JSON.stringify(limits)===JSON.stringify([[620,"제한"],[628,"제한"],[770,"제한"],[775,"재확인제한"],[840,"제한"],[911,"미열림"],[913,"미열림"],[919,"미열림"],[924,"미열림"],[1087,"제한"],[1248,"제한"]]),'관찰 제한 경로와 안내 구분');
+ D(RdPro.plugins.size===701&&RdPro.namespaces.size===12&&!RdPro.check()[2].length,'인사 전용 업무 연결');
+ const titleChange=RdForms.descriptors.get('rd3_5_0_7');
+ D(['승인요청','시행','시행예약','행추가','행삭제','저장','출력'].every(t=>titleChange.tools.includes(t)),'조직명칭변경 도구');
+ const beforePanels=JSON.stringify(T());
+ for(const desc of RdForms.descriptors.values()){
+   const u=RdForms.stateOf(desc),orig=structuredClone(u);u.q={};u.sel=[1];const rows=RdForms.rowsOf(desc,u);
+   D(RdPro.panel(desc,u,rows,rows).includes('rp-scope'),'업무 연동 패널: '+desc.id);
+   const html=RdForms.draw(desc);D(!/NaN|>Infinity<|undefined|\\[object Object\\]/.test(html),'유효하지 않은 화면: '+desc.id);
+   for(const [,key]of html.matchAll(/data-do="([^"]+)"/g))D(typeof actions[key]==='function','누락된 처리: '+key);
+   Object.assign(u,orig);
+ }
+ D(JSON.stringify(T())===beforePanels,'조회 시 자료 변경');
  D(RD.check()[2].length===0&&X.check().every(x=>!x[2].length),'연결 오류');
  D(RD.all.every((x,i)=>i===x.no&&typeof screens[x.id]==='function'&&names[x.id]),'연결 경로 확인');
  D(RD.all.some(x=>x.a.r==='부서장(test)'&&x.title==='성적파일올리기'&&x.id==='plc4')&&RD.all.some(x=>x.title==='성적파일올리기'&&x.id==='gradeUpload'),'동명 성적파일 메뉴 구분');
