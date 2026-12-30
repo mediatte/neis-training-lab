@@ -1524,27 +1524,28 @@
 .neis-ui.ap-mode .neis-rail {padding:8px 4px;gap:8px;background:#eef3fb;scrollbar-width:none}
 .neis-ui.ap-mode .neis-rail button:not(.neis-fit) {width:40px;height:40px;min-height:40px;border-radius:3px}
 .neis-ui.ap-mode .neis-rail button:nth-child(2).current {color:#244679;background:white;border-color:#d8dce3}
-.neis-ui.ap-mode .neis-rail button:first-child {position:relative;min-width:45px;background:var(--ap-blue);border:0;color:white;border-radius:3px 0 0 3px;font-size:0}
-.neis-ui.ap-mode .neis-rail button:first-child svg {display:none}
-.neis-ui.ap-mode .neis-rail button:first-child::before,
-.neis-ui.ap-mode .neis-rail button:first-child::after {content:"";position:absolute;background:currentColor;top:9px;left:15px;width:10px;height:10px;border-radius:50%}
-.neis-ui.ap-mode .neis-rail button:first-child::after {top:21px;left:11px;width:18px;height:12px;border-radius:10px 10px 1px 1px}
-.neis-ui.ap-mode .neis-rail button:first-child:hover {background:#285cd9}
-.neis-ui.ap-mode .neis-tree.ap-tree {display:block;background:white;overflow:hidden;color:var(--ap-ink)}
-.neis-ui.ap-mode .ap-tree .neis-tree-scroll {height:100%;padding:0;overflow:auto;scrollbar-width:none}
-.neis-ui.ap-mode .ap-tree .ap-caption {display:flex;align-items:center;justify-content:space-between;height:43px;padding:0 8px 0 10px;font-size:17px;font-weight:800;color:#101c30;background:#f1f3f5;border-bottom:1px solid var(--ap-line)}
-.neis-ui.ap-mode .ap-tree .ap-caption.basic {height:45px;border-top:3px solid #d9dcdf}
-.neis-ui.ap-mode .ap-tree .ap-caption button {display:grid;place-items:center;width:25px;height:27px;min-height:0;padding:0;border:0;background:none;font-size:18px;color:#9fa7b3}
-.neis-ui.ap-mode .ap-tree .ap-caption button:hover {color:var(--ap-ink)}
-.neis-ui.ap-mode .ap-tree .ap-caption svg {width:18px;height:18px}
-.neis-ui.ap-mode .ap-tree .neis-tree-scroll > button.ap-box {display:flex;justify-content:space-between;align-items:center;width:100%;height:31.5px;min-height:0;padding:0 14px 0 17px;border:0;border-bottom:1px solid #d2d7de;border-radius:0;background:white;font-size:13.5px;font-weight:650;color:var(--ap-ink)}
-.neis-ui.ap-mode .ap-tree .ap-box b {color:#6b7078;font-weight:550;font-variant-numeric:tabular-nums}
-.neis-ui.ap-mode .ap-tree .ap-box b.nonzero {color:var(--ap-blue)}
-.neis-ui.ap-mode .ap-tree .neis-tree-scroll > button.ap-box:hover {background:#eee}
-.neis-ui.ap-mode .ap-tree .neis-tree-scroll > button.ap-box.current {background:var(--ap-blue);color:white}
-.neis-ui.ap-mode .ap-tree .ap-box.current b {color:inherit}
-.neis-ui.ap-mode .ap-tree details {border-bottom:1px solid #e3e5e7}
-.neis-ui.ap-mode .ap-tree details summary {height:30.5px;padding-left:17px;font-weight:750;font-size:14px;color:var(--ap-ink);white-space:nowrap}
+.neis-ui.ap-mode .neis-rail button[data-do="homeInbox"] {position:relative;min-width:45px;background:var(--ap-blue);border:0;color:white;border-radius:3px 0 0 3px;font-size:0}
+.neis-ui.ap-mode .neis-rail button[data-do="homeInbox"] svg {display:none}
+.neis-ui.ap-mode .neis-rail button[data-do="homeInbox"]::before,
+.neis-ui.ap-mode .neis-rail button[data-do="homeInbox"]::after {content:"";position:absolute;background:currentColor;top:9px;left:15px;width:10px;height:10px;border-radius:50%}
+.neis-ui.ap-mode .neis-rail button[data-do="homeInbox"]::after {top:21px;left:11px;width:18px;height:12px;border-radius:10px 10px 1px 1px}
+.neis-ui.ap-mode .neis-rail button[data-do="homeInbox"]:hover {background:#285cd9}
+/* The approval rail contains a single scrolling list, including its own headings. */
+.neis-ui .neis-tree.ap-tree {--ap-blue:#3971ff;--ap-ink:#192f59;--ap-line:#dfe3e8;display:block;min-height:0;background:white;overflow:hidden;color:var(--ap-ink)}
+.neis-ui .neis-tree.ap-tree .neis-tree-scroll {height:100%;padding:0;overflow:auto;scrollbar-width:none}
+.neis-ui .neis-tree.ap-tree .ap-caption {display:flex;align-items:center;justify-content:space-between;height:43px;padding:0 8px 0 10px;font-size:17px;font-weight:800;color:#101c30;background:#f1f3f5;border-bottom:1px solid var(--ap-line)}
+.neis-ui .neis-tree.ap-tree .ap-caption.basic {height:45px;border-top:3px solid #d9dcdf}
+.neis-ui .neis-tree.ap-tree .ap-caption button {display:grid;place-items:center;width:25px;height:27px;min-height:0;padding:0;border:0;background:none;font-size:18px;color:#9fa7b3}
+.neis-ui .neis-tree.ap-tree .ap-caption button:hover {color:var(--ap-ink)}
+.neis-ui .neis-tree.ap-tree .ap-caption svg {width:18px;height:18px}
+.neis-ui .neis-tree.ap-tree .neis-tree-scroll > button.ap-box {display:flex;justify-content:space-between;align-items:center;width:100%;height:31.5px;min-height:0;padding:0 14px 0 17px;border:0;border-bottom:1px solid #d2d7de;border-radius:0;background:white;font-size:13.5px;font-weight:650;color:var(--ap-ink)}
+.neis-ui .neis-tree.ap-tree .ap-box b {color:#6b7078;font-weight:550;font-variant-numeric:tabular-nums}
+.neis-ui .neis-tree.ap-tree .ap-box b.nonzero {color:var(--ap-blue)}
+.neis-ui .neis-tree.ap-tree .neis-tree-scroll > button.ap-box:hover {background:#eee}
+.neis-ui .neis-tree.ap-tree .neis-tree-scroll > button.ap-box.current {background:var(--ap-blue);color:white}
+.neis-ui .neis-tree.ap-tree .ap-box.current b {color:inherit}
+.neis-ui .neis-tree.ap-tree details {border-bottom:1px solid #e3e5e7}
+.neis-ui .neis-tree.ap-tree details summary {height:30.5px;padding-left:17px;font-weight:750;font-size:14px;color:var(--ap-ink);white-space:nowrap}
 .neis-ui.ap-mode .neis-body > button.tree-toggle {width:15px;height:46px;background:#283771;color:white}
 /* 1068 = 50 + 230 + 24 + 738 + 26. 좁은 창에서는 본문 스크롤 사용 */
 .neis-ui.ap-mode .neis-scroll > .neis-content {min-width:788px;padding:15px 26px 14px 24px;color:var(--ap-ink)}
@@ -1718,6 +1719,68 @@ body:has(.neis-role-menu.expanded) #lab-context-tooltip{display:none!important}
 
 #ex-panel #rtRelQuery{width:100%;height:36px;padding:6px 12px;margin:0 0 10px;border:1px solid #bccfdf;border-radius:6px;color:#18405e;background:#fbfdff;font-size:13px}#ex-panel .rt-fields{font-size:12px;color:#476681;border:0;background:#f7fafc;padding:2px 5px;margin-bottom:7px}#ex-panel .rt-fields>summary{font-size:12px;padding:5px 8px;color:#486383}#ex-panel .rt-fields>p{padding:4px 8px}#ex-panel .rt-data [hidden]{display:none!important}#ex-panel .rt-data .rt-log>summary small{margin-left:7px}
 
+</style>
+<style>
+.neis-ui .neis-body.tree-hidden .neis-tree.ap-tree{border:0}
+.neis-ui .neis-tree.ap-tree .neis-tree-scroll{scrollbar-width:thin;overscroll-behavior:contain}
+.neis-ui .neis-tree.ap-tree .neis-tree-scroll>button.ap-box:focus-visible{outline-offset:-3px}
+.neis-ui .neis-tree.ap-tree .ap-caption button{cursor:pointer;color:#556684}
+.neis-ui .neis-tree.ap-tree details summary{min-height:31px;height:auto;white-space:normal;overflow-wrap:anywhere}
+.neis-ui .neis-tree.ap-tree .tree-leaf{padding:6px 12px 6px 20px}
+@media(max-width:1110px){.neis-ui.lab-desktop-ui .neis-top-actions .lab-admin-entry{order:-2}.lab-desktop-ui .neis-infobar{padding-inline:7px}}
+@media(max-width:830px){.neis-ui.lab-desktop-ui .neis-school{display:none}.neis-ui.lab-desktop-ui .neis-top-actions{margin-inline-start:0}}
+@media(max-width:620px){
+  .neis-ui.lab-desktop-ui:not(.ap-mode)>.neis-body:not(.tree-hidden):has(>.ap-tree){grid-template-rows:min(195px,40dvh) minmax(0,1fr) var(--neis-tab-h)}
+  .neis-ui:not(.ap-mode) .neis-body:not(.tree-hidden) .ap-tree>.neis-tree-scroll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;padding-right:0}
+  .neis-ui:not(.ap-mode) .ap-tree .neis-tree-scroll>:not(.ap-box){grid-column:1/-1}
+  .neis-ui:not(.ap-mode) .neis-tree.ap-tree .ap-caption{height:36px;font-size:15px;padding-right:36px}
+  .neis-ui:not(.ap-mode) .neis-tree.ap-tree .neis-tree-scroll>button.ap-box{font-size:13px;height:34px;padding-inline:10px;border-right:1px solid #dce3ed}
+  .neis-ui:not(.ap-mode) .ap-tree button.ap-box:nth-child(even):has(+.ap-caption){grid-column:1/-1}
+  .neis-ui .neis-body.tree-hidden .ap-tree>.neis-tree-scroll{display:none}
+}
+</style>
+<style>
+/* Menu display editor. Keep the confirmation row visible while browsing nested groups. */
+.neis-ui .neis-data .lm-banner{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 14px;padding:13px 15px;border:1px solid #bbcee7;border-left:4px solid #385ad3;background:#f4f8ff;color:#1c365a;border-radius:5px;white-space:normal;line-height:1.55}
+.neis-ui .lm-banner>div{flex:1 1 265px}.neis-ui .lm-banner strong{font-size:15px;font-weight:750;margin-right:12px}.neis-ui .lm-banner span{font-size:12px;color:#3056b8;font-weight:650;white-space:nowrap}
+.neis-ui .neis-data .lm-banner p{font-size:12px;margin:3px 0 0;color:#455a76;word-break:keep-all}
+.neis-ui .neis-data .lm-banner .button.primary,#lm-settings .button.primary{color:#fff;background:#3158ca;border:1px solid #3158ca;border-radius:4px;padding:0 13px;height:34px;font-weight:700;font-size:13px;white-space:nowrap}
+.neis-ui .neis-data .lm-banner .button.primary:hover,#lm-settings .button.primary:hover{background:#2045a9}
+#modal:has(#lm-settings){width:min(704px,96vw);max-width:96vw;max-height:96dvh;border:1px solid #c7d4e7;padding:0;border-radius:12px;color:#1a3152;overflow:auto}
+#modal:has(#lm-settings) .modal-footer{display:none}
+#modal:has(#lm-settings) #modal-content{padding:20px 22px 0;max-height:none;overflow:visible}
+#modal:has(#lm-settings) #modal-content>h2{margin:0 0 5px;font-size:20px;font-weight:750}
+#lm-settings{font-size:14px;line-height:1.5;letter-spacing:-.015em}
+#lm-settings p.lm-help{margin:0 0 14px;color:#4f647f;font-size:13px;word-break:keep-all}
+#lm-settings input[type=checkbox]{width:17px;height:17px;min-width:17px;flex:none;accent-color:#355ad2;cursor:pointer;margin:0}
+#lm-settings .lm-query{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+#lm-settings #lm-find{min-width:0;flex:1;border:1px solid #bdcce0;border-radius:5px;height:36px;padding:0 10px;background:white;color:#142b46;font:inherit}
+#lm-settings .lm-query label,#lm-settings .lm-row label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13px;line-height:1.4}
+#lm-settings #lm-path:not(:empty){display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;padding:7px 0;font-size:13px}
+#lm-settings #lm-path span{color:#627491}#lm-settings .lm-link{border:0;padding:1px;background:none;color:#214fba;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#lm-settings #lm-options{height:clamp(155px,calc(92dvh - 265px),420px);overflow:auto;overscroll-behavior:contain;outline:none;scrollbar-width:thin;padding:1px 5px 8px 1px}
+#lm-settings h3{font-size:13px;margin:10px 0 6px;font-weight:700;color:#34517b}
+#lm-settings .lm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px}
+#lm-settings .lm-results{display:grid;gap:4px}
+#lm-settings .lm-row{display:flex;align-items:center;min-width:0;gap:4px;border:1px solid #d9e3f0;background:#fff;border-radius:5px;font-weight:600;line-height:1.4}
+#lm-settings .lm-row.lm-off{background:#f3f5f8;color:#5d6c7f}
+#lm-settings .lm-row:focus-within,#lm-settings .lm-row:hover{border-color:#85a5e8;background:#f2f7ff}
+#lm-settings .lm-row label{flex:1;min-width:0;padding:8px 6px 8px 11px;min-height:39px;overflow-wrap:anywhere;word-break:keep-all}
+#lm-settings .lm-row small{display:block;color:#63738a;font-size:12px;font-weight:400}
+#lm-settings .lm-row>small{margin-right:12px}
+#lm-settings .lm-row button{align-self:stretch;display:flex;align-items:center;gap:8px;border:0;border-left:1px solid #e6ecf5;border-radius:0 5px 5px 0;padding:0 11px;color:#365fa5;font-weight:550;background:transparent;cursor:pointer;min-height:36px;font-size:12px;font-variant-numeric:tabular-nums}
+#lm-settings .lm-row button:hover{background:#e2ebfd}#lm-settings .lm-row b{font-size:20px;line-height:1}
+#lm-settings .lm-empty{text-align:center;margin:45px 0;color:#64748b}
+#lm-settings .lm-note{padding:8px 0 12px;color:#526681;font-size:12px;word-break:keep-all}
+#lm-settings .lm-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px 22px;margin:0 -22px;border-top:1px solid #dae3f1;background:#f5f8fc;position:sticky;bottom:0}
+#lm-settings .lm-actions .button{min-height:34px;font-size:13px;white-space:nowrap}
+#lm-settings #lm-count{margin-right:auto;color:#345581;font-size:13px;font-weight:650}
+@media(max-width:560px){
+ #modal:has(#lm-settings) #modal-content{padding:14px 12px 0}#lm-settings .lm-actions{margin:0 -12px;padding:10px;gap:5px}
+ #lm-settings .lm-grid{grid-template-columns:minmax(0,1fr)}#lm-settings .lm-query{gap:8px}#lm-settings .lm-query label{gap:4px;white-space:nowrap}
+ #lm-settings .lm-actions .button{font-size:12px;padding-inline:8px}#lm-settings #lm-count{font-size:12px}
+ #lm-settings #lm-options{height:clamp(135px,calc(90dvh - 290px),490px)}#lm-settings #lm-find{font-size:13px}
+}
 </style>
 <style id="lab-entry-style">
   #lab-entry{display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:28px 18px;background:radial-gradient(ellipse at 52% 20%,#e1efff 0,transparent 64%),#f3f7fc;color:#132f51;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
@@ -2140,7 +2203,7 @@ function pruneInbox(t){
 }
 function sync(){if(subject&&!subs().some(s=>s.id===subject))subject='';if(!B())basisId=semesterBasis()?.id||T().bases[0]?.id||'';}
 function save(fn,msg='현재 실습에 저장했습니다.') { const draft=structuredClone(state); const t=draft.terms[term]??=blankTerm(); const b=t.bases.find(b=>b.id===basisId); const q=b?((b.subjects??={})[sk()]??={}):null; const f=b?((b.final??={})[gk()]??={}):null; fn(t,b,q,f); pruneInbox(t); X.audit?.(T(),t,view); state=draft; X.recordVisit?.(view,'저장'); sync(); render(); toast(msg); }
-function go(id){if(['curOpen','curCourseTeacher'].includes(id))return actions.cfFromLink();if(!names[id])return;if(!viewVisible(id))id='home';const before=view;view=id;if(Object.hasOwn(S.titles,id)){roleMenu='업무분장설정업무';treeHidden=railHidden=false;}else if(roleMenu==='업무분장설정업무')roleMenu='';apSide=inApproval();P.enter(id);RD.enter(id);if(apSide)treeHidden=false;clearRole();history.replaceState(null,'',pagesHome()+(id==='home'?'':'#'+id));if(id!=='home'){const key=tabId(id);if(before!==id){foldQuery=false;studentsRoom=0;}workArea=viewArea(id);tabViews[key]=id;if(!tabs.includes(key))tabs.push(key);}render();if(before!==id){$('#app .neis-scroll')?.scrollTo?.(0,0);$('#app .neis-tree .tree-leaf.current')?.scrollIntoView?.({block:'nearest'});}}
+function go(id){if(['curOpen','curCourseTeacher'].includes(id))return actions.cfFromLink();if(!names[id])return;if(!viewVisible(id))id='home';const before=view;view=id;if(Object.hasOwn(S.titles,id)){roleMenu='업무분장설정업무';treeHidden=railHidden=false;}else if(roleMenu==='업무분장설정업무')roleMenu='';apSide=inApproval();P.enter(id);RD.enter(id);if(id==='home'&&!S.acting()){apSide=true;railHidden=false;}if(apSide)treeHidden=false;clearRole();history.replaceState(null,'',pagesHome()+(id==='home'?'':'#'+id));if(id!=='home'){const key=tabId(id);if(before!==id){foldQuery=false;studentsRoom=0;}workArea=viewArea(id);tabViews[key]=id;if(!tabs.includes(key))tabs.push(key);}render();if(id==='home'){$('#app .neis-tree-scroll')?.scrollTo?.(0,0);$('#app .neis-scroll')?.scrollTo?.(0,0);$('#app .neis-topnav')?.scrollTo?.(0,0);}if(before!==id){$('#app .neis-scroll')?.scrollTo?.(0,0);$('#app .neis-tree .tree-leaf.current')?.scrollIntoView?.({block:'nearest'});}}
 
 
 const preSteps=['basis','items','students','rules','unit','cuts','ties'], calcSteps=['absence','calc'];
@@ -2151,7 +2214,7 @@ let trainingMode=new URLSearchParams(location.search).get('training')==='1';
 const viewVisible=id=>!trainingMode||trainingViews.has(id);
 const visibleTabs=()=>tabs.filter(viewVisible);
 const trainingGuidePaths=[['5–6','업무분장설정업무 › 학교업무분장설정 › 업무관리(메뉴, 자료권한 관리)'],['7','기본메뉴 › 권한관리 › 교무자료권한승인관리'],['8','교육과정 › 편제및과목개설관리 › 학생별수강과목편성']];
-function trainingRoleGroups(role){const groups=(trainingMode?RD.originalRoles[role]:groupsByRole[role])??[];if(!trainingMode)return groups;return groups.map(([area,...sections])=>[area,...sections.filter(sub=>Boolean(navTrees[area]?.find(([label,...links])=>label===sub&&links.some(([,id])=>viewVisible(id)))))]).filter(([,first])=>first);}
+function trainingRoleGroups(role){const groups=(trainingMode?RD.originalRoles[role]:groupsByRole[role])??[];if(!trainingMode)return groups;return groups.map(([area,...sections])=>[area,...sections.filter(sub=>Boolean(navTrees[area]?.find(([label,...links])=>label===sub&&links.some(([,id])=>viewVisible(id)&&LabDisplay.screen(id,role)))))]).filter(([,first])=>first);}
 function trainingSwitch(){return `<button type="button" class="neis-training-toggle" aria-pressed="${trainingMode}" data-do="toggleTraining">${trainingMode?'전체 메뉴':'연수 메뉴'}</button>`;}
 
 const stepNames={basis:'성적산출\n기준명 관리',items:'성적산출 대상\n(고사/영역) 관리',students:'성적산출 학생 관리',rules:'결시생 인정점\n부여기준 관리',unit:'성적산출 단위 관리',cuts:'분할점수 산출결과',ties:'동점자 처리규정\n등록',absence:'결시생 인정점 관리',calc:'과목별 성적산출'};
@@ -2191,10 +2254,10 @@ let hoverRole='', rolePinned=false, roleTimer=0;
 const roleTarget=(area,sub)=>(!trainingMode&&RD.includes(area,sub))||navTrees[area]?.some(([n,...links])=>n===sub&&(links.length||!trainingMode&&globalThis.labKnownUnimplemented?.(area,sub)?.length));
 const roleValue=(area,sub='')=>JSON.stringify([area,sub]);
 function neisRolePanel(role){if(!RD.disabled())return RD.panel(role);const groups=trainingRoleGroups(role);const wide=groups.length>4;const row=g=>`<div class="neis-group-row">${g.map(([area,...sections],i)=>`<section class="neis-menu-group"><h2>${navTrees[area]?btn(area,'chooseGroup','',false,roleValue(area)):e(area)}</h2><ul>${sections.map(sub=>`<li>${roleTarget(area,sub)?btn(sub,'chooseGroup','',false,roleValue(area,sub)): `<button type="button" class="outside-practice" data-do="menuOutside" data-value="${e(sub)}" title="이 업무는 실습 범위에 포함되지 않습니다">${e(sub)}</button>`}</li>`).join('')}</ul></section>`).join('')}</div>`;return `<div class="neis-mega-inner${wide?' wide':''}"><div class="neis-mega-top"><span>${e(role)}</span>${iconBtn('하위 메뉴 닫기','closeMega','×')}</div>${groups.length?(wide?row(groups.slice(0,5))+row(groups.slice(5,11))+row(groups.slice(11,17))+row(groups.slice(17)):row(groups)):trainingMode&&role==='업무분장설정업무'?`<div class="statusline">이번 연수에서는 경로를 확인만 합니다. ${btn('업무분장·권한·편성 경로 보기','trainingGuide')}</div>`:'<p class="statusline">이 역할은 실습 범위에 포함되지 않습니다.</p>'}</div>`;}
-function showRole(role,pin=false){const group=$('.neis-role-menu'), panel=$('#neis-mega');if(!group||!panel||!Object.hasOwn(groupsByRole,role))return;clearTimeout(roleTimer);if(hoverRole!==role||panel.hidden){panel.innerHTML=neisRolePanel(role);hoverRole=role;panel.hidden=false;}rolePinned=pin;group.classList.add('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{const active=b.dataset.value===role;b.setAttribute('aria-expanded',String(active));b.classList.toggle('hovered',active);});}
+function showRole(role,pin=false){const group=$('.neis-role-menu'), panel=$('#neis-mega');if(!group||!panel||!Object.hasOwn(groupsByRole,role)||!LabDisplay.role(role))return;clearTimeout(roleTimer);if(hoverRole!==role||panel.hidden){panel.innerHTML=neisRolePanel(role);hoverRole=role;panel.hidden=false;}rolePinned=pin;group.classList.add('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{const active=b.dataset.value===role;b.setAttribute('aria-expanded',String(active));b.classList.toggle('hovered',active);});}
 function clearRole(focus=false){clearTimeout(roleTimer);const group=$('.neis-role-menu');if(!group)return;const active=group.querySelector('[aria-expanded="true"]');$('#neis-mega').hidden=true;hoverRole='';rolePinned=false;group.classList.remove('expanded');group.querySelectorAll('[data-do="role"]').forEach(b=>{b.classList.remove('hovered');b.setAttribute('aria-expanded','false');});if(focus&&active){const fallback=group.querySelector(`[data-value="${planningRole}"]`);(active.getClientRects().length?active:fallback)?.focus({preventScroll:true});}}
 function roleButton(role){return `<button type="button" class="${roleMenu===role?'current':''}" data-do="role" data-value="${e(role)}" aria-expanded="false" aria-controls="neis-mega">${e(role)}</button>`;}
-function neisRoleMenu(){const roles=topMenus.flat().filter(role=>!trainingMode||trainingRoles.has(role));return `<div class="neis-role-menu"><nav class="neis-topnav" aria-label="상단 업무 메뉴"><div class="neis-role-row role-row-0">${S.acting()?S.staffMenu():roles.map(roleButton).join('')}</div></nav><div class="neis-role-scroll">${iconBtn('이전 업무 메뉴','roleScroll','‹','-1')}${iconBtn('다음 업무 메뉴','roleScroll','›','1')}</div><nav id="neis-mega" class="neis-mega" aria-label="업무 영역" hidden></nav></div>`;}
+function neisRoleMenu(){const roles=topMenus.flat().filter(role=>(!trainingMode||trainingRoles.has(role))&&LabDisplay.role(role));return `<div class="neis-role-menu"><nav class="neis-topnav" aria-label="상단 업무 메뉴"><div class="neis-role-row role-row-0">${S.acting()?S.staffMenu():roles.map(roleButton).join('')}</div></nav><div class="neis-role-scroll">${iconBtn('이전 업무 메뉴','roleScroll','‹','-1')}${iconBtn('다음 업무 메뉴','roleScroll','›','1')}</div><nav id="neis-mega" class="neis-mega" aria-label="업무 영역" hidden></nav></div>`;}
 let roleMenu='',workArea='성적', treeOpen=new Set(), treeHidden=false, railHidden=false, foldQuery=false, hideInstruction=new Set(), program='일반계', includeFilter='', studentsRoom=0, pinned=new Set(), stars=new Set(), zoom=1, calDate=new Date();
 const tabId=id=>preSteps.includes(id)?'basis':calcSteps.includes(id)?'absence':id;
 const tabName=id=>id==='home'?'초기화면':id==='basis'?'성적산출선행작업관리':id==='absence'?'성적산출관리':names[id];
@@ -2205,8 +2268,8 @@ const expandedInstructionsV4=new Set();
 function registerExtra(id,area,group,label,{training=false,subjectFree=false}={}){extraScreens.set(id,{area,group,subjectFree});const tree=navTrees[area]??=[];let branch=tree.find(([name])=>name===group);if(!branch){branch=[group];tree.push(branch);}if(!branch.some(([,key])=>key===id))branch.push([label,id]);paths[id]=area+' › '+group;if(training)trainingViews.add(id);}
 const viewArea=id=>extraScreens.get(id)?.area??(['attendance','transfer','delegate'].includes(id)?'학적':id==='school'?'학생부':'성적');
 const menuNavigate=(id,remember=false)=>go(remember?(tabViews[tabId(id)]??id):id);
-function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 가상 실습</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">가상 실습</span></div><div class="neis-top-actions"><button type="button" class="lab-header-text" data-do="catalogOpen" data-value="xDirectory">전체 업무</button><button type="button" class="lab-header-text rt-link-trigger" data-do="rtLinks" title="현재 화면의 버튼과 연결된 자료 확인">자료 연결</button><button type="button" class="lab-header-text lab-experiment" data-do="experiment">${activeExercise?'실험 안내':'실험실'}</button>${trainingSwitch()}<label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect">${o('','나의 업무',roleMenu)}${topMenus.flat().filter(n=>!trainingMode||trainingRoles.has(n)).map(n=>o(n,n,roleMenu)).join('')}${S.actorOptions()}</select></label><button type="button" class="lab-header-text" data-do="manual">튜토리얼</button>${iconBtn('화면 확대','zoom','A+','1','lab-header-zoom')}${iconBtn('화면 축소','zoom','A−','-1','lab-header-zoom')}${iconBtn('현재 탭 실습 초기화','resetPractice','clock','','lab-top-reset')}${screens.labAdmin?`<button type="button" class="lab-admin-entry" data-do="nav" data-value="labAdmin" title="현재 탭의 가상 실습 자료만 관리합니다."${view==='labAdmin'?' aria-current="page"':''}>${ico('gear')} 관리자 실습</button>`:''}</div></div>${neisRoleMenu()}</header>`;}
-function neisTree(){const rdTree=RD.side();if(rdTree)return rdTree;if(P.side)return P.tree();if(apSide)return approvalTree();if(workArea==='학교업무분장')return S.tree();const tree=navTrees[workArea]??[];return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-caption"><strong>${e(workArea)}</strong><button type="button" class="lab-manual-index" data-do="nav" data-value="manualGuideIndex" title="두 연수 교재 195쪽 대조">교재 쪽별 찾기</button>${iconBtn('실제 메뉴 대조표','openReferenceCatalog','list','','lab-tree-catalog')}</div><nav class="neis-tree-scroll">${tree.map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id))]).filter(([, ...items])=>!trainingMode||items.length).map(([title,...items])=>{const activeGroup=extraScreens.get(view)?.group??(preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null);const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));const baseItems=!trainingMode&&globalThis.labReferenceTreeRows?globalThis.labReferenceTreeRows(workArea,title,items):items;const ordered=view==='curPlan'&&title==='편제및과목개설관리'?baseItems.filter(([,key])=>!['courseEnrollment','cpv5CurriculumCorrection'].includes(key)):baseItems;return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}${title==='정기시험/수행평가선행작업'?'<span class="lab-menu-count">'+items.length+'</span>':''}</summary>${ordered.map(([label,id])=>id?`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`:`<button type="button" class="tree-leaf tree-pending" data-do="catalogUnavailable" data-value="${e(JSON.stringify([workArea,title,label]))}">${e(label)} <small>미구현</small></button>`).join('')||'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
+function neisHeader(){return `<header class="neis-top"><button type="button" class="neis-brand" data-do="nav" data-value="home">${logo}<span><strong>교무업무</strong><small>나이스 가상 실습</small></span></button><div class="neis-infobar"><div class="neis-school"><b>가상고등학교</b> <span class="neis-practice" title="실제 나이스와 연결되지 않습니다. 실제 학생 자료를 입력하지 마세요.">가상 실습</span></div><div class="neis-top-actions"><button type="button" class="lab-header-text" data-do="catalogOpen" data-value="xDirectory">전체 업무</button><button type="button" class="lab-header-text rt-link-trigger" data-do="rtLinks" title="현재 화면의 버튼과 연결된 자료 확인">자료 연결</button><button type="button" class="lab-header-text lab-experiment" data-do="experiment">${activeExercise?'실험 안내':'실험실'}</button>${trainingSwitch()}<label class="neis-role-select"><select aria-label="나의 업무" id="roleSelect">${o('','나의 업무',roleMenu)}${topMenus.flat().filter(n=>(!trainingMode||trainingRoles.has(n))&&LabDisplay.role(n)).map(n=>o(n,n,roleMenu)).join('')}${S.actorOptions()}</select></label><button type="button" class="lab-header-text" data-do="manual">튜토리얼</button>${iconBtn('화면 확대','zoom','A+','1','lab-header-zoom')}${iconBtn('화면 축소','zoom','A−','-1','lab-header-zoom')}${iconBtn('현재 탭 실습 초기화','resetPractice','clock','','lab-top-reset')}${screens.labAdmin?`<button type="button" class="lab-admin-entry" data-do="nav" data-value="labAdmin" title="현재 탭의 메뉴 표시와 가상 실습 자료를 관리합니다."${view==='labAdmin'?' aria-current="page"':''}>${ico('gear')} 관리자 실습</button>`:''}</div></div>${neisRoleMenu()}</header>`;}
+function neisTree(){const rdTree=RD.side();if(rdTree)return rdTree;if(P.side)return P.tree();if(apSide)return approvalTree();if(workArea==='학교업무분장')return S.tree();const tree=navTrees[workArea]??[];return `<aside class="neis-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-caption"><strong>${e(workArea)}</strong><button type="button" class="lab-manual-index" data-do="nav" data-value="manualGuideIndex" title="두 연수 교재 195쪽 대조">교재 쪽별 찾기</button>${iconBtn('실제 메뉴 대조표','openReferenceCatalog','list','','lab-tree-catalog')}</div><nav class="neis-tree-scroll">${tree.map(([title,...items])=>[title,...items.filter(([,id])=>viewVisible(id)&&LabDisplay.screen(id,roleMenu))]).filter(([, ...items])=>items.length||(!trainingMode&&!LabDisplay.active())).map(([title,...items])=>{const activeGroup=extraScreens.get(view)?.group??(preSteps.includes(view)?'성적처리선행작업':calcSteps.includes(view)||['close','liberal','notes','guidance'].includes(view)?'성적처리':view==='report'?'성적조회/통계':view==='assessment'?'정기시험':null);const isNow=view!=='home'&&(!activeGroup||title===activeGroup)&&items.some(([,id])=>tabId(id)===tabId(view));const baseItems=!trainingMode&&globalThis.labReferenceTreeRows?globalThis.labReferenceTreeRows(workArea,title,items).filter(([title,id])=>id||!LabDisplay.active()||!navTrees[workArea]?.some(([, ...rows])=>rows.some(([label,key])=>label===title&&key&&!LabDisplay.screen(key,roleMenu)))):items;const ordered=view==='curPlan'&&title==='편제및과목개설관리'?baseItems.filter(([,key])=>!['courseEnrollment','cpv5CurriculumCorrection'].includes(key)):baseItems;return `<details data-tree="${e(title)}"${treeOpen.has(title)||isNow?' open':''}><summary${isNow?' class="current"':''}>${e(title)}${title==='정기시험/수행평가선행작업'?'<span class="lab-menu-count">'+items.length+'</span>':''}</summary>${ordered.map(([label,id])=>id?`<button class="tree-leaf${isNow&&tabId(id)===tabId(view)?' current':''}" data-do="menuNav" data-value="${id}">${e(label)}</button>`:`<button type="button" class="tree-leaf tree-pending" data-do="catalogUnavailable" data-value="${e(JSON.stringify([workArea,title,label]))}">${e(label)} <small>미구현</small></button>`).join('')||'<div class="tree-out">이 실습에서는 제공하지 않습니다.</div>'}</details>`;}).join('')}</nav></aside>`;}
 function neisRail(){return `<aside class="neis-rail" aria-label="바로 가기">${iconBtn('기본메뉴 및 승인사항','homeInbox','user','',apSide&&!P.side?'current':'')}${iconBtn('화면 메뉴','apMenuSwitch','list','',apSide||P.side?'':'current')}${iconBtn('실습 업무 진행 현황','progress','bell')}${iconBtn('메뉴 검색','menuSearch','search')}${iconBtn('즐겨찾기','favorites','star')}${iconBtn('개인설정','displayPrefs','gear','',P.side?'current':'')}${iconBtn('실습 도움말','manual','chat')}${iconBtn('맞춤','treeToggle','맞춤','','neis-fit')}</aside>`;}
 function neisTabs(){const curr=tabId(view);return `<footer class="neis-tabs"><div class="neis-worktabs" role="tablist" aria-label="열린 업무"><div class="neis-tab-home${curr==='home'?' current':''}"><button role="tab" aria-selected="${curr==='home'}" data-do="nav" data-value="home">초기화면</button></div>${visibleTabs().map(id=>`<div class="neis-tab${curr===id?' current':''}">${iconBtn(pinned.has(id)?'탭 고정 해제: '+tabName(id):'탭 고정: '+tabName(id),'pinTabInline',pinned.has(id)?'▣':'▫',id,'neis-tab-pin')}<button role="tab" aria-selected="${curr===id}" data-do="menuNav" data-value="${id}">${e(RD.title(id)||tabName(id))}</button>${iconBtn('탭 닫기: '+tabName(id),'tabClose','×',id,'neis-close')}</div>`).join('')}</div><div class="neis-tab-tools">${iconBtn('이전 탭','tabSlide','‹','-1')}${iconBtn('다음 탭','tabSlide','›','1')}${iconBtn('탭 아이템 전체 닫기','tabsClear','A')}${iconBtn('활성 탭 이외 닫기','tabsKeep','1')}${iconBtn('탭 목록','tabList','list')}${iconBtn('전체화면','screenFit','↗')}</div></footer>`;}
 function neisSteps(){const pre=preSteps.includes(view),list=pre?preSteps:calcSteps.includes(view)?calcSteps:[];if(!list.length)return '';const skips=B()&&!sem()?new Set(['rules','cuts','ties','absence']):new Set();return `<div class="neis-stepper ${pre?'lab-presteps':list.length===2?'two':''}" aria-label="업무 절차">${list.map((id,i)=>`${i?'<span class="step-arrow" aria-hidden="true">▸</span>':''}<button type="button" class="${id===view?'current':''}" data-do="nav" data-value="${id}"${id===view?' aria-current="step"':''}${skips.has(id)&&id!==view?' title="정기시험 자체 성적 산출에서는 생략합니다." disabled':''}>${ico(id==='cuts'?'copy':'doc','step-icon')}<span>${e(stepNames[id]).replaceAll('\n','<br>')}</span></button>`).join('')}</div>`;}
@@ -2220,9 +2283,9 @@ const intro=hideInstruction.has(view)?'':note?note():!custom&&(preSteps.includes
 const baseControls=foldQuery?'':neisSteps()+(custom?custom():neisFilter())+intro;const workHTML=RdContext.mark(workData());const controls=RdContext.header(RdContext.mark(baseControls),workHTML);
 return `<div class="neis-head"><h1>${e(RD.title(tabId(view))||S.headings[view]||name)}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(p+' › '+name)}">${ico('home')}<span>${P.theme().path?e(p)+' › ':'…'}${e(name)}</span></span>${view==='duty'?S.headTools():''}${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처','viewHelp','phone')}${iconBtn('온라인콘텐츠','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${view==='duty'?S.fold():view==='curPlan'?iconBtn('조회 영역 접기/펼치기','cfFold','▴'):(!custom&&extraScreens.get(view)?.subjectFree&&!intro)?'':iconBtn(foldQuery?'조회 조건 펼치기':'조회 조건 접기','foldQuery',foldQuery?'▾':'▴','','neis-query-head-toggle')}</div></div>${controls?`<div class="neis-query-block${custom?' lab-has-desktop-query':''}">${controls}</div>`:''}<div class="neis-data">${workHTML}</div>`;}
 function workspace(){return `<div style="zoom:${P.theme().scope?1:zoom};height:calc(100dvh / ${P.theme().scope?1:zoom})" class="neis-ui lab-desktop-ui ${P.shell()} ${S.titles[view]?'ds-mode':''}${inApproval()?' ap-mode':''}${trainingMode?' neis-training':''}" data-view="${e(view)}">${neisHeader()}<div class="neis-body${treeHidden?' tree-hidden':''}${railHidden?' rail-hidden':''}">${neisRail()}${neisTree()}${iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle')}<main class="neis-main"><div class="neis-scroll"><div class="neis-content" data-zoom="${P.theme().scope?zoom:1}">${S.scopeBar()}${view==='home'?realHome():RD.note()+neisWork()}</div></div></main>${neisTabs()}</div>${P.fitTools()}</div>`;}
-function initialView(){const id=location.hash.slice(1);if(!trainingMode&&!id&&view==='home')apSide=true;if(Object.hasOwn(names,id)||['curOpen','curCourseTeacher'].includes(id))go(id);else render();}
+function initialView(){const id=location.hash.slice(1);if(view==='home'&&!S.acting())apSide=true;if(Object.hasOwn(names,id)||['curOpen','curCourseTeacher'].includes(id))go(id);else render();}
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(Object.hasOwn(names,id)&&id!==view)go(id);});
-function render(){LinkLedger.pause();try{syncSent();clearRole();const scroll=$('.neis-scroll')?.scrollTop??0, center=$('.neis-worktabs')?.scrollLeft??0, tree=$('.neis-tree-scroll')?.scrollTop??0, roles=$('.neis-topnav')?.scrollLeft??0;app.innerHTML=workspace();for(const [which,at,prop] of [['.neis-scroll',scroll,'scrollTop'],['.neis-worktabs',center,'scrollLeft'],['.neis-tree-scroll',tree,'scrollTop'],['.neis-topnav',roles,'scrollLeft']]){const box=$(which);if(box)box[prop]=at;}applyStudentFilter();}finally{LinkLedger.resume()}}
+function render(){LinkLedger.pause();try{syncSent();clearRole();const scroll=$('.neis-scroll')?.scrollTop??0, center=$('.neis-worktabs')?.scrollLeft??0, tree=$('.neis-tree-scroll')?.scrollTop??0, roles=$('.neis-topnav')?.scrollLeft??0;app.innerHTML=workspace();LabDisplay.finish(app);for(const [which,at,prop] of [['.neis-scroll',scroll,'scrollTop'],['.neis-worktabs',center,'scrollLeft'],['.neis-tree-scroll',tree,'scrollTop'],['.neis-topnav',roles,'scrollLeft']]){const box=$(which);if(box)box[prop]=at;}applyStudentFilter();}finally{LinkLedger.resume()}}
 const locked=()=>!!fin().lock||!!stage().lock;
 const noBasis=()=>mk('산출기준 선택','<div class="empty">해당 업무에 사용할 산출기준이 없습니다. 학기말 전용 작업은 학기말 기준을 선택하세요.</div>',nav('basis'));
 const asName=id=>evals.find(a=>a.id===id)?.name??id;
@@ -2292,7 +2355,7 @@ const actions={
   resetPractice:()=>modal('실습을 처음부터 시작할까요?',`<p class="statusline">현재 탭에서 입력한 점수와 설정이 모두 비워집니다.</p><div class="toolbar">${btn('실습 초기화','resetConfirm','danger')}</div>`),
   resetConfirm:()=>{history.replaceState(null,'',pagesHome());location.reload();},
   openEvaluationPrep:()=>{go('evalConfig');treeOpen.add('정기시험/수행평가선행작업');render();},
-  practiceCoverage:()=>{const records=Object.entries(names).filter(([id])=>id!=='home');modal('실습 가능한 업무 목록',`<p class="statusline">실행할 수 있는 실습 화면입니다. 나이스 전체를 연결한 것이 아니며, 성적과 학생 자료는 모두 가상입니다. 입력 내용은 현재 탭에서만 유지됩니다.</p>${table(['분야','업무','이동'],records.map(([id,name])=>[e(viewArea(id)),e(name),viewVisible(id)?btn('실습 열기','menuExact','',false,id):'전체 메뉴 보기에서 이용']))}`);},
+  practiceCoverage:()=>{const records=Object.entries(names).filter(([id])=>id!=='home'&&LabDisplay.screen(id));modal('실습 가능한 업무 목록',`<p class="statusline">실행할 수 있는 실습 화면입니다. 나이스 전체를 연결한 것이 아니며, 성적과 학생 자료는 모두 가상입니다. 입력 내용은 현재 탭에서만 유지됩니다.</p>${table(['분야','업무','이동'],records.map(([id,name])=>[e(viewArea(id)),e(name),viewVisible(id)?btn('실습 열기','menuExact','',false,id):'전체 메뉴 보기에서 이용']))}`);},
   trainingGuide:()=>modal('12/02 연수 경로 안내',`<p class="statusline">연수자료의 실제 메뉴 경로입니다. 실습 사이트는 각 절차의 가상 예제를 제공합니다.</p>${table(['슬라이드','나이스 메뉴 경로'],trainingGuidePaths.map(([n,path],i)=>[e(n),e(path)+' · '+btn('모의 실습 열기','menuExact','',false,['duty','dataApproval','enrollment'][i])]))}<p class="statusline">2차시 Gemini Notebook과 Task 실습은 별도 서비스에서 진행합니다.</p>`),
   menuNav:id=>{if($('#modal').open)$('#modal').close();menuNavigate(id,true);},
   role:id=>{if(id==='업무분장설정업무'){clearRole();return go('duty')}if(hoverRole===id&&rolePinned)clearRole(true);else showRole(id,true);},
@@ -2314,7 +2377,7 @@ const actions={
   zoom:d=>{zoom=Math.min(1.2,Math.max(.85,Math.round((zoom+Number(d)*.05)*100)/100));render();},
   resetZoom:()=>{zoom=1;render();},
   starWork:()=>{if(stars.has(view)){stars.delete(view);toast('즐겨찾기에서 해제했습니다.');}else{stars.add(view);toast('즐겨찾기에 추가했습니다.');}render();},
-  favorites:()=>modal('즐겨찾기',table(['업무','이동'],[...stars].filter(viewVisible).map(id=>[e(names[id]),btn('열기','menuExact','',false,id)]),'업무 화면 오른쪽의 별 버튼으로 추가하세요.')),
+  favorites:()=>modal('즐겨찾기',table(['업무','이동'],[...stars].filter(id=>viewVisible(id)&&LabDisplay.screen(id)).map(id=>[e(names[id]),btn('열기','menuExact','',false,id)]),'업무 화면 오른쪽의 별 버튼으로 추가하세요.')),
   menuExact:id=>{if($('#modal').open)$('#modal').close();go(id);},
   menuSearch:()=>{modal('메뉴 검색',`<div class="filter">${field('메뉴명',input('neisSearch','','type="search" autocomplete="off" placeholder="예: 성적산출"'),'grow')}</div><div id="neisSearchResults"></div>`);drawMenuSearch();$('#neisSearch').focus();},
   progress:()=>{modal('실습 업무 진행 현황',table(['업무','현재 선택 과목','이동'],[['산출대상 등록',stage().items?'완료':'미등록',btn('열기','menuExact','',false,'items')],['성적산출',stage().result?'완료':'미산출',btn('열기','menuExact','',false,'calc')],['전체마감',fin().lock?'완료':'미마감',btn('열기','menuExact','',false,'close')]]));},
@@ -2406,7 +2469,7 @@ document.addEventListener('keydown',ev=>{const menu=ev.target.closest('.neis-rol
 document.addEventListener('focusout',ev=>{if(ev.target.closest('.neis-role-menu')&&hoverRole&&ev.relatedTarget&&!ev.relatedTarget.closest('.neis-role-menu')&&!ev.relatedTarget.closest('.neis-role-select'))clearRole();});
 document.addEventListener('change',ev=>{const id=ev.target.id,x=ev.target.value;if(id==='roleSelect'){if(x.startsWith('ds:'))return S.switchActor(x.slice(3));if(S.acting())S.switchActor('');if(x!=='가상고등학교')actions.role(x);return;}if(id==='program'){program=x;return;}if(id==='includeFilter'){includeFilter=x;applyStudentFilter();return;}if(id==='subject'){subject=x;studentId='';render();}else if(id==='basis'){basisId=x;render();}else if(id==='room'){room=Number(x);render();}else if(id==='student'){studentId=x;render();}else if(id==='newKind'){const name=$('#basisName');if(name)name.placeholder=x==='sem'?'예: 학기말':x?'예: '+asName(x):'';}});
 function applyStudentFilter(){if(view!=='students')return;document.querySelectorAll('.student-grid tbody tr[data-room]').forEach(r=>{const entered=r.querySelector('input')?.checked;r.hidden=Boolean(studentsRoom&&Number(r.dataset.room)!==studentsRoom||includeFilter==='in'&&!entered||includeFilter==='out'&&entered);});}
-function drawMenuSearch(){const q=($('#neisSearch')?.value??'').trim().replace(/\s/g,'').toLowerCase();const records=Object.entries(names).filter(([k,n])=>k!=='home'&&viewVisible(k)&&[n,tabName(tabId(k)),stepNames[k],paths[k],extraScreens.get(k)?.group].filter(Boolean).some(t=>t.replace(/\s/g,'').toLowerCase().includes(q)));const dst=$('#neisSearchResults');if(dst)dst.innerHTML=RD.search(q)||table(['업무','이동'],records.map(([id,n])=>[e(n),btn('열기','menuExact','',false,id)]),'검색 결과가 없습니다.');}
+function drawMenuSearch(){const q=($('#neisSearch')?.value??'').trim().replace(/\s/g,'').toLowerCase();const records=Object.entries(names).filter(([k,n])=>k!=='home'&&viewVisible(k)&&LabDisplay.screen(k)&&[n,tabName(tabId(k)),stepNames[k],paths[k],extraScreens.get(k)?.group].filter(Boolean).some(t=>t.replace(/\s/g,'').toLowerCase().includes(q)));const dst=$('#neisSearchResults');if(dst)dst.innerHTML=RD.search(q)||table(['업무','이동'],records.map(([id,n])=>[e(n),btn('열기','menuExact','',false,id)]),'검색 결과가 없습니다.');}
 document.addEventListener('input',ev=>{if(ev.target.id==='neisSearch')drawMenuSearch();});
 document.addEventListener('toggle',ev=>{const n=ev.target;if(!n.matches?.('.neis-tree details'))return;if(n.open)treeOpen.add(n.dataset.tree);else treeOpen.delete(n.dataset.tree);},true);
 
@@ -11900,7 +11963,7 @@ const labMenuReference = {
   const getCatalogRows=()=>levels.flatMap(area=>labMenuReference[area].flatMap(([group,refs])=>refs.map(name=>({area,group,name,id:available(area,group,name)?.[1]}))));
   function showCatalog(focus=''){
     const filters={all:'전체 상태',done:'실습 가능',remaining:'미구현'};
-    const all=getCatalogRows(),any=all.filter(r=>category==='all'||r.area===category),q=normalize(catalogQuery);
+    const all=getCatalogRows().filter(x=>!x.id||LabDisplay.screen(x.id)),any=all.filter(r=>category==='all'||r.area===category),q=normalize(catalogQuery);
     const match=any.filter(r=>(catalogFilter==='all'||(catalogFilter==='done')===!!r.id)&&(!q||normalize(r.area+' '+r.group+' '+r.name).includes(q)));
     const percent=domain=>domain.filter(r=>!!r.id).length+'/'+domain.length;
     const last=Math.max(0,Math.ceil(match.length/pageSize)-1);catalogPage=Math.min(last,Math.max(0,catalogPage));
@@ -12398,7 +12461,7 @@ const labMenuReference = {
     const maxPage = Math.max(0, Math.ceil(found.length / pageSize) - 1);
     page = Math.max(0, Math.min(page, maxPage));
     visible = found.slice(page * pageSize, (page + 1) * pageSize);
-    const scope = '<p class="hint"><strong>공개 가상 실습 · 로그인이나 관리자 권한 확인 없음</strong> · v5 연동판 · <a href="./v4.html#labAdmin" target="_blank" rel="noopener">v4 원본 비교</a> (새 탭, 자료 별도)<br>이 페이지의 자료는 지금 열린 탭에만 있습니다. 새로고침하거나 탭을 닫으면 입력이 초기화됩니다. 실제 학생·교원 정보를 입력하지 마세요.</p>';
+    const scope = '<p class="hint"><strong>가상 실습 · 실제 나이스 권한과 무관</strong> · v5 연동판 · <a href="./v4.html#labAdmin" target="_blank" rel="noopener">v4 원본 비교</a> (새 탭, 자료 별도)<br>이 페이지의 자료는 지금 열린 탭에만 있습니다. 새로고침하거나 탭을 닫으면 입력이 초기화됩니다. 실제 학생·교원 정보를 입력하지 마세요.</p>';
     const summary = mk('현재 탭의 실습 자료', line(`${grade}학년 ${term}학기 · 각 버튼의 숫자는 분야별 목록 행 수입니다. 모의 결재는 같은 자료에서 가져온 별도 집계이므로 전체 자료 수에 포함하지 않습니다.`)
       + `<div class="filter" role="group" aria-label="자료 분야">${scopeButton('all', all.length)}${Object.keys(domains).map(k => scopeButton(k, data[k].length)).join('')}</div>`
       + btn('승인사항 열기','homeInbox','',false,'상신함') + line('아직 저장하지 않았거나 화면에만 표시된 기본 예시는 집계하지 않습니다. 교육과정의 저장본에 기본 항목이 포함된 경우 함께 표시합니다.'));
@@ -12415,7 +12478,7 @@ const labMenuReference = {
     const tools = mk('실습 메뉴 및 전체 초기화', line(`구현된 실습 화면 ${menuCount.toLocaleString('ko')}개 · 위의 가상 자료 수와 별도입니다.`)
       + line('전체 초기화는 현재 탭의 모든 입력과 작업 상태를 되돌립니다. 다른 탭에는 영향을 주지 않습니다.'),
       btn('업무 실험실', 'experiment','primary') + btn('실습 메뉴 목록', 'practiceCoverage') + btn('현재 탭 전체 초기화', 'labAdminResetPrompt', 'danger'));
-    return scope + summary + mk('자료 목록', filters + shown + listing + paging + clearing) + tools;
+    return LabDisplay.banner() + scope + summary + mk('자료 목록', filters + shown + listing + paging + clearing) + tools;
   }
 
   function openConfirm(kind, key, title, body) {
@@ -15195,9 +15258,9 @@ X.documents=all;X.basicNames=()=>basic.slice();
 function belongs(d,k){if(k==='상신함')return d.owner===user&&!d.removed&&states.includes(d.status);if(k==='기결함')return d.status==='기결';if(k==='반려함')return d.status==='반려'&&d.owner===user&&!d.removed;if(k==='미결/협조함')return d.kind===k||d.status==='진행중'&&d.owner===user&&(d.routeHere||d.extCanAct||d.linked&&['close','attendance','guidance','curPlan'].includes(d.view)||d.view==='dataApproval'&&T().adminSim?.duty?.rows?.some(r=>r.id===d.rowId));return d.kind===k}
 const list=(k=box())=>all().filter(d=>belongs(d,k));
 const find=id=>all().find(d=>d.id===id);
-const toBox=kind=>{const key=keys[kinds.indexOf(kind)]||keys[0];$('#modal')?.close();treeHidden=false;railHidden=false;apSide=true;go(key)};
+const toBox=kind=>{const key=keys[kinds.indexOf(kind)]||keys.find(LabDisplay.approval);$('#modal')?.close();if(!key)return go('home');treeHidden=false;railHidden=false;apSide=true;go(key)};
 const exampleLink='<a class="ap-launch" href="?case=approval#apSent" target="_blank" rel="noopener">가상 결재 사례 열기</a>　<a class="ap-launch" href="?case=linked#close" target="_blank" rel="noopener">다른 업무에서 직접 상신</a>';
-approvalTree=()=>{const docs=all();return `<aside class="neis-tree ap-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-scroll"><div class="ap-caption">승인사항${iconBtn('승인사항 새로고침','apRefresh','↻')}</div>${kinds.map((k,i)=>{const count=docs.filter(d=>belongs(d,k)&&(![2,6].includes(i)||!d.read)).length;return `<button type="button" class="ap-box${box()===k?' current':''}" data-do="homeInbox" data-value="${k}" ${box()===k?'aria-current="page"':''}><span>${k}</span>${[0,4].includes(i)?'':`<b class="${count?'nonzero':''}">${count}</b>`}</button>`}).join('')}<div class="ap-caption basic">기본 메뉴${iconBtn('기본메뉴 설정','apBasic','gear')}</div>${basic.filter(k=>!group().hidden?.includes(k)).map(k=>RD.disabled()?`<details><summary>${k}</summary>${X.basic(k)}</details>`:RD.basicTree(k)).join('')}</div></aside>`};
+approvalTree=()=>{const docs=all(),showBoxes=LabDisplay.role('승인사항'),showBasic=LabDisplay.role('기본메뉴');return `<aside class="neis-tree ap-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-scroll">${showBoxes?`<div class="ap-caption">승인사항${iconBtn('승인사항 새로고침','apRefresh','↻')}</div>${kinds.map((k,i)=>{if(!LabDisplay.approval(keys[i]))return '';const count=docs.filter(d=>belongs(d,k)&&(![2,6].includes(i)||!d.read)).length;return `<button type="button" class="ap-box${inApproval()&&box()===k?' current':''}" data-do="homeInbox" data-value="${k}" ${inApproval()&&box()===k?'aria-current="page"':''}><span>${k}</span>${[0,4].includes(i)?'':`<b class="${count?'nonzero':''}">${count}</b>`}</button>`}).join('')}`:''}${showBasic?`<div class="ap-caption basic">기본 메뉴${iconBtn('기본메뉴 설정','apBasic','gear')}</div>${basic.filter(k=>LabDisplay.basic(k)&&!group().hidden?.includes(k)).map(k=>RD.disabled()?`<details><summary>${k}</summary>${X.basic(k)}</details>`:RD.basicTree(k)).join('')}`:''}${!showBoxes&&!showBasic?'<p class="hint">메뉴를 숨겼습니다. 관리자 실습에서 다시 표시할 수 있습니다.</p>':''}</div></aside>`};
 const opts=(arr,v)=>[...new Set(arr)].map(x=>o(x,x||'전체',v)).join('');
 const reads=()=>({area:val('apArea'),type:val('apType'),text:val('apName').trim(),start:val('apFrom'),end:val('apTo'),status:$('input[name="apState"]:checked')?.value||'전체'});
 const line=(l,h,req='')=>`<div class="ap-line"><label class="ap-key ${req}">${l}</label>${h}</div>`;
@@ -15233,8 +15296,8 @@ Object.assign(actions,{
  apSort:i=>{const u=ui();u.dir=u.sort===+i?-u.dir:1;u.sort=+i;render()},apPage:i=>{ui().page=Math.max(0,ui().page+Number(i));render()},
  apSettings:()=>modalOK(box()+'목록 필터 등',cols.map((s,i)=>`<label><input type="checkbox" id="apCol${i}" ${ui().hide.includes(i)?'':'checked'} ${i===1?'disabled':''}> ${s}</label>`).join(''),'apShowCols'),
  apShowCols:()=>{ui().hide=cols.map((_,i)=>i).filter(i=>!check('apCol'+i));$('#modal').close();render()},
- apBasic:()=>modalOK('기본메뉴 설정',basic.map((s,i)=>`<label><input type="checkbox" id="apMenu${i}" ${group().hidden?.includes(s)?'':'checked'}> ${s}</label>`).join(''),'apBasicSave'),
- apBasicSave:()=>{const hidden=basic.filter((_,i)=>!check('apMenu'+i));$('#modal').close();write(g=>g.hidden=hidden,'기본 메뉴를 설정했습니다.')},
+ apBasic:()=>modalOK('기본메뉴 설정',basic.map((s,i)=>`<label${LabDisplay.basic(s)?'':' hidden'}><input type="checkbox" id="apMenu${i}" ${group().hidden?.includes(s)?'':'checked'}> ${s}</label>`).join(''),'apBasicSave'),
+ apBasicSave:()=>{const hidden=basic.filter((s,i)=>LabDisplay.basic(s)?!check('apMenu'+i):group().hidden?.includes(s));$('#modal').close();write(g=>g.hidden=hidden,'기본 메뉴를 설정했습니다.')},
  apHelp:()=>modal('승인사항 실습 안내',`<p>상신함은 이 탭에서 올린 문서를 진행상태와 관계없이 모아 봅니다. 기간을 정하고 조회한 다음 문서명을 누르세요. 해당 업무에서 마감만 한 건은 상신이 아닙니다. 기결함과 반려함의 문서도 상신함 전체에 남습니다.</p><p>실제 화면과 대조: 상신함 메뉴, 조회 조건, 도구 이름, 표의 열. 다른 함의 상세 화면과 권한, 결재선, 회수·삭제 허용 기준은 가상 실습 규칙입니다. 회수는 상신을 철회합니다. 기결취소는 이전 결재 이력을 남기고, 새로 상신하면 별도 건입니다. 날짜 없는 예시에는 실습일을 사용합니다.</p><p>원본 업무에 별도 조건이 있으면 관련 업무에서 처리하세요. 실습 자료는 이 탭에서만 유지됩니다. ${exampleLink}</p>`),
  apDetail:id=>{const d=find(id);D(d,'다시 조회하세요.');modal(d.title,`<p>${e(d.area)} · ${e(d.type)} · ${e(d.status)}</p><p>기안자 ${e(d.owner)}　결재권자 ${e(d.actor)}　상신일 ${e(d.date)}</p>${d.psLine?'<p>상신 당시 결재선: '+e(d.psSteps||d.psLine.join(' → '))+(d.psKind?' · '+(d.psKind==='proxy'?'대결':'전결')+' '+e(d.psAgent||d.actor):'')+(d.psQueue?.length>1?' · '+(d.psAt+1)+'/'+d.psQueue.length+'단계':'')+'</p>':''}${rtapproval.detail(d)}<p>${e(d.reason||(!d.archived&&d.detail)||'')}</p><ol>${(d.history||[]).map(h=>`<li>${e(h)}</li>`).join('')}</ol>${d.linked&&!d.archived?btn('관련 업무 열기','openLinkedApproval','primary',false,d.id)+btn(T().inboxSim?.read?.[id]?'확인함':'원본 상세 보기','homeInboxDetail','',false,id):''}${d.archived?'<p>취소된 기결문서의 이력입니다.</p>':''}`)},
  apTool:a=>{const goto={line:'psLine',chief:'psChief',proxy:'psProxy',proxyList:'psStatus'};if(Object.hasOwn(goto,a))return go(goto[a]);
@@ -16130,7 +16193,7 @@ return function rtpersonalCompleted(u){
  function menuRows(){return Object.keys(screens).filter(id=>names[id]&&id!=='home').map(id=>{const area=viewArea(id),group=extraScreens.get(id)?.group||paths[id]||'성적처리',title=names[id];return {id,area,group,title,kind:RAW_MENU.spec[id]?.kind==='form'?'화면 실습':RAW_MENU.spec[id]?'연동 실습':X.pages.has(id)?'가상 확장':'기존 실습'};});}
  const normalize=s=>String(s).replace(/\s/g,'').toLowerCase();
  X.page('xDirectory','실습관리','전체 업무','전체 업무 찾기','업무명이나 메뉴 경로를 검색하고 이 탭에서 저장한 업무로 돌아갑니다.',()=>{
-  const all=menuRows(),q=screenQuery,rows=all.filter(x=>(!q.area||q.area===x.area)&&(!q.kind||q.kind===x.kind||q.kind==='저장 이력'&&touched.has(x.id))&&normalize([x.area,x.group,x.title,x.id].join(' ')).includes(normalize(q.q||'')));
+  const all=menuRows().filter(x=>LabDisplay.screen(x.id)),q=screenQuery;if(q.area&&!all.some(x=>x.area===q.area))q.area='';const rows=all.filter(x=>(!q.area||q.area===x.area)&&(!q.kind||q.kind===x.kind||q.kind==='저장 이력'&&touched.has(x.id))&&normalize([x.area,x.group,x.title,x.id].join(' ')).includes(normalize(q.q||'')));
   const start=Math.min(q.start||0,Math.max(0,Math.floor((rows.length-1)/20)*20));screenQuery.start=start;
   return mk('업무 목록 · '+rows.length+' / '+all.length,filter(choose('영역','xArea',Object.fromEntries(all.map(r=>[r.area,r.area])),q.area,'전체')+choose('범위','xKind',{'기존 실습':'기존 실습','가상 확장':'가상 확장','연동 실습':'연동 실습','화면 실습':'화면 실습','저장 이력':'저장한 업무'},q.kind,'전체')+field('검색어',input('xQ',q.q||'','maxlength="60" placeholder="메뉴명 또는 경로"'))+btn('조회','xQuery','primary')+btn('초기화','xReset'))+table(['업무 영역','그룹','화면','구분','이동'],rows.slice(start,start+20).map(x=>[e(x.area),e(x.group),e(x.title),x.kind,open(x.id)]),'검색 결과가 없습니다.'),open('xLog','저장 이력')+btn('실제 메뉴 대조표','openReferenceCatalog'),btn('이전','xPage','',start===0,'-20')+` ${1+start/20} / ${Math.max(1,Math.ceil(rows.length/20))} `+btn('다음','xPage','',start+20>=rows.length,'20'));
  });
@@ -16166,12 +16229,12 @@ const P=(()=>{
  const record=(id,op='열기')=>{if(!id||id==='home'||!names[id])return;events.unshift({at:stampNow(),area:viewArea(id),group:extraScreens.get(id)?.group||paths[id]||'성적처리',id,name:names[id],op});if(events.length>500)events.pop()};
  const page=(id,title,draw)=>{const section=menu.find(([n,v])=>v===id||Array.isArray(v)&&v.includes(id))[0];D(!screens[id],'개인설정 화면이 중복됩니다.');pages.set(id,title);names[id]=title;help[id]=['개인설정','가상 실습 탭에서만 적용합니다. 실제 정보나 인증번호를 입력하지 마세요.'];registerExtra(id,'개인설정',section,title,{training:true,subjectFree:true});screens[id]=()=>'<div class="ps-content">'+draw()+'</div>'};
  const item=(id,deep=false)=>`<button type="button" data-do="menuExact" data-value="${id}" class="${deep?'tree-leaf':'ps-direct'}${id===view?' current':''}" ${view===id?'aria-current="page"':''}>${e(names[id])}</button>`;
- function tree(){return `<aside class="neis-tree ps-tree" aria-label="왼쪽 업무 메뉴"><div class="ps-caption">개인설정</div><nav class="neis-tree-scroll" aria-label="개인설정">${menu.map(([n,d])=>typeof d==='string'?item(d):`<details data-ps-folder="${n}" ${openSet.has(n)?'open':''}><summary>${n}</summary><div>${d.map(k=>item(k,true)).join('')}</div></details>`).join('')}</nav></aside>`}
+ function tree(){const shown=menu.map(([label,v])=>[label,typeof v==='string'?v:v.filter(LabDisplay.personal)]).filter(([,v])=>typeof v==='string'?LabDisplay.personal(v):v.length);return `<aside class="neis-tree ps-tree" aria-label="왼쪽 업무 메뉴"><div class="ps-caption">개인설정</div><nav class="neis-tree-scroll" aria-label="개인설정">${shown.map(([n,d])=>typeof d==='string'?item(d):`<details data-ps-folder="${n}" ${openSet.has(n)?'open':''}><summary>${n}</summary><div>${d.map(k=>item(k,true)).join('')}</div></details>`).join('')}</nav></aside>`}
  document.addEventListener('toggle',ev=>{const t=ev.target,n=t.dataset?.psFolder;if(n&&t.isConnected)t.open?openSet.add(n):openSet.delete(n)},true);
  function enter(id){side=pages.has(id);if(side){openSet.add(extraScreens.get(id).group);treeHidden=railHidden=false;P.full=false;}else if(id!=='home'&&!inApproval())lastArea=viewArea(id);record(id);if(P.applyNav)P.applyNav(id)}
  function toggle(){if(side){treeHidden=!treeHidden}else{if(!apSide&&workArea!=='개인설정')lastArea=workArea;side=true;apSide=false;treeHidden=railHidden=false;P.full=false}
  // Swap only the navigation shell: unfinished entries in the active form survive this action.
- const host=$('.neis-ui'),body=$('.neis-body'),rail=$('.neis-rail'),treeBox=$('.neis-tree');if(!host||!rail||!body||!treeBox)return render();clearRole();host.classList.add('ps-mode');body.classList.toggle('tree-hidden',treeHidden);body.classList.remove('rail-hidden');rail.outerHTML=neisRail();treeBox.outerHTML=tree();const fold=$('.tree-toggle');if(fold)fold.outerHTML=iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle');}
+ const host=$('.neis-ui'),body=$('.neis-body'),rail=$('.neis-rail'),treeBox=$('.neis-tree');if(!host||!rail||!body||!treeBox)return render();clearRole();host.classList.add('ps-mode');body.classList.toggle('tree-hidden',treeHidden);body.classList.remove('rail-hidden');rail.outerHTML=neisRail();treeBox.outerHTML=tree();LabDisplay.finish(host);const fold=$('.tree-toggle');if(fold)fold.outerHTML=iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle');}
  function exit(){side=false;apSide=false;treeHidden=false;workArea=lastArea||'성적'}
  function pickRoute(d={}){const g=read(),kind=/인사|복무|급여|호봉|교원|세금|연말|연수/.test((d.area||'')+(d.title||''))||d.extModule==='hr'?'hr':/출결|출석/.test((d.title||'')+(d.docType||''))?'att':/성적|시험|분할/.test((d.area||'')+(d.title||''))?'grade':'other';const p=P.current?.('proxy',kind),c=P.current?.('chief',kind),old=g.proxy&&g.proxy.from<=X.today()&&X.today()<=g.proxy.to?g.proxy:null;const target=p||old||c;const actor=target?.name||g.chief||g.line?.[0]||staff[0].name;const saved=g.personalLines?.find(x=>x.id===g.activeLine),sequence=saved?.rows.map(r=>({name:staff.find(p=>p.id===r.id).name,kind:r.kind}))||[];
  const queue=target||g.chief?[{name:actor,kind:p||old?'대결':'전결'}]:sequence.length?sequence:[{name:actor,kind:'결재'}];
@@ -23548,7 +23611,7 @@ const RD=(()=>{
    current=k;byTab.set(t,k);selected(k);if(k.a.direct){P.side=false;apSide=true;}else if(!inApproval()&&!P.pages.has(id)){apSide=false;P.side=false;}
  }
  function open(n){const x=all[Number(n)];D(x&&screens[x.id],'연결된 업무가 없습니다.');if($('#modal')?.open)$('#modal').close();D(!trainingMode||viewVisible(x.id),'전체 메뉴로 전환한 후 해당 업무를 여세요.');D(!S.acting(),'담당자 실습을 종료한 후 메뉴를 여세요.');nextLeaf=x;menuNavigate(x.id,true);}
- function panel(r){const areas=areaRows.filter(a=>a.r===r);const group=a=>`<section class="neis-menu-group"><h2>${btn(a.name,'rdArea','',false,a.idx+':-1')}</h2><ul>${a.branches.map(b=>`<li>${btn(b.name,'rdArea','',false,a.idx+':'+b.i)}</li>`).join('')}</ul></section>`;
+ function panel(r){const areas=areaRows.filter(a=>a.r===r&&a.branches.some(LabDisplay.branch));const group=a=>`<section class="neis-menu-group"><h2>${btn(a.name,'rdArea','',false,a.idx+':-1')}</h2><ul>${a.branches.filter(LabDisplay.branch).map(b=>`<li>${btn(b.name,'rdArea','',false,a.idx+':'+b.i)}</li>`).join('')}</ul></section>`;
    return `<div class="neis-mega-inner rd-mega"><div class="neis-mega-top"><span>${e(r)}</span>${iconBtn('하위 메뉴 닫기','closeMega','×')}</div><div class="neis-group-row" style="--rdcols:${Math.min(5,areas.length)}">${areas.map(group).join('')}</div></div>`;
  }
  function area(value){const [i,k]=value.split(':').map(Number),a=areaRows[i];D(a&&!a.direct&&!disabled(),'업무 역할을 확인하세요.');const b=a.branches[k];clearRole();P.side=false;apSide=false;roleMenu=a.r;workArea=a.name;treeHidden=railHidden=false;selection={a,branch:b};treeOpen=new Set(b?[b.key]:[]);
@@ -23557,19 +23620,19 @@ const RD=(()=>{
  }
  const has=(list,x)=>list.some(k=>k===x||k.children&&has(k.children,x));
  const leafBtn=x=>`<button type="button" class="tree-leaf${current===x?' current':''}" data-do="rdOpen" data-value="${x.no}" ${current===x?'aria-current="page"':''} title="${e(x.path)}">${e(x.title)}</button>`;
- const sublist=(items,key)=>items.map((x,i)=>x.children?`<details class="rd-nested" data-tree="${key}f${i}" ${(treeOpen.has(key+'f'+i)||has(x.children,current))?'open':''}><summary>${e(x.title)}</summary>${sublist(x.children,key+'f'+i)}</details>`:leafBtn(x)).join('');
- const branch=b=>b.single?leafBtn(b.items[0]):`<details data-tree="${b.key}" ${treeOpen.has(b.key)||has(b.items,current)?'open':''}><summary${has(b.items,current)?' class="current"':''}>${e(b.name)}</summary>${sublist(b.items,b.key)}</details>`;
+ const sublist=(items,key)=>items.map((x,i)=>(x.children?!LabDisplay.branch({items:x.children}):!LabDisplay.route(x))?'':x.children?`<details class="rd-nested" data-tree="${key}f${i}" ${(treeOpen.has(key+'f'+i)||has(x.children,current))?'open':''}><summary>${e(x.title)}</summary>${sublist(x.children,key+'f'+i)}</details>`:leafBtn(x)).join('');
+ const branch=b=>!LabDisplay.branch(b)?'':b.single?leafBtn(b.items[0]):`<details data-tree="${b.key}" ${treeOpen.has(b.key)||has(b.items,current)?'open':''}><summary${has(b.items,current)?' class="current"':''}>${e(b.name)}</summary>${sublist(b.items,b.key)}</details>`;
  function side(){const a=parent();if(disabled()||P.side||apSide||!a||a.direct)return '';return `<aside class="neis-tree rd-tree" aria-label="왼쪽 업무 메뉴"><div class="neis-tree-caption"><strong title="${e(a.name)}">${e(a.name)}</strong>${iconBtn('교재 쪽별 찾기','nav','doc','manualGuideIndex','lab-tree-catalog')}${iconBtn('실제 메뉴 대조표','rdCatalog','list','','lab-tree-catalog')}</div><nav class="neis-tree-scroll">${a.branches.map(branch).join('')}</nav></aside>`;}
  const basicTree=k=>{const b=areaRows.find(a=>a.direct).branches.find(b=>b.name===k);return b?branch(b):'';};
  const note=()=>current?.limited?'<div class="rd-source-note" role="note">'+(current.limited==='미열림'?'이 역할에서는 원본 업무 탭이 열리지 않아 다른 역할의 동일 업무를 실습용으로 연결했습니다.':current.limited==='재확인제한'?'이번 원본 확인에서 상세 항목이 열리지 않아 앞서 확인한 화면과 가상 예시를 사용합니다.':'원본 상세 항목을 확인하지 못한 부분은 가상 예시입니다.')+'</div>':'';
  const searchList=(rows,offset=0,limit=35)=>table(['업무 경로','구분','이동'],rows.slice(offset,offset+limit).map(x=>[e(x.path)+(x.limited?' <small>· 원본 확인 제한</small>':''),e(x.id in spec?(spec[x.id].kind==='form'?'화면 실습':'연동 실습'):'기존 실습'),btn('열기','rdOpen','',false,String(x.no))]),'검색 조건과 일치하는 메뉴가 없습니다.');
  const match=(x,input)=>!input||normal(x.path).includes(normal(input))||normal(names[x.id]).includes(normal(input));
  const pagesize=35;
- function catalog(reset=false){if(reset){start=0;filter='';q='';status=''}const rows=all.filter(x=>(!trainingMode||trainingRoles.has(x.a.r)&&viewVisible(x.id))&&(!filter||x.a.r===filter)&&match(x,q)&&(!status||status===(spec[x.id]?.kind||'legacy')));const last=Math.max(0,(Math.ceil(rows.length/pagesize)-1)*pagesize);start=Math.min(start,last);
-  modal('실제 메뉴 대조표',`<div class="filter">${field('업무',sel('rdRole',o('','전체',filter)+[...roles,label].filter(r=>!trainingMode||trainingRoles.has(r)).map(r=>o(r,r,filter)).join('')))}${field('구분',sel('rdType',o('','전체',status)+options({legacy:'기존 실습',dedicated:'연동 실습',form:'화면 실습'},status)))}${field('검색어',input('rdLookup',q,'maxlength="80" placeholder="메뉴명·경로"'))}${btn('조회','rdFind','primary')}${btn('초기화','rdCatalog')}</div><p class="statusline">전체 ${all.length}개 경로 중 ${rows.length}개 · 같은 업무도 역할별로 구분합니다. 화면 실습은 조회 조건·표·도구를 가상 자료로 연습하며 원본 업무 규칙과 다를 수 있습니다.</p><div class="toolbar">${btn('이전','rdPage','',!start,'-1')} ${1+start/pagesize} / ${1+last/pagesize} ${btn('다음','rdPage','',start>=last,'1')}${btn('기존 교무 153개 대조표','openLegacyTable')}${btn('메뉴 연결 검사','catalogOpen','',false,'xInspect')}</div>`+searchList(rows,start,pagesize));}
+ function catalog(reset=false){if(reset){start=0;filter='';q='';status=''}const rows=all.filter(x=>LabDisplay.route(x)&&(!trainingMode||trainingRoles.has(x.a.r)&&viewVisible(x.id))&&(!filter||x.a.r===filter)&&match(x,q)&&(!status||status===(spec[x.id]?.kind||'legacy')));const last=Math.max(0,(Math.ceil(rows.length/pagesize)-1)*pagesize);start=Math.min(start,last);
+  modal('실제 메뉴 대조표',`<div class="filter">${field('업무',sel('rdRole',o('','전체',filter)+[...roles,label].filter(r=>(!trainingMode||trainingRoles.has(r))&&LabDisplay.role(r)).map(r=>o(r,r,filter)).join('')))}${field('구분',sel('rdType',o('','전체',status)+options({legacy:'기존 실습',dedicated:'연동 실습',form:'화면 실습'},status)))}${field('검색어',input('rdLookup',q,'maxlength="80" placeholder="메뉴명·경로"'))}${btn('조회','rdFind','primary')}${btn('초기화','rdCatalog')}</div><p class="statusline">전체 ${all.length}개 경로 중 ${rows.length}개 · 같은 업무도 역할별로 구분합니다. 화면 실습은 조회 조건·표·도구를 가상 자료로 연습하며 원본 업무 규칙과 다를 수 있습니다.</p><div class="toolbar">${btn('이전','rdPage','',!start,'-1')} ${1+start/pagesize} / ${1+last/pagesize} ${btn('다음','rdPage','',start>=last,'1')}${btn('기존 교무 153개 대조표','openLegacyTable')}${btn('메뉴 연결 검사','catalogOpen','',false,'xInspect')}</div>`+searchList(rows,start,pagesize));}
  const orig=actions.openReferenceCatalog,oldRole=actions.role,prevSwitch=actions.apMenuSwitch,prevTraining=actions.toggleTraining;
- Object.assign(actions,{rdOpen:open,rdArea:area,rdCatalog:()=>catalog(true),openReferenceCatalog:()=>catalog(true),openLegacyTable:orig,rdFind:()=>{q=val('rdLookup').trim();filter=val('rdRole');status=val('rdType');start=0;catalog()},rdPage:v=>{start=Math.max(0,start+(v==='1'?pagesize:-pagesize));catalog()},role:r=>{if(disabled())return oldRole(r);if(!r){clearRole();return}if(hoverRole===r&&rolePinned)clearRole(true);else showRole(r,true)},apMenuSwitch:()=>{if(!disabled()&&apSide&&selection&&!parent()?.direct){P.side=false;apSide=false;treeHidden=false;return render()}return prevSwitch()},toggleTraining:()=>{selection=current=nextLeaf=null;roleMenu='';apSide=false;workArea=view==='home'?'성적':viewArea(view);prevTraining();if(!trainingMode) {enter(view);render()}}});
- function search(v){if(disabled())return '';const hits=all.filter(x=>match(x,v)),seen=new Set(hits.map(x=>x.id));const old=Object.entries(names).filter(([id,t])=>id!=='home'&&!seen.has(id)&&(!v||[t,paths[id],stepNames[id]].some(a=>normal(a).includes(normal(v)))));return `<div class="statusline">메뉴 ${hits.length}건 · 실습 업무 ${old.length}건 ${btn('경로 전체 보기','rdSearchAll')}</div>`+(hits.length?searchList(hits,0,45):'')+(!hits.length||v?table(['그 외 실습 업무','이동'],old.map(([id,t])=>[e(t),btn('열기','menuExact','',false,id)])):'')}
+ Object.assign(actions,{rdOpen:open,rdArea:area,rdCatalog:()=>catalog(true),openReferenceCatalog:()=>catalog(true),openLegacyTable:orig,rdFind:()=>{q=val('rdLookup').trim();filter=val('rdRole');status=val('rdType');start=0;catalog()},rdPage:v=>{start=Math.max(0,start+(v==='1'?pagesize:-pagesize));catalog()},role:r=>{if(disabled())return oldRole(r);if(!r){clearRole();return}if(hoverRole===r&&rolePinned)clearRole(true);else showRole(r,true)},apMenuSwitch:()=>{if(!disabled()&&apSide&&selection&&!parent()?.direct){P.side=false;apSide=false;treeHidden=false;return render()}return prevSwitch()},toggleTraining:()=>{selection=current=nextLeaf=null;roleMenu='';apSide=false;workArea=view==='home'?'성적':viewArea(view);prevTraining();if(!trainingMode) {enter(view);render()}else if(view==='home'&&!S.acting()){apSide=true;treeHidden=false;render()}}});
+ function search(v){if(disabled())return '';const hits=all.filter(x=>LabDisplay.route(x)&&match(x,v)),seen=new Set(hits.map(x=>x.id));const old=Object.entries(names).filter(([id,t])=>id!=='home'&&!seen.has(id)&&LabDisplay.screen(id)&&(!v||[t,paths[id],stepNames[id]].some(a=>normal(a).includes(normal(v)))));return `<div class="statusline">메뉴 ${hits.length}건 · 실습 업무 ${old.length}건 ${btn('경로 전체 보기','rdSearchAll')}</div>`+(hits.length?searchList(hits,0,45):'')+(!hits.length||v?table(['그 외 실습 업무','이동'],old.map(([id,t])=>[e(t),btn('열기','menuExact','',false,id)])):'')}
  actions.rdSearchAll=()=>{q=val('neisSearch').trim();start=0;filter=status='';catalog()};
  document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='rdLookup'&&!ev.isComposing){ev.preventDefault();actions.rdFind()}});
  for(const r of Object.keys(groupsByRole))delete groupsByRole[r];
@@ -36894,6 +36957,7 @@ function flowPage(){
  const seen=new Set(),links=[];for(const b of document.querySelectorAll('main button[data-do]')){
    const act=b.dataset.do,txt=b.textContent.trim().replace(/\s+/g,' '),label=(act==='rdSort'?'열 정렬 · ':'')+(LinkLedger.buttonName(b)||txt),key=[act,txt,b.disabled].join('|');if(seen.has(key)||/^(?:viewHelp|manual|starWork|foldQuery|closeInstruction|experiment|rtLinks)$/.test(act))continue;seen.add(key);
    const jump=()=>{/* wave4-wmovehelp */
+   if(act==='labMenuEdit')return ['이 탭의 역할별 업무, 승인사항, 기본 메뉴, 개인설정 및 화면 도구','설정 적용을 누르면 선택한 메뉴만 표시합니다. 업무 권한과 자료는 변경하지 않습니다.','관리자 실습 또는 초기화면에서 표시를 확인합니다.','취소로 선택을 버리거나 전체 표시 후 설정 적용으로 복원합니다. 새로고침하면 초기화됩니다.','LabDisplay · labMenuEdit'];
    const dest=b.dataset.value,course=act==='cfFromLink'||act==='nav'&&['curOpen','curCourseTeacher'].includes(dest);
    if(course){const stage=act==='cfFromLink'&&dest==='enroll'?'수강생 편성':act==='cfFromLink'&&dest==='plan'?'편제 및 시간배당':'과목 개설';return ['이동 버튼에 지정된 편성 단계','2학기 실습으로 전환하고 진행 중인 편성 입력을 초기화합니다. 등록을 실행하지 않습니다.','편제및과목개설관리 › '+stage,'이동 전 입력을 저장하세요. 다른 업무 탭으로 돌아가도 원장 자료는 남습니다.','cfFromLink · cfUI.step · curPlan']}
    if(act==='nav'&&dest&&Object.hasOwn(names,dest))return ['연결된 메뉴와 현재 역할의 화면 접근 범위','화면 이동입니다. 이 버튼만으로 등록·승인·삭제하지 않습니다.',names[dest],'역할이나 연수 메뉴 설정에 따라 이동이 제한될 수 있습니다. 입력 중인 내용은 먼저 저장하세요.','actions.nav · go · '+dest];
@@ -36918,7 +36982,7 @@ function casesView(){
 const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
 const areaOf=k=>extraScreens.get(k)?.area||viewArea(k);
 function listView(){
-  const filtered=pages.filter(k=>(!area||areaOf(k)===area)&&norm([names[k],k,areaOf(k),extraScreens.get(k)?.group,help[k]?.[1],...manuals(k).map(p=>p.doc+p.page+' '+p.topic)].join(' ')).includes(norm(query)));
+  const filtered=pages.filter(k=>LabDisplay.screen(k)&&(!area||areaOf(k)===area)&&norm([names[k],k,areaOf(k),extraScreens.get(k)?.group,help[k]?.[1],...manuals(k).map(p=>p.doc+p.page+' '+p.topic)].join(' ')).includes(norm(query)));
   return `<div id="ex-results"><p class="ex-note">${filtered.length}개 화면 · 선택하면 현재 탭의 가상 자료로 엽니다. 저장하지 않은 입력은 사라질 수 있습니다.</p>${filtered.map(k=>`<div class="ex-entry"><small>${e(areaOf(k))}</small><div><b>${e(names[k])}</b><p>${e(help[k]?.[1]||'화면에서 조회 조건을 확인하세요.')}</p>${pageTips(k)}</div>${labButton('열기','open',k)}</div>`).join('')||'검색 조건을 바꿔 보세요.'}</div>`;
 }
 function controlsView(){
@@ -36958,6 +37022,138 @@ function openLab(section){
 }
 actions.experiment=openLab;actions.rtLinks=()=>openLab('flow');
 if(showOnLoad)queueMicrotask(()=>openLab());
+})();
+
+/* Display preferences are in memory only. Never change the underlying catalogue, grants, or exercise records. */
+const LabDisplay=(()=>{
+  let hidden=new Set();
+  const clean=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\s›>]+/g,'');
+  const tools={
+    directory:['전체 업무','.neis-top-actions [data-do="catalogOpen"],.lab-home-shortcuts [data-do="catalogOpen"]'],
+    links:['자료 연결','.neis-top-actions [data-do="rtLinks"]'],
+    experiment:['실험실','.neis-top-actions [data-do="experiment"]'],
+    training:['연수 메뉴','.neis-top-actions [data-do="toggleTraining"][aria-pressed="false"],.lab-home-shortcuts [data-do="toggleTraining"]'],
+    select:['나의 업무','.neis-role-select'],
+    tutorial:['튜토리얼','.neis-top-actions [data-do="manual"],.neis-home [data-do="manual"]'],
+    zoom:['화면 확대·축소','.neis-top-actions [data-do="zoom"]'],
+    reset:['현재 탭 실습 초기화','.neis-top-actions [data-do="resetPractice"]'],
+    reference:['실제 메뉴 대조표','.lab-home-shortcuts [data-do="openReferenceCatalog"],.neis-training-home [data-do="openReferenceCatalog"],.neis-tree-caption [data-do="rdCatalog"],.neis-tree-caption [data-do="openReferenceCatalog"]'],
+    progress:['실습 업무 진행 현황','.neis-rail [data-do="progress"]'],
+    search:['메뉴 검색','.neis-rail [data-do="menuSearch"]'],
+    favorites:['즐겨찾기','.neis-rail [data-do="favorites"]'],
+    help:['실습 도움말','.neis-rail [data-do="manual"]']
+  };
+  const groups=new Map(),byScreen=new Map(),byRole=new Map(),nodes=[],entries=[];
+  const make=(label,parent=null,key='')=>{
+    const node={label,parent,key,children:[],keys:[],i:nodes.length,path:parent?.path?[...parent.path,label]:[label]};
+    nodes.push(node);if(parent)parent.children.push(node);return node;
+  };
+  const root=make('모든 메뉴');root.path=[];
+  function add(parts,key,id,role){
+    let parent=root;
+    for(const name of parts.slice(0,-1)){
+      const k=parent.i+':'+name;
+      if(!groups.has(k))groups.set(k,make(name,parent));
+      parent=groups.get(k);
+    }
+    const n=make(parts.at(-1),parent,key);entries.push(n);
+    n.text=clean(parts.join(' '))+(key.startsWith('r')?' m'+String(+key.slice(1)+1).padStart(4,'0'):'');
+    for(let p=n;p;p=p.parent)p.keys.push(key);
+    if(id){const k=tabId(id);if(!byScreen.has(k))byScreen.set(k,[]);byScreen.get(k).push({key,role})}
+  }
+  // Route numbers, not titles, distinguish identically named menus for separate roles.
+  for(const x of RD.all){
+    const parts=x.path.split(' › ');
+    if(parts.length>2&&parts.at(-1)===parts.at(-2))parts.splice(-2,1);
+    add(parts,'r'+x.no,x.id,x.a.r);
+  }
+  for(const [id,label] of Object.entries(apViews))add(['승인사항',label],'a'+id,id,'승인사항');
+  for(const [id,label] of P.pages){const folder=extraScreens.get(id)?.group;add(['개인설정',...(!folder||folder===label?[]:[folder]),label],'p'+id,id,'개인설정')}
+  for(const [key,[label]] of Object.entries(tools))add(['화면 도구',label],'t'+key,null,'화면 도구');
+  for(const n of root.children)byRole.set(n.label,n);
+  const any=keys=>keys.some(k=>!hidden.has(k));
+  const role=r=>!hidden.size||!byRole.has(r)||any(byRole.get(r).keys);
+  const route=x=>!hidden.has('r'+x.no);
+  const branch=b=>!hidden.size||b.items.some(function visible(x){return x.children?x.children.some(visible):route(x)});
+  function screen(id,r=''){
+    if(!hidden.size||id==='labAdmin'||id==='home')return true;
+    if(id==='xDirectory'&&hidden.has('tdirectory'))return false;
+    const options=byScreen.get(tabId(id));if(!options)return true;
+    const scoped=r&&options.some(x=>x.role===r);
+    return options.some(x=>(!scoped||x.role===r)&&!hidden.has(x.key));
+  }
+  const personal=id=>!hidden.has('p'+id), approval=id=>!hidden.has('a'+id);
+  const basic=k=>!hidden.size||!byRole.get('기본메뉴')?.children.find(n=>n.label===k&& !any(n.keys));
+  function finish(host){
+    if(!hidden.size||!host?.querySelectorAll)return;
+    if(RD.disabled())for(const item of host.querySelectorAll('.ap-tree details [data-do="catalogOpen"]'))if(!screen(item.dataset.value,'기본메뉴'))item.remove();
+    for(const [key,[,selector]] of Object.entries(tools))if(hidden.has('t'+key))host.querySelectorAll(selector).forEach(el=>el.remove());
+    if(!role('개인설정'))host.querySelector('.neis-rail [data-do="displayPrefs"]')?.remove();
+    if(!role('승인사항')&&!role('기본메뉴'))host.querySelector('.neis-rail [data-do="homeInbox"]')?.remove();
+    if(view==='home'){
+      for(const b of host.querySelectorAll('.neis-training-home [data-do="nav"],.neis-home td [data-do="nav"]'))if(!screen(b.dataset.value))(b.closest('tr')||b).remove();
+      if(!screen('evalConfig'))host.querySelector('.neis-training-home [data-do="openEvaluationPrep"]')?.remove();
+    }
+    if(!S.acting()&&!host.querySelector('.neis-role-row [data-do="role"]'))host.querySelector('.neis-role-scroll')?.remove();
+  }
+  function banner(){
+    const count=RD.roles.filter(role).length;
+    return `<section class="lm-banner" aria-label="메뉴 표시 관리"><div><strong>메뉴 표시 관리</strong><span>상단 업무 ${count}/${RD.roles.length}개 표시${hidden.size?' · 숨긴 항목 '+hidden.size.toLocaleString('ko')+'개':''}</span><p>역할과 하위 메뉴를 숨기거나 다시 표시합니다. 현재 탭에만 적용됩니다.</p></div>${btn('메뉴 표시 설정','labMenuEdit','primary')}</section>`;
+  }
+  actions.labMenuEdit=()=>{
+    D(view==='labAdmin','관리자 실습에서 설정하세요.');
+    const draft=new Set(hidden);let level=root;
+    modal('메뉴 표시 설정',`<div id="lm-settings">
+      <p class="lm-help">체크를 해제하면 메뉴가 숨겨집니다. 오른쪽 화살표를 누르면 하위 메뉴를 고를 수 있습니다.</p>
+      <div class="lm-query"><input id="lm-find" type="search" maxlength="80" autocomplete="off" aria-label="메뉴 이름 또는 경로 검색" placeholder="메뉴 이름 또는 경로 검색"><label><input type="checkbox" id="lm-only"> 숨긴 메뉴만</label></div>
+      <div id="lm-path"></div><div id="lm-options" tabindex="-1"></div>
+      <div class="lm-note">현재 탭의 표시만 바뀝니다. 권한·자료·열린 탭은 유지되며 새로고침하면 초기화됩니다.</div>
+      <div class="lm-actions"><button class="button" type="button" id="lm-restore">전체 표시</button><span id="lm-count" role="status"></span><button class="button" type="button" id="lm-cancel">취소</button><button type="button" class="button primary" id="lm-apply">설정 적용</button></div>
+    </div>`);
+    const dialog=$('#modal'),el=$('#lm-settings'),list=$('#lm-options'),finder=$('#lm-find'),only=$('#lm-only'),path=$('#lm-path');
+    const active=()=>dialog.open&&el.isConnected&&view==='labAdmin';
+    const count=n=>n.keys.reduce((v,k)=>v+Number(!draft.has(k)),0);
+    const attr=(id,title)=>`<button type="button" data-lm-go="${id}" class="lm-link">${e(title)}</button>`;
+    function paint(reset=false,focus=-1){
+      const q=clean(finder.value),isSearch=!!q,atTop=level===root,old=list.scrollTop;
+      const contains=n=>!only.checked||n.keys.some(k=>draft.has(k));
+      const rows=isSearch?entries.filter(n=>n.text.includes(q)&&contains(n)):level.children.filter(contains);
+      const trail=[];for(let n=level;n&&n!==root;n=n.parent)trail.unshift(n);
+      path.innerHTML=isSearch?attr(0,'모든 메뉴')+`<span>검색 결과 ${rows.length.toLocaleString('ko')}개</span>`:atTop?'':attr(0,'모든 메뉴')+trail.map(n=>'<span aria-hidden="true">›</span>'+(n===level?`<strong>${e(n.label)}</strong>`:attr(n.i,n.label))).join('');
+      const row=n=>{
+        const visible=count(n),total=n.keys.length,part=visible>0&&visible<total,group=n.children.length>0,title=isSearch?n.path.join(' › '):n.label;
+        return `<div class="lm-row${visible?'':' lm-off'}"><label><input type="checkbox" data-lm-index="${n.i}" aria-label="${e(title)}" ${visible===total?'checked':''}${part?' data-partial':''}><span>${isSearch?'<small>'+e(n.path.slice(0,-1).join(' › '))+'</small>':''}${e(n.label)}</span></label>${group?`<button type="button" data-lm-go="${n.i}" aria-label="${e(n.label)} 하위 메뉴" title="하위 메뉴 선택"><span>${visible}/${total}</span><b aria-hidden="true">›</b></button>`:visible?'':'<small>숨김</small>'}</div>`;
+      };
+      const section=(title,ns)=>ns.length?`<section><h3>${title}</h3><div class="lm-grid">${ns.map(row).join('')}</div></section>`:'';
+      list.innerHTML=!rows.length?`<p class="lm-empty">${isSearch?'일치하는 메뉴가 없습니다.':'숨긴 메뉴가 없습니다.'}</p>`:isSearch?`<div class="lm-results">${rows.map(row).join('')}</div>`:atTop?section('상단 업무',rows.filter(n=>RD.roles.includes(n.label)))+section('왼쪽 메뉴 및 화면 도구',rows.filter(n=>!RD.roles.includes(n.label))):section('하위 메뉴',rows);
+      list.querySelectorAll('input[data-partial]').forEach(input=>input.indeterminate=true);
+      $('#lm-count').textContent='숨김 '+draft.size.toLocaleString('ko')+'개';
+      $('#lm-restore').disabled=!draft.size;
+      list.scrollTop=reset?0:old;
+      if(focus!==-1)(list.querySelector('[data-lm-index="'+focus+'"]')||list).focus({preventScroll:true});
+    }
+    finder.addEventListener('input',()=>paint(true));only.addEventListener('change',()=>paint(true));
+    el.addEventListener('click',ev=>{
+      const link=ev.target.closest('[data-lm-go]');if(!link||!active())return;
+      level=nodes[Number(link.dataset.lmGo)]||root;finder.value='';paint(true);list.focus({preventScroll:true});
+    });
+    list.addEventListener('change',ev=>{
+      const box=ev.target.closest('input[data-lm-index]');if(!box||!active())return;
+      const n=nodes[Number(box.dataset.lmIndex)];if(!n)return;
+      for(const key of n.keys)if(box.checked)draft.delete(key);else draft.add(key);
+      paint(false,n.i);
+    });
+    $('#lm-restore').onclick=()=>{draft.clear();level=root;only.checked=false;finder.value='';paint(true)};
+    $('#lm-cancel').onclick=()=>dialog.close();
+    $('#lm-apply').onclick=()=>{
+      if(!active())return;
+      hidden=new Set(draft);dialog.close();render();
+      $('[data-do="labMenuEdit"]')?.focus({preventScroll:true});
+      toast(hidden.size?'메뉴 표시 설정을 적용했습니다. 숨긴 항목 '+hidden.size.toLocaleString('ko')+'개':'관리자 실습에서 숨긴 메뉴를 모두 표시합니다.');
+    };
+    paint(true);list.focus({preventScroll:true});
+  };
+  return {banner,finish,role,route,branch,screen,approval,personal,basic,active:()=>!!hidden.size};
 })();
 
 initialView();
@@ -37230,7 +37426,7 @@ initialView();
   const proxies = new Map();
   const originals = new WeakMap();
   const scope = () => modal?.open ? modal : app;
-  const inScope = control => Boolean(control?.isConnected && scope().contains(control));
+  const inScope = control => Boolean(control?.isConnected && scope().contains(control) && !control.closest('#lm-settings'));
   const tokens = el => (el?.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
 
   function clearDescription() {
@@ -37341,7 +37537,7 @@ initialView();
   // A native disabled control cannot receive Tab focus. Its adjacent proxy is in the
   // tab order but cannot activate the control and does not change its layout or state.
   function addProxy(control) {
-    if (proxies.has(control)) return;
+    if (proxies.has(control) || control.closest('#lm-settings')) return;
     const proxy = document.createElement('span');
     proxy.className = proxyClass;
     proxy.tabIndex = 0;
