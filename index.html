@@ -1953,6 +1953,179 @@ body:has(.neis-role-menu.expanded) #lab-context-tooltip{display:none!important}
 .neis-ui .bp-auth-source label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
 .neis-ui .neis-data .filter .bp-auth-source input[type=radio]{appearance:auto;flex:none;width:15px;min-width:15px;max-width:15px;height:15px;min-height:15px;margin:0;padding:0;border-radius:50%;accent-color:#284777;cursor:pointer}
 </style>
+<style id="school-profile-ui">
+/* School profile only. Keep the practice identity and the user's own active role. */
+#app .neis-ui.lab-desktop-ui[data-view="si0_0"]{
+ --neis-ink:#172f57;--neis-blue:#3772ff;--neis-active:#1644d8;--si-line:#e3e5e6;--si-dim:#eef0f5;--si-font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ color:var(--neis-ink);font-family:var(--si-font);letter-spacing:0;
+ & .neis-content{padding:15px 25px 22px}
+ & .neis-head{margin:0 0 26px;min-height:30px;gap:7px;flex-wrap:nowrap}
+ & .neis-head h1{padding:0 0 0 14px;margin:0;color:var(--neis-ink);font:700 20px/30px var(--si-font);letter-spacing:-.5px;white-space:nowrap;flex-shrink:0}
+ & .neis-head h1:before{top:9.5px;left:0;width:5px;height:11px;border-radius:2px;background:#3772ff}
+ & .neis-head-tools{gap:0;flex-wrap:nowrap;align-items:center;scrollbar-width:none}
+ & .neis-head-tools :is(button,.neis-breadcrumb){display:inline-flex;align-items:center;justify-content:center;padding:0;width:36px;min-width:36px;height:30px;min-height:30px;color:#243a65;font:400 13px/1 var(--si-font);background:#fff;border:1px solid #c5ccda;border-inline-start:0;border-radius:0;box-shadow:none}
+ & .neis-head-tools .neis-breadcrumb{border:1px solid #9cbcff;border-radius:4px;gap:4px;padding:0 10px;margin-right:10px;width:auto;min-width:128px;max-width:245px}
+ & .neis-head-tools .neis-breadcrumb svg{color:#6899f7}
+ & .neis-head-tools button:first-of-type{border-left:1px solid #c5ccda;border-radius:4px 0 0 4px;position:relative;font:400 12px/1 var(--si-font)}
+ & .neis-head-tools button:first-of-type:after{content:'';position:absolute;box-sizing:border-box;border:1px solid currentColor;width:15px;height:15px;line-height:14px;font-size:12px;border-radius:50%}
+ & .neis-head-tools button:last-child{border-radius:0 4px 4px 0}
+ & .neis-head-tools button:hover{background:#eef4ff;color:#1644d8}
+ & .neis-head-tools svg{width:18px;height:18px;stroke-width:1.45}
+ & .neis-head-tools button.starred svg{fill:#ffd75a}
+ & #siXPanel{display:block;margin:0;padding:0;background:white;color:var(--neis-ink);font:400 13px/1.2 var(--si-font);min-width:0}
+ & .si-block{display:block;border:0;margin:0;padding:0;background:white;min-width:0;max-width:100%;box-shadow:none;border-radius:0}
+ & .si-block+.si-block{margin-top:10px}
+ & .si-band{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-bottom:10px;min-height:30px}
+ & .si-band h2{margin:0;padding:0;color:var(--neis-ink);font:700 18px/20px var(--si-font);letter-spacing:-.45px;white-space:nowrap;text-align:left;border:none}
+ & .si-buttons{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+ & .si-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;flex:none;gap:4px;height:30px;min-height:30px;min-width:39px;width:auto;padding:0 7px;border:1px solid transparent;box-shadow:none;border-radius:4px;background:#3772ff;color:white;cursor:pointer;font:500 13px/1 var(--si-font);letter-spacing:normal;white-space:nowrap}
+ & .si-btn[data-do="siXHistory"]{min-width:63px}
+ & .si-btn.si-dark{background:#2a3b64}
+ & .si-btn.si-search{width:30px;min-width:30px;padding:0}
+ & .si-search svg{width:22px;height:22px;stroke-width:1.25}
+ & .si-btn.si-en{width:50px;min-width:40px}
+ & .si-btn:hover{filter:brightness(.89)}
+ & .si-btn:active{filter:brightness(.79)}
+ & .si-sheet{margin:0;padding:0;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#a9b9cd #f2f5fa;border:0;background:white;overscroll-behavior-inline:contain}
+ & .si-sheet table{display:block;width:100%;margin:0;min-width:100%;padding:0;color:#172f57;box-shadow:none;border:0;border-collapse:separate;border-spacing:0;table-layout:fixed;font:400 13px/1.1 var(--si-font)}
+ & .si-sheet tbody{display:grid;position:relative;grid-auto-rows:40px;grid-template-columns:110px 120px minmax(166px,1fr) 120px minmax(98px,1fr) 120px minmax(152px,1fr);min-width:886px}
+ & .si-sheet tbody:before{content:'';position:absolute;inset:0 0 auto;z-index:3;border-top:1px solid #2b2f37;pointer-events:none}
+ & .si-ops tbody{grid-template-columns:110px repeat(3,120px minmax(120px,1fr));min-width:830px}
+ & .si-sheet tr{display:contents;background:none}
+ & .si-sheet :is(th,td){position:static;display:flex;align-items:center;justify-content:center;height:auto;min-height:0;min-width:0;max-width:none;margin:0;padding:0 4px;border-radius:0;border:0;border-bottom:1px solid var(--si-line);color:#172f57;text-align:center;background:var(--si-dim);font:600 13px/1.1 var(--si-font);letter-spacing:0;white-space:nowrap;box-shadow:none}
+ & .si-sheet th.si-group{grid-row:span 8;border-right:1px solid var(--si-line)}
+ & .si-ops th.si-group{grid-row:span 3}
+ & .si-sheet th.si-required{background:#f9ebef;color:#b8264c;font-weight:700}
+ & .si-sheet td{background:#fff;padding:0 5px;font-weight:400;justify-content:flex-start;text-align:left}
+ & .si-sheet td[colspan="3"]{grid-column:span 3}
+ & .si-sheet td[colspan="5"]{grid-column:span 5}
+ & .si-cell{display:flex;align-items:center;gap:6px;width:100%;min-width:0;white-space:nowrap;line-height:1.25;min-height:30px}
+ & .si-ops .si-cell{justify-content:center}
+ & .si-cell :is(input[type=text],select){display:block;min-width:0;max-width:none;width:100%;flex:1 1 0;min-height:30px;height:30px;padding:0 6px;margin:0;color:#172f57;background:#fff;font:400 13px/1.2 var(--si-font);border-radius:4px;border:1px solid #6d7074;box-shadow:none;letter-spacing:normal;text-overflow:clip}
+ & .si-cell input[readonly]{cursor:default}
+ & .si-cell input::-webkit-calendar-picker-indicator{display:none!important}
+ & .si-cell input[list]:hover{border-color:#3772ff}
+ & .si-cell input[list]:is(:focus,:hover)::-webkit-calendar-picker-indicator{display:inline-block!important;opacity:.65;cursor:pointer}
+ & .si-cell #siXZip{flex:1 1 120px;text-align:center}
+ & .si-cell #siXStreetBase{flex:1 1 50%}
+ & .si-cell #siXDetail{flex:1 1 50%}
+ & .si-ops .si-cell :is(input[type=text],select){text-align:center}
+ & .si-picker{position:relative;display:flex;width:100%;min-width:0}
+ & .si-picker select{appearance:none;padding-right:19px;text-align-last:center;cursor:pointer}
+ & .si-picker select:disabled{background:#f5f5f5;opacity:1;border-color:#e3e5e6;cursor:default;color:#71757b}
+ & .si-picker:after{position:absolute;content:'';right:8px;top:9px;width:7px;height:7px;border:solid #85888b;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+ & .si-picker.si-must:before{content:'';position:absolute;left:3px;top:3px;border:3px solid transparent;border-top-color:#f05d69;border-left-color:#f05d69;pointer-events:none}
+ & .si-radios{width:100%;min-width:0;display:flex;gap:9px;align-items:center;justify-content:flex-start}
+ & .si-radios label{display:inline-flex;align-items:center;flex-shrink:0;gap:5px;min-height:26px;cursor:pointer;font:400 13px/1.2 var(--si-font);letter-spacing:0}
+ & .si-radios input[type=radio]{appearance:none;display:inline-block;flex:none;min-width:18px;max-width:18px;width:18px;min-height:18px;height:18px;border-radius:50%;padding:0;margin:0;border:1px solid #f25b79;background:white;box-shadow:none;cursor:pointer}
+ & .si-radios input[type=radio]:checked{border:6px solid #f25978}
+ & .si-cell :is(select,input[type=text]):focus{outline:1px solid #3772ff;outline-offset:0;border-color:#3772ff}
+ & .si-profile :is(.si-btn,input[type=radio],.si-sheet):focus-visible{outline:2px solid #1f53c8;outline-offset:1px}
+}
+#modal .si-log,#modal .si-address{max-width:100%;min-width:min(600px,68vw)}
+#modal .si-address .filter{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+#modal .si-address input{margin-left:5px}
+#modal .si-log :is(td,th){padding:8px 12px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#app .neis-ui.lab-desktop-ui[data-view="si0_0"]{
+ & .si-sheet :is(th,td){z-index:auto}
+ & .neis-infobar{background:#3772ff}
+ & .neis-role-menu{border-color:#6d7074}
+ & .neis-rail{background:#eef3fb;gap:8px;padding:8px 5px;border-right:1px solid #e3e5e6}
+ & .neis-rail button:not(.neis-fit){width:40px;height:40px;min-height:40px;color:#2a3b64;border-color:#dddfe3;position:relative;border-radius:4px}
+ & .neis-rail button.current{background:#3772ff;color:white;border-color:#3772ff}
+ & .neis-rail button:not(.neis-fit):hover{background:#dbe8ff;color:#1644d8}
+ & .neis-rail button svg{width:26px;height:26px;stroke-width:1.45}
+ & .neis-rail .neis-fit{display:none}
+ & .neis-body>.tree-toggle{background:#283771}
+ & .neis-tree.rd-tree:has(.tree-leaf.current){grid-template-rows:minmax(0,1fr);border-color:#6d7074}
+ & .neis-tree.rd-tree:has(.tree-leaf.current) .neis-tree-caption{display:none}
+ & .rd-tree .neis-tree-scroll details{border-bottom:1px solid #e3e5e6}
+ & .rd-tree .neis-tree-scroll details[open]{padding-bottom:6px}
+ & .rd-tree .neis-tree-scroll details>summary{display:flex;align-items:center;padding:0 30px 0 10px;color:#172f57;background:#fff;font:700 14px/1.2 var(--si-font);letter-spacing:-.3px;min-height:31px;height:31px;border:0}
+ & .rd-tree .neis-tree-scroll details[open]>summary{background:#eef3fb;color:#1644d8;border-bottom:1px solid #e3e5e6;min-height:32px;height:32px;margin-bottom:6px}
+ & .rd-tree .neis-tree-scroll details>summary:after{right:17px}
+ & .rd-tree details .tree-leaf,& .rd-tree details .tree-leaf.current{min-height:29.4px;padding:5px 9px 5px 16px;line-height:19.4px;font:400 13.5px/19.4px var(--si-font);letter-spacing:0;color:#172f57;background:#fff;box-shadow:none}
+ & .rd-tree details .tree-leaf.current{color:#1644d8}
+ & .rd-tree details .tree-leaf:hover{background:#f1f6ff;color:#1644d8}
+}
+@media(min-width:701px){
+ #app .neis-ui.lab-desktop-ui[data-view="si0_0"]{
+  --neis-logo-w:200px;--neis-tree-w:230px;--neis-rail-w:50px;--si-fit:1;grid-template-rows:calc(var(--role-header-h) * var(--si-fit)) minmax(0,1fr);
+  &>.neis-top,&>.neis-body{zoom:var(--si-fit)}
+  & .neis-brand{gap:11px;font-size:20px;padding:0 15px}
+  & .neis-brand .mark{width:48px;height:48px;flex-basis:48px;border-radius:50%;background:#16447c;box-shadow:inset -3px 4px 0 #3d85ff}
+  & .neis-brand .mark svg{width:29px;height:29px}
+  & .neis-brand small{font-size:11px}
+  & .neis-school{display:flex;font-size:14px}
+  & .neis-top-actions{gap:5px}
+  & .neis-top-actions :is(button,select){font-size:13px;height:25px;min-height:25px}
+  & .neis-top-actions .lab-admin-entry{order:0}
+  & .neis-topnav .neis-role-row{padding-left:0}
+  & .neis-topnav .neis-role-row button{color:#172f57;padding:0 16px;font:600 17px/1.25 var(--si-font);letter-spacing:0}
+  & .neis-topnav .neis-role-row button:is(.current,.hovered){background:#fff;color:#1644d8;box-shadow:none}
+  & .neis-role-scroll{gap:0;padding-right:6px;border:0;box-shadow:none}
+  & .neis-role-scroll button{height:30px;width:30px;color:#2a3b64;border:1px solid #b6bfd1;border-radius:0;font-weight:400;font-size:21px}
+  & .neis-role-scroll button:first-child{border-radius:4px 0 0 4px;color:#9caac0}
+  & .neis-role-scroll button:last-child{border-radius:0 4px 4px 0;border-left:0}
+ }
+}
+@media(min-width:701px) and (max-width:820px){#app .neis-ui.lab-desktop-ui[data-view="si0_0"]{--si-fit:.75}}
+@media(min-width:821px) and (max-width:949px){#app .neis-ui.lab-desktop-ui[data-view="si0_0"]{--si-fit:.85}}
+@media(min-width:701px) and (max-width:1199px){#app .neis-ui.lab-desktop-ui[data-view="si0_0"] .neis-top-actions :is(button,select){padding-inline:5px;font-size:12px}}
+@media(max-width:700px){
+ #app .neis-ui.lab-desktop-ui[data-view="si0_0"]{
+  & .neis-content{padding:10px 10px 16px}
+  & .neis-head{margin-bottom:14px;flex-wrap:wrap}
+  & .neis-head h1{font-size:18px}
+  & .neis-head-tools{margin-left:0}
+  & .neis-head-tools .neis-breadcrumb{display:none}
+  & .si-band{flex-wrap:wrap;align-items:center;gap:6px}
+  & .si-band h2{font-size:16px}
+  & .si-buttons{gap:4px}
+  & .si-btn{padding-inline:5px}
+  & .neis-rail{gap:5px;padding:5px 3px}
+  & .neis-rail button:not(.neis-fit){height:34px;min-height:34px}
+  & .neis-rail button svg{width:21px;height:21px}
+  & .rd-tree .neis-tree-scroll details>summary{font-size:13px}
+  & .rd-tree details .tree-leaf{font-size:13px}
+ }
+}
+/* Shrink only the columns when the menu is open, never clip controls at the right edge. */
+#app .neis-ui.lab-desktop-ui[data-view="si0_0"] .si-block{container:si-sheet / inline-size}
+@container si-sheet (min-width:600px) and (max-width:885px){
+ #app .neis-ui.lab-desktop-ui[data-view="si0_0"] .si-block{
+  &.si-basic tbody{grid-template-columns:11.5% 13.5% 18% 13.5% 13.5% 13.5% 16.5%;min-width:0}
+  &.si-ops tbody{grid-template-columns:11.5% repeat(3,14.75% minmax(0,1fr));min-width:0}
+  & .si-sheet th{font-size:clamp(11.5px,1.8cqi,13px);letter-spacing:-.035em;padding:0 1px}
+  & .si-sheet td{padding-inline:4px;font-size:clamp(12px,1.88cqi,13px)}
+  & .si-cell{gap:4px;white-space:normal;overflow-wrap:anywhere}
+  & .si-cell :is(input[type=text],select){padding:0 4px;font-size:inherit}
+  & .si-cell select{padding-right:17px}
+  & .si-btn.si-en{width:37px;min-width:37px;padding:0;font-size:12px}
+  & .si-radios{justify-content:center;gap:4px}
+  & .si-radios label{font-size:clamp(11px,1.75cqi,13px);gap:3px;letter-spacing:-.4px}
+  & .si-radios input[type=radio]{min-width:14px;width:14px;max-width:14px;height:14px;min-height:14px}
+  & .si-radios input[type=radio]:checked{border-width:4px}
+ }
+}
+@container si-sheet (max-width:599.99px){
+ #app .neis-ui.lab-desktop-ui[data-view="si0_0"] .si-block{
+  & .si-sheet tbody{grid-template-columns:minmax(111px,33%) minmax(0,1fr);min-width:0}
+  & .si-sheet th.si-group{grid-column:1/-1;grid-row:span 1;border:0;border-bottom:1px solid var(--si-line);background:#e3e9f5}
+  & .si-sheet td[colspan]{grid-column:span 1}
+  & .si-ops tr:first-child :is(th,td):nth-last-child(-n+2){display:none}
+  & .si-radios{justify-content:center}
+  & .si-sheet th{letter-spacing:-.035em;font-size:12.5px}
+  & .si-sheet td{font-size:13px}
+  & .si-sheet .si-cell{gap:4px}
+  & .si-sheet .si-cell #siXStreetBase{flex:2 1 0}
+  & .si-sheet .si-cell #siXDetail{flex:1 1 0}
+  & .si-btn.si-en{width:39px;padding:0}
+  & .si-band{flex-wrap:wrap;align-items:center;gap:6px}
+ }
+}
+
+</style>
 </head><body>
 <main id="lab-entry" aria-labelledby="lab-entry-title">
   <form id="lab-entry-form" autocomplete="off" novalidate>
@@ -2435,9 +2608,9 @@ function workData(){const subjectFree=['basis','estimatedClose','close','liberal
 function neisWork(){if(inApproval())return approvalWork();const name=RD.title(tabId(view))||tabName(tabId(view));const p=RD.path(view)||paths[view]||'성적처리선행작업';const custom=desktopQueriesV4.get(view), note=desktopInstructionsV4.get(view);
 const intro=hideInstruction.has(view)?'':note?note():!custom&&(preSteps.includes(view)||calcSteps.includes(view)||['assessment','attendance','notes','close','school'].includes(view)||expandedInstructionsV4.has(view))?neisInstruct():'';
 const baseControls=foldQuery?'':neisSteps()+(custom?custom():neisFilter())+intro;const workHTML=RdContext.mark(workData());const controls=RdContext.header(RdContext.mark(baseControls),workHTML);
-return `<div class="neis-head"><h1>${e(RD.title(tabId(view))||S.headings[view]||name)}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(roleLabel(p+' › '+name))}">${ico('home')}<span>${P.theme().path?e(roleLabel(p))+' › ':'…'}${e(name)}</span></span>${view==='duty'?S.headTools():''}${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처','viewHelp','phone')}${iconBtn('온라인콘텐츠','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${(workHTML.includes('class="filter rd-filters"')||view==='agv5DailyAttend'&&workHTML.includes('data-do="agv5DailyQuery"')||workHTML.includes('data-do="heXQuery"'))?'<button type="button" class="rd-fold" data-do="rdFoldFields" aria-expanded="true">조회숨김</button>':view==='duty'?S.fold():view==='curPlan'?iconBtn('조회 영역 접기/펼치기','cfFold','▴'):(!custom&&extraScreens.get(view)?.subjectFree&&!intro)?'':'<button type="button" class="rd-fold neis-query-head-toggle" data-do="foldQuery" aria-expanded="'+String(!foldQuery)+'">'+(foldQuery?'조회열기':'조회숨김')+'</button>'}</div></div>${controls?`<div class="neis-query-block${custom?' lab-has-desktop-query':''}">${controls}</div>`:''}<div class="neis-data">${workHTML}</div>`;}
+return `<div class="neis-head"><h1>${e(view==='si0_0'?'학교 정보 관리':RD.title(tabId(view))||S.headings[view]||name)}</h1><div class="neis-head-tools"><span class="neis-breadcrumb" title="${e(roleLabel(p+' › '+name))}">${ico('home')}<span>${P.theme().path?e(roleLabel(p))+' › ':'…'}${e(name)}</span></span>${view==='duty'?S.headTools():''}${iconBtn('도움말','viewHelp','?')}${iconBtn('질의응답','viewHelp','chat')}${iconBtn('FAQ','manual','copy')}${iconBtn('연락처','viewHelp','phone')}${iconBtn('온라인콘텐츠','manual','film')}${iconBtn('즐겨찾기 등록/해제','starWork','star','',stars.has(view)?'starred':'')}${(workHTML.includes('class="filter rd-filters"')||view==='agv5DailyAttend'&&workHTML.includes('data-do="agv5DailyQuery"')||workHTML.includes('data-do="heXQuery"'))?'<button type="button" class="rd-fold" data-do="rdFoldFields" aria-expanded="true">조회숨김</button>':view==='duty'?S.fold():view==='curPlan'?iconBtn('조회 영역 접기/펼치기','cfFold','▴'):(!custom&&extraScreens.get(view)?.subjectFree&&!intro)?'':'<button type="button" class="rd-fold neis-query-head-toggle" data-do="foldQuery" aria-expanded="'+String(!foldQuery)+'">'+(foldQuery?'조회열기':'조회숨김')+'</button>'}</div></div>${controls?`<div class="neis-query-block${custom?' lab-has-desktop-query':''}">${controls}</div>`:''}<div class="neis-data">${workHTML}</div>`;}
 function workspace(){return `<div style="zoom:${P.theme().scope?1:zoom};height:calc(100dvh / ${P.theme().scope?1:zoom})" class="neis-ui lab-desktop-ui ${P.shell()} ${S.titles[view]?'ds-mode':''}${inApproval()?' ap-mode':''}${trainingMode?' neis-training':''}" data-view="${e(view)}">${neisHeader()}<div class="neis-body${treeHidden?' tree-hidden':''}${railHidden?' rail-hidden':''}">${neisRail()}${neisTree()}${iconBtn(treeHidden?'메뉴 펼치기':'메뉴 접기','treeToggle',treeHidden?'▸':'◂','','tree-toggle')}<main class="neis-main"><div class="neis-scroll"><div class="neis-content" data-zoom="${P.theme().scope?zoom:1}">${S.scopeBar()}${view==='home'?realHome():RD.note()+neisWork()}</div></div></main>${neisTabs()}</div>${P.fitTools()}</div>`;}
-function initialView(){const id=location.hash.slice(1);if(view==='home'&&!S.acting())apSide=true;if(Object.hasOwn(names,id)||['curOpen','curCourseTeacher'].includes(id))go(id);else render();}
+function initialView(){LabDisplay.useDefaults();const id=location.hash.slice(1);if(view==='home'&&!S.acting())apSide=true;if(Object.hasOwn(names,id)||['curOpen','curCourseTeacher'].includes(id))go(id);else render();}
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if((Object.hasOwn(names,id)||['curOpen','curCourseTeacher'].includes(id))&&id!==view)go(id);});
 function render(){LinkLedger.pause();try{syncSent();clearRole();const scroll=$('.neis-scroll')?.scrollTop??0, center=$('.neis-worktabs')?.scrollLeft??0, tree=$('.neis-tree-scroll')?.scrollTop??0, roles=$('.neis-topnav')?.scrollLeft??0;app.innerHTML=workspace();LabDisplay.finish(app);for(const [which,at,prop] of [['.neis-scroll',scroll,'scrollTop'],['.neis-worktabs',center,'scrollLeft'],['.neis-tree-scroll',tree,'scrollTop'],['.neis-topnav',roles,'scrollLeft']]){const box=$(which);if(box)box[prop]=at;}applyStudentFilter();}finally{LinkLedger.resume()}}
 const locked=()=>!!fin().lock||!!stage().lock;
@@ -19806,28 +19979,94 @@ function report(title,headers,rows,code='Data',label='엑셀내려받기'){
   source(code,title,headers,rows);return mk(e(title)+' · '+rows.length+'건',plain(headers,rows),exportBtn(code,label));
 }
 const split=(left,right)=>`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px">${left}${right}</div>`;
-const note='가상고등학교 · 학교정보 실습에만 적용되며 실제 기관과 연결되지 않습니다.';
-// 학교 기본정보, 운영정보. Presets cannot carry personal data or routable contacts.
-const addresses=[['가상-가','연습시 모의구 가상로 A'],['가상-나','연습시 예시구 실습길 B'],['가상-다','연습시 모의구 예시로 C']];
-const basicFields=[['En','학교명(영문)',['Practice High School A','Virtual High School B','Demo High School C']],['Detail','도로명주소 상세주소',['가상 본관','연습 별관','모의 교육동']],['Street','영문주소',['Demo Street A','Virtual Road B','Practice Lane C']],['Tel','전화번호',['연습 대표전화 A','연습 대표전화 B']],['Fax','팩스번호',['연습 팩스 A','연습 팩스 B']],['Site','홈페이지주소',['school-a.invalid','school-b.invalid']]];
-const operationFields=[['Attend','출결관리 형태',['일반학교','각종학교(대안학교)']],['Max','최대 운영 교시',range(4,12),'7'],...grades.map(g=>['Credit'+g,g+'학년 진급학점',range(0,80),'64'])];
-const fieldsSI=(list,data)=>list.map(([k,l,opts,def])=>menu(l,k,opts,data[k]??def??opts[0],k==='Max')).join('');
-const readFields=list=>Object.fromEntries(list.map(([k,,opts])=>[k,pick(k,opts)]));
-const basicValues=()=>({...readFields(basicFields),addr:pick('Addr',['0','1','2'])});
-const operatingValues=()=>({...readFields(operationFields),iep:checked('IepYes')});
-function addressFields(i){return input(id('Addr'),i,'type="hidden"')+field('도로명우편번호',input(id('Zip'),addresses[i][0],'readonly aria-label="도로명우편번호(자동입력)"'))+b('도로명우편번호 찾기','Address')+field('도로명주소 기본주소',input(id('StreetBase'),addresses[i][1],'readonly aria-label="도로명주소 기본주소(자동입력)"'));}
-screen('si0_0',note+' 연락처와 주소는 연결되지 않는 예시만 선택할 수 있습니다.',(u,d)=>{
-  const a=u.basic||d.basic||{},z=u.ops||d.ops||{};delete u.basic;delete u.ops;
-  return mk('학교 기본정보',bar('<strong>가상고등학교</strong> · 일반고 · 가상 설립'+fieldsSI(basicFields.slice(0,1),a)+b('학교명(영문) 저장','Info','En'))+bar(addressFields(a.addr||0)+fieldsSI(basicFields.slice(1),a)),primary('저장','Info','Basic')+b('리셋','Info','ResetBasic'))+
-    mk('학교 운영정보',bar('<strong>* 개별화교육 운영</strong>'+radio('Iep','IepYes',!!z.iep,'예')+radio('Iep','IepNo',!z.iep,'아니오')+fieldsSI(operationFields,z)),primary('저장','Info','Ops')+b('리셋','Info','ResetOps'));
-});
-act('Address','si0_0',()=>modal('도로명우편번호 찾기 · 실습',table(['우편번호','기본주소','적용'],addresses.map(([zip,a],i)=>[zip,a,b('선택','UseAddress',i)]))));
-act('UseAddress','si0_0',i=>{D(['0','1','2'].includes(String(i)),'주소를 선택하세요.');el('Addr').value=i;el('Zip').value=addresses[i][0];el('StreetBase').value=addresses[i][1];close();});
-act('Info','si0_0',cmd=>{
-  const u=active();if(!['Basic','ResetBasic'].includes(cmd))u.basic=basicValues();if(!['Ops','ResetOps'].includes(cmd))u.ops=operatingValues();
-  if(cmd.startsWith('Reset')){render();return toast('저장된 값으로 되돌렸습니다.');}
-  saveSI(d=>{if(cmd==='Basic')d.basic=basicValues();else if(cmd==='Ops')d.ops=operatingValues();else if(cmd==='En')(d.basic??={}).En=u.basic.En;else D(false,'저장 항목을 확인하세요.');},({Basic:'학교 기본정보',Ops:'학교 운영정보',En:'학교명(영문)'})[cmd]+'를 실습에 저장했습니다.');
-});
+// School profile. Both role paths share the same synthetic records for the active term.
+const schoolProfile=(()=>{
+ const page='si0_0',db=()=>X.read('schoolinfo'),cid=k=>'siX'+k,get=k=>val(cid(k)),node=k=>controlById(cid(k));
+ const addresses=[['가상-가','연습시 모의구 가상로 A'],['가상-나','연습시 예시구 실습길 B'],['가상-다','연습시 모의구 예시로 C'],['00001','가상도 연습시 배움로 12'],['00002','가상도 연습시 학교길 7'],['00003','가상도 모의군 한빛로 35']];
+ const choices={En:['Practice High School A','Virtual High School B','Demo High School C'],Detail:['101','가상 본관','연습 별관','모의 교육동'],Street:['12, Baeum-ro, Yeonseup-si, Gasang-do, Republic of Korea','7, Hakgyo-gil, Yeonseup-si, Gasang-do, Republic of Korea','35, Hanbit-ro, Moui-gun, Gasang-do, Republic of Korea','Demo Street A','Virtual Road B','Practice Lane C'],Tel:['000-1000-0001','000-1000-0002','연습 대표전화 A','연습 대표전화 B'],Fax:['000-1000-0003','000-1000-0004','연습 팩스 A','연습 팩스 B'],Site:['school-a.invalid','school-b.invalid']};
+ const labels={En:'학교명(영문)',addr:'도로명주소',Detail:'도로명주소 상세주소',Street:'영문주소',Tel:'전화번호',Fax:'팩스번호',Site:'홈페이지주소',special:'특수학급 운영',iep:'개별화교육 운영',Max:'최대 운영 교시',Attend:'출결관리 형태',Credit1:'1학년 최소진급학점',Credit2:'2학년 최소진급학점',Credit3:'졸업학점'};
+ const base={addr:'3',...Object.fromEntries(Object.entries(choices).map(([k,a])=>[k,a[0]]))};
+ const ops={special:true,iep:true,Max:'12',Attend:'일반학교',Credit1:'32',Credit2:'32',Credit3:'64'};
+ const periods=Array.from({length:12},(_,i)=>String(i+1)),creditKeys=['Credit1','Credit2','Credit3'];
+ const byTerm=new Map(),draft=()=>{if(!byTerm.has(term))byTerm.set(term,{basic:{},ops:{}});return byTerm.get(term)};
+ function saved(d,part){const x={...(part==='basic'?base:ops),...d[part]};if(part==='basic'&&!addresses[x.addr])x.addr=base.addr;return x}
+ const displayValue=(k,v)=>k==='addr'?addresses[v]?.join('  '):typeof v==='boolean'?v?'예':'아니오':String(v??'');
+ const title=part=>part==='basic'?'학교 기본정보':'학교 운영정보';
+ const press=(label,cmd,key,alt,cls='')=>`<button type="button" class="si-btn ${cls}" data-do="siX${cmd}"${key!==''?` data-value="${e(key)}"`:''} aria-label="${e(alt)}" title="${e(alt)}"${['History','Address'].includes(cmd)?' aria-haspopup="dialog"':''}>${label}</button>`;
+ function band(part){const basic=part==='basic',cmd=basic?'Basic':'Ops',name=title(part);return `<div class="si-band"><h2 id="siX${cmd}Title">${name}</h2><div class="si-buttons">${press('변경이력','History',part,name+' 변경이력')}${press('저장','Info',cmd,name+' 저장 버튼')}${press('취소','Info','Reset'+cmd,name+' 리셋 버튼','si-dark')}</div></div>`}
+ function text(k,value,label,extra=''){return `<input id="${cid(k)}" type="text" value="${e(value)}" aria-label="${e(label)}" autocomplete="off" spellcheck="false" ${extra}>`}
+ function preset(a,k){return text(k,a[k],labels[k],`list="${cid(k)}List" title="가상 예시 목록에서 선택하세요. 실제 정보를 입력하지 마세요."`)+`<datalist id="${cid(k)}List">${choices[k].map(v=>`<option value="${e(v)}"></option>`).join('')}</datalist>`}
+ function pair(label,content,span=1,req=false){return `<th scope="row"${req?' class="si-required"':''}>${req?'<span aria-hidden="true">*</span>':''}${label}</th><td${span>1?` colspan="${span}"`:''}><div class="si-cell">${content}</div></td>`}
+ const row=(cells,group='',count=0)=>`<tr>${count?`<th class="si-group" scope="rowgroup" rowspan="${count}">${group}</th>`:''}${cells}</tr>`;
+ const frame=(part,rows)=>{const id=part==='basic'?'siXBasicTitle':'siXOpsTitle';return `<section class="si-block si-${part}" aria-labelledby="${id}">${band(part)}<div class="si-sheet" tabindex="0" role="region" aria-label="${title(part)} 표"><table aria-labelledby="${id}"><tbody>${rows}</tbody></table></div></section>`};
+ function basicForm(a){
+  const en=preset(a,'En')+press('저장','Info','En','학교명(영문) 저장 버튼','si-en');
+  const zip=input(cid('Addr'),a.addr,'type="hidden"')+text('Zip',addresses[a.addr][0],'도로명우편번호(자동입력)','readonly')+press(ico('search'),'Address','','도로명우편번호 찾기(새 창열기)','si-dark si-search');
+  const addr=text('StreetBase',addresses[a.addr][1],'도로명주소 기본주소(자동입력)','readonly')+preset(a,'Detail');
+  return frame('basic',
+   row(pair('학교번호','K000000001')+pair('학교명(한글)','가상고등학교')+pair('학교명(영문)',en),'기본정보',8)+
+   row(pair('관할기관','가상교육청')+pair('주야구분','주간')+pair('남녀공학구분','남녀공학'))+
+   row(pair('설립구분','국립')+pair('고등학교구분','특목고')+pair('학교종류구분','고등학교'))+
+   row(pair('설립일자','2000.03.01.')+pair('일반전문구분','일반계')+pair('학교과정구분','고등학교'))+
+   row(pair('개교기념일자','2000.03.01.')+pair('통합운영학교명','가상학습그룹')+pair('거점학교','아니오'))+
+   row(pair('도로명우편번호',zip)+pair('도로명주소',addr,3))+
+   row(pair('영문주소',preset(a,'Street'),5))+
+   row(pair('전화번호',preset(a,'Tel'))+pair('팩스번호',preset(a,'Fax'))+pair('홈페이지주소',preset(a,'Site'))));
+ }
+ function radioGroup(k,on){const n=k==='special'?'Special':'Iep';return `<div class="si-radios" role="radiogroup" aria-label="${labels[k]}" aria-required="true">${['예','아니오'].map((label,i)=>`<label><input type="radio" name="${cid(n)}" id="${cid(n+(i?'No':'Yes'))}"${on===!i?' checked':''}>${label}</label>`).join('')}</div>`}
+ function opsForm(z){
+  const max=`<span class="si-picker si-must"><select id="siXMax" aria-label="최대 운영 교시" required>${periods.map(p=>o(p,p,z.Max)).join('')}</select></span>`;
+  const attend=`<span class="si-picker"><select id="siXAttend" aria-label="출결관리 형태" disabled title="이 학교의 출결관리 형태는 변경할 수 없습니다.">${o(z.Attend,z.Attend==='일반학교'?'':z.Attend,z.Attend)}</select></span>`;
+  const credits=creditKeys.map((k,i)=>pair(labels[k],text(k,z[k],i===2?'진급학점요건 3학년':(i+1)+'학년 진급학점',`inputmode="numeric" maxlength="3" title="${labels[k]}"`))).join('');
+  return frame('ops',row(pair(labels.special,radioGroup('special',z.special),1,true)+pair(labels.iep,radioGroup('iep',z.iep),1,true)+pair('',''),'운영정보',3)+row(pair(labels.Max,max,1,true)+pair(labels.Attend,attend)+pair('인가학급수<br>(시도교육청 입력)','12'))+row(credits));
+ }
+ screens[page]=()=>{const d=db(),u=draft();return `<div class="siX si-profile" id="siXPanel">${basicForm({...saved(d,'basic'),...u.basic})}${opsForm({...saved(d,'ops'),...u.ops})}</div>`};
+ function overview(d){const f=saved(d,'basic'),z=saved(d,'ops');return mk('학교 기본정보',table(['학교명','학교명(영문)','도로명주소','출결관리 형태','최대 운영 교시'],[['가상고등학교',e(f.En),e(addresses[f.addr][1]+' '+f.Detail),e(z.Attend),e(z.Max)]])+`<details style="margin-top:6px"><summary>연락처·운영정보 상세</summary>`+[['Street','Tel','Fax','Site'],['special','iep',...creditKeys]].map((keys,i)=>table(keys.map(k=>labels[k]),[keys.map(k=>e(displayValue(k,(i?z:f)[k])))])).join('')+'</details>')}
+ const action=(k,fn)=>{actions[cid(k)]=x=>{D(view===page,'학교정보관리에서 실행하세요.');return fn(x)}};
+ function checkValue(k,x){
+  if(k==='addr')return addresses.some((a,i)=>String(i)===x);
+  if(k==='Max')return periods.includes(x);
+  if(creditKeys.includes(k))return /^\d{1,3}$/.test(x);
+  if(k==='iep'||k==='special')return typeof x==='boolean';
+  return choices[k]?.includes(x)===true;
+ }
+ function readForm(part){const a={};if(part==='basic'){
+  for(const k of Object.keys(choices))a[k]=get(k);a.addr=get('Addr');
+ }else{
+  for(const [k,n] of [['special','Special'],['iep','Iep']]){const yes=check(cid(n+'Yes')),no=check(cid(n+'No'));a[k]=yes===no?null:yes}
+  for(const k of ['Max',...creditKeys])a[k]=get(k);
+ }return a}
+ function memo(){if(view!==page||!node('En'))return;const stash=draft();
+  for(const part of ['basic','ops']){const form=readForm(part);for(const [k,x] of Object.entries(form)){
+   if(checkValue(k,x)||x===''||(choices[k]&&choices[k].some(v=>v.startsWith(x))))stash[part][k]=x;
+  }}
+ }
+ const watch=ev=>{if(view===page&&ev.target?.closest?.('#siXPanel'))memo()};
+ document.addEventListener('input',watch);document.addEventListener('change',watch);
+ function validate(fields){for(const [k,v] of Object.entries(fields)){
+  if(!checkValue(k,v)){node(k)?.focus?.();D(false,labels[k]+(creditKeys.includes(k)?'은 0~999 사이의 정수로 입력하세요.':choices[k]?': 목록에 있는 가상 예시를 선택하세요.':' 항목을 선택하세요.'))}
+  if(creditKeys.includes(k))fields[k]=String(+v);
+ }return fields}
+ action('Info',cmd=>{
+  D(['Basic','Ops','En','ResetBasic','ResetOps'].includes(cmd),'작업을 다시 선택하세요.');
+  const part=cmd.endsWith('Ops')?'ops':'basic',u=draft(),name=cmd==='En'?labels.En:title(part);memo();
+  if(cmd.startsWith('Reset')){u[part]={};render();return toast(name+' 입력을 취소했습니다.')}
+  const fields=validate(cmd==='En'?{En:get('En')}:readForm(part)),before=saved(db(),part);
+  const changes=Object.entries(fields).filter(([k,v])=>before[k]!==v).map(([k,v])=>[labels[k],displayValue(k,before[k]),displayValue(k,v)]);
+  if(cmd==='En')delete u.basic.En;else u[part]={};
+  const stamp=X.today()+' '+new Date().toTimeString().slice(0,8);
+  X.save('schoolinfo',d=>{Object.assign(d[part]??={},fields);if(changes.length){const log=(d.profileHistory??={})[part]??=[];log.unshift({stamp,changes});}},name+' 저장을 완료했습니다.');
+ });
+ action('History',part=>{D(['basic','ops'].includes(part),'이력 구분을 확인하세요.');
+  const rows=(db().profileHistory?.[part]||[]).flatMap(r=>r.changes.map(change=>[r.stamp,...change].map(e)));
+  modal(title(part)+' 변경이력',`<div class="si-log">${table(['변경일시','변경항목','변경 전','변경 후'],rows,'저장한 변경이력이 없습니다.')}</div>`);
+ });
+ const addressTable=q=>table(['도로명우편번호','도로명주소','적용'],[3,4,5,0,1,2].filter(i=>addresses[i].join(' ').replace(/\s+/g,'').includes(q)).map(i=>[...addresses[i].map(e),btn('선택',cid('UseAddress'),'primary',false,i)]),'일치하는 연습용 주소가 없습니다.');
+ action('Address',()=>{modal('도로명우편번호 찾기',`<div class="si-address"><div class="filter"><label>도로명 또는 우편번호 ${input(cid('AddressQuery'),'','type="search" maxlength="40" autocomplete="off" placeholder="예: 배움로"')}</label>${btn('조회',cid('AddressSearch'),'primary')}</div><div id="siXAddressRows">${addressTable('')}</div></div>`);const query=node('AddressQuery');if(query){query.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();actions.siXAddressSearch()}};query.focus?.()}});
+ action('AddressSearch',()=>{D($('#modal').open&&node('AddressRows'),'주소 찾기를 먼저 여세요.');node('AddressRows').innerHTML=addressTable(get('AddressQuery').replace(/\s+/g,''))});
+ action('UseAddress',i=>{D($('#modal').open&&checkValue('addr',String(i)),'주소를 선택하세요.');node('Addr').value=String(i);node('Zip').value=addresses[i][0];node('StreetBase').value=addresses[i][1];if(+i>=3)node('Street').value=choices.Street[+i-3];memo();$('#modal').close();node('Detail')?.focus?.()});
+ return {overview,memo};
+})();
 // 기준년도/학기. Dates are local ISO calendar days, never parsed as local midnight.
 const termDays=(y,t,g,d=read())=>d.days?.[`${y}_${t}_${g}`]||(t==='1'?[y+'-03-01',y+'-08-15']:[y+'-08-16',`${+y+1}-02-28`]);
 const semesterList={'1':'1학기','2':'2학기'},gradeNames=obj(grades,g=>g+'학년');
@@ -19873,11 +20112,7 @@ screen('si0_1','학교정보관리와 기준/반정보관리에서 저장한 실
   const a=(q.grade?[q.grade]:grades).flatMap(g=>schoolClasses(q.year,g,d)),p=a.flatMap(r=>r.members);
   const duplicates=[...new Set(p.map(s=>s.name))].map(n=>[n,p.filter(s=>s.name===n)]).filter(([,m])=>m.length>1);
   const data=[[classHead,a.map((r,i)=>[i+1,q.year,r.g,r.dept,r.n+'반',r.code,r.at])],[['학년','학과명','반명','학생수','정원'],a.map(r=>[r.g,r.dept,r.n+'반',r.members.length,r.cap])],[['성명','중복 인원','학년 / 반 / 번호'],duplicates.map(([n,m])=>[n,m.length,m.map(s=>`${s.grade} / ${s.room} / ${s.no}`).join(', ')])]][u.tab];
-  const f=d.basic||{},z=d.ops||{};
-  return mk('학교 기본정보',plain(['학교명','학교명(영문)','도로명주소','출결관리 형태','최대 운영 교시'],[['가상고등학교',f.En||basicFields[0][2][0],addresses[f.addr||0][1]+' '+(f.Detail||'가상 본관'),z.Attend||'일반학교',z.Max||'7']])+
-    `<details style="margin-top:6px"><summary style="cursor:pointer">연락처·운영정보 상세</summary>`+
-    plain(['영문주소','전화번호','팩스번호','홈페이지주소'],[basicFields.slice(2).map(([k,,opts])=>f[k]||opts[0])])+
-    plain(['개별화교육 운영',...grades.map(g=>g+'학년 진급학점')],[[z.iep?'예':'아니오',...grades.map(g=>z['Credit'+g]||'64')]])+'</details>')+form+tabsSI(classTabs,u)+line(`조회 범위 · ${a.length}개 반 / 학생 ${p.length}명`)+report(classTabs[u.tab],...data);
+  return schoolProfile.overview(d)+form+tabsSI(classTabs,u)+line(`조회 범위 · ${a.length}개 반 / 학생 ${p.length}명`)+report(classTabs[u.tab],...data);
 });
 // Two related grids. A draft never aliases X.read() or the common roster.
 const groupDraft=()=>{
@@ -35680,13 +35915,6 @@ for(const kind of ['Officer','Worker']){
 }
 // Add calculated context to the existing forms, never a second copy of their editable data.
 const selected=(html,id)=>html.match(new RegExp(`<select id="${id}"[^>]*>([\\s\\S]*?)</select>`))?.[1].match(/value="([^"]*)" selected/)?.[1];
-const creditLabel=ns=>'진급학점요건 합계 · '+ns.reduce((a,b)=>a+Number(b),0)+'학점';
-wrap('si0_0',html=>{
- const total=creditLabel([1,2,3].map(n=>selected(html,'siXCredit'+n)));
- return replaceLabel(replaceLabel(html,'siXCredit3','진급학점요건 3학년'),'siXAttend','출결관리 형태')
-  .replace('data-do="siXAddress"','data-do="siXAddress" aria-haspopup="dialog" aria-label="도로명우편번호 찾기(새 창열기)"')
-  .replace(/<\/div><\/section><\/div>$/,`<output class="statusline" id="${key('Credits')}">${e(total)}</output></div></section></div>`);
-});
 const capacity=(n,cap)=>`${n}명 배정 · ${+cap<n?`${n-cap}명 초과`:`잔여 ${cap-n}명`}`;
 wrap('si0_3',html=>{
  const g=selected(html,'siXQgrade'),base=html.includes('data-value="base">선택됨');
@@ -35698,9 +35926,6 @@ wrap('si0_3',html=>{
 });
 document.addEventListener('change',ev=>{
  const target=ev.target;
- if(view==='si0_0'&&/^siXCredit[123]$/.test(target.id)){
-  const output=controlById(key('Credits'));if(output)output.textContent=creditLabel([1,2,3].map(n=>val('siXCredit'+n)));
- }
  const room=view==='si0_3'&&target.id?.match(/^siXCap(\d+)$/);
  if(room){const output=controlById(key('Room'+room[1]));if(output)output.textContent=capacity(+output.dataset.count,target.value);}
 });
@@ -37402,6 +37627,9 @@ const LabDisplay=(()=>{
   for(const [id,label] of P.pages){const folder=extraScreens.get(id)?.group;add(['개인설정',...(!folder||folder===label?[]:[folder]),label],'p'+id,id,'개인설정')}
   for(const [key,[label]] of Object.entries(tools))add(['화면 도구',label],'t'+key,null,'화면 도구');
   for(const n of root.children)byRole.set(n.label,n);
+  // Start with the four teaching roles, without restricting practice to the training subset.
+  const defaultHidden=RD.roles.filter(r=>!trainingRoles.has(r)).flatMap(r=>byRole.get(r)?.keys||[]);
+  const useDefaults=()=>{hidden=new Set(defaultHidden)};
   const any=keys=>keys.some(k=>!hidden.has(k));
   const role=r=>!hidden.size||!byRole.has(r)||any(byRole.get(r).keys);
   const route=x=>!hidden.has(x.shortcut||'r'+x.no);
@@ -37438,8 +37666,8 @@ const LabDisplay=(()=>{
       <p class="lm-help">체크를 해제하면 메뉴가 숨겨집니다. 오른쪽 화살표를 누르면 하위 메뉴를 고를 수 있습니다.</p>
       <div class="lm-query"><input id="lm-find" type="search" maxlength="80" autocomplete="off" aria-label="메뉴 이름 또는 경로 검색" placeholder="메뉴 이름 또는 경로 검색"><label><input type="checkbox" id="lm-only"> 숨긴 메뉴만</label></div>
       <div id="lm-path"></div><div id="lm-options" tabindex="-1"></div>
-      <div class="lm-note">현재 탭의 표시만 바뀝니다. 권한·자료·열린 탭은 유지되며 새로고침하면 초기화됩니다.</div>
-      <div class="lm-actions"><button class="button" type="button" id="lm-restore">전체 표시</button><span id="lm-count" role="status"></span><button class="button" type="button" id="lm-cancel">취소</button><button type="button" class="button primary" id="lm-apply">설정 적용</button></div>
+      <div class="lm-note">권한·자료·열린 탭은 그대로 유지됩니다. 새로고침하면 상단 업무 4개가 표시되는 기본 설정으로 돌아갑니다.</div>
+      <div class="lm-actions"><button class="button" type="button" id="lm-defaults" title="업무분장설정업무, 학급담임, 교과담임, 부서장(실습)">기본 설정</button><button class="button" type="button" id="lm-restore">전체 표시</button><span id="lm-count" role="status"></span><button class="button" type="button" id="lm-cancel">취소</button><button type="button" class="button primary" id="lm-apply">설정 적용</button></div>
     </div>`);
     const dialog=$('#modal'),el=$('#lm-settings'),list=$('#lm-options'),finder=$('#lm-find'),only=$('#lm-only'),path=$('#lm-path');
     const active=()=>dialog.open&&el.isConnected&&view==='labAdmin';
@@ -37474,7 +37702,9 @@ const LabDisplay=(()=>{
       for(const key of n.keys)if(box.checked)draft.delete(key);else draft.add(key);
       paint(false,n.i);
     });
-    $('#lm-restore').onclick=()=>{draft.clear();level=root;only.checked=false;finder.value='';paint(true)};
+    const preset=keys=>{draft.clear();for(const k of keys)draft.add(k);level=root;only.checked=false;finder.value='';paint(true)};
+    $('#lm-defaults').onclick=()=>preset(defaultHidden);
+    $('#lm-restore').onclick=()=>preset([]);
     $('#lm-cancel').onclick=()=>dialog.close();
     $('#lm-apply').onclick=()=>{
       if(!active())return;
@@ -37484,7 +37714,7 @@ const LabDisplay=(()=>{
     };
     paint(true);list.focus({preventScroll:true});
   };
-  return {banner,finish,role,route,branch,screen,approval,personal,basic,active:()=>!!hidden.size};
+  return {banner,finish,role,route,branch,screen,approval,personal,basic,useDefaults,active:()=>!!hidden.size};
 })();
 
 initialView();
