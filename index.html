@@ -1948,6 +1948,11 @@ body:has(.neis-role-menu.expanded) #lab-context-tooltip{display:none!important}
 @media(max-width:850px){#ex-panel nav{gap:4px;padding:7px 10px}#ex-panel nav button{font-size:12px;padding:4px 7px;min-height:26px}#ex-panel .ex-body{padding:12px 15px}#ex-panel .rt-columns>div:last-child{grid-row:auto}#ex-panel .nb-lesson{padding:9px 11px}}
 
 </style>
+<style id="bp-auth-radio-style">
+.neis-ui .bp-auth-source{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:100%;min-height:26px}
+.neis-ui .bp-auth-source label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.neis-ui .neis-data .filter .bp-auth-source input[type=radio]{appearance:auto;flex:none;width:15px;min-width:15px;max-width:15px;height:15px;min-height:15px;margin:0;padding:0;border-radius:50%;accent-color:#284777;cursor:pointer}
+</style>
 </head><body>
 <main id="lab-entry" aria-labelledby="lab-entry-title">
   <form id="lab-entry-form" autocomplete="off" novalidate>
@@ -30119,7 +30124,7 @@ modal('중복 원본 대조',detail(c,single(c))+tools(go('batch','연수결과�
  }
  function change(c,patch){ui.set(c.key,{...c.local,...patch});render()}
  function handle(id,name,fn){actions[prefix+name]=v=>{D(view===id,'관련 화면을 다시 여세요.');const c=context(id,original[id]());D(c,'기본메뉴에서 다시 조회하세요.');return fn(c,v)}}
- actions.bpAdvTab=v=>{const m=methods[view];D(m?.tabs&&m.tabs[Number(v)]&&String(+v)===v,'탭을 다시 선택하세요.');const c=context(view,original[view]());D(c,'기본메뉴에서 다시 조회하세요.');change(c,{tab:+v,adding:false})};
+ actions.bpAdvTab=v=>{const m=methods[view];D(m?.tabs&&m.tabs[Number(v)]&&String(+v)===v,'탭을 다시 선택하세요.');const c=context(view,original[view]());D(c,'기본메뉴에서 다시 조회하세요.');change(c,{tab:+v,adding:false,...(view===AUTH?{q:readPermissionQuery()}:{})})};
  const staff=()=>X.read('staff'), doc=(u,k,d=staff())=>d.docs?.[u+'_'+k];
  const offers={talk:['모의 연구회','수업 특강','외부강의',trainingDays.a],volunteer:['모의 나눔터','청렴 캠페인','공익활동',trainingDays.b]};
  const fees={paid:'사례금 있음',free:'무보수'}, types=all({campaign:'공익활동',other:'자문'}), notices=all({wait:'미통보',yes:'통보 완료',no:'보완 요청'});
@@ -30336,18 +30341,25 @@ modal('중복 원본 대조',detail(c,single(c))+tools(go('batch','연수결과�
  }
  const permissions=['학년반','교과목','동아리활동'],permissionStates=all({draft:'임시저장',pending:'승인대기',approved:'승인완료'});
  const years=()=>enumMap([...new Set(['2026',...Object.keys(S.read().years)])].filter(y=>/^20\d\d$/.test(y)));
+ function readPermissionQuery(){
+  const home=checked('Home'),admin=checked('Admin');D(home!==admin,'부여구분에서 담임편성 또는 권한관리 중 하나를 선택하세요.');
+  return {source:admin?'Admin':'Home',year:choice('Year',years()),state:choice('State',permissionStates)};
+ }
+ const permissionQuery=c=>({year:'2026',state:'',source:'Home',...c.q});
+ const permissionSource=q=>'<div class="bp-auth-source" role="radiogroup" aria-label="부여구분">'+[['Home','담임편성'],['Admin','권한관리']].map(([key,label])=>
+  `<label><input id="${prefix+key}" type="radio" name="bpAdvAuthSource" value="${key}" aria-label="${label}"${q.source===key?' checked':''}> ${label}</label>`).join('')+'</div>';
  function permRows(c){
-  const q={year:'2026',home:true,admin:true,...c.q},overrides=T().adminSim?.approval?.overrides||{};
+  const q=permissionQuery(c),overrides=T().adminSim?.approval?.overrides||{};
   const sample=['sample-1','sample-2','sample-4'].map((id,i)=>({id,person:describeDuty(id)?.person,scope:['class1','kor','math'][i],status:overrides[id]||'pending',example:true}));
-  return [...sample,...S.rows()].filter(r=>S.scopes[r.scope]?.kind===['class','subject','club'][c.tab]&&String(r.year||'2026')===q.year&&(!q.state||q.state===r.status)&&(r.example?q.home:q.admin));
+  return [...sample,...S.rows()].filter(r=>S.scopes[r.scope]?.kind===['class','subject','club'][c.tab]&&String(r.year||'2026')===q.year&&(!q.state||q.state===r.status)&&(r.example?'Home':'Admin')===q.source);
  }
  function permission(c){
-  const q={year:'2026',home:true,admin:true,...c.q},rs=permRows(c);
-  return mk(permissions[c.tab]+' 승인요청목록',bar(pick('교무년도','Year',years(),q.year)+pick('승인상태','State',permissionStates,q.state)+mark('담임편성','Home',q.home)+mark('권한관리','Admin',q.admin)+B('조회','AuthQuery','',false,'primary'))+tabs(c,permissions)+
+  const q=permissionQuery(c),rs=permRows(c);
+  return mk(permissions[c.tab]+' 승인요청목록',bar(pick('교무년도','Year',years(),q.year)+pick('승인상태','State',permissionStates,q.state)+permissionSource(q)+B('조회','AuthQuery','',false,'primary'))+tabs(c,permissions)+
    `<div role="region" aria-label="${permissions[c.tab]} 승인요청목록 그리드">`+table(['순번','결재상태','이름','사용자ID','소속조직 / 업무','부여구분','학교명','교무년도','주야과정','계열','자료 범위','대조'],rs.map((r,i)=>[i+1,permissionStates[r.status],e(S.people()[r.person]||'가상 임시교원'),e(r.person),e(dsBridge.rtRoles.origin(r)),r.example?'담임편성':'권한관리','가상학교',q.year,'주간','일반',e(S.scopes[r.scope].name),B('요청 확인','AuthDetail',r.id,r.status==='draft')]))+'</div>'+
    line('교무학년도 기준으로 조회합니다. 담임편성은 기본 예시, 권한관리는 이 탭에서 저장한 분장입니다. 승인요청·삭제는 업무분장에서, 승인과 승인 취소는 아래 연결 목록에서 처리하세요.'),nav('duty','업무분장 · 승인요청 및 삭제'));
  }
- handle(AUTH,'AuthQuery',c=>{const home=checked('Home'),admin=checked('Admin');D(home||admin,'부여구분을 하나 이상 선택하세요.');change(c,{q:{home,admin,year:choice('Year',years()),state:choice('State',permissionStates)}})});
+ handle(AUTH,'AuthQuery',c=>change(c,{q:readPermissionQuery()}));
  handle(AUTH,'AuthDetail',(c,id)=>{const r=permRows(c).find(r=>r.id===id);D(r&&r.status!=='draft','승인요청된 건을 다시 확인하세요.');actions.openLinkedDuty(r.person,r.id)});
  Object.assign(methods,{[OUT]:{panel:outside},[TRAIN]:{panel:train},[POINT]:{panel:pointPanel,tabs:pointTabs},[EVAL]:{panel:evalPanel,tabs:evalTabs},[VPN]:{panel:vpn},[STEP]:{panel:step,tabs:stepTabs},[TAX]:{panel:tax,tabs:taxTabs},[AUTH]:{panel:permission,tabs:permissions}});
  // Keep the existing editors, action names and element IDs. Only the selected route's offer
